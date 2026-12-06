@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRESCO — scores and grades — Sabi</title>
+<style>
+:root{--bg:#04231a;--bg2:#02150f;--panel:#0a3524;--panel2:#0d4230;--cream:#f5efe0;--cream-dim:#cfd6c8;
+--mint:#7fe3b0;--rose:#f0856b;--amber:#e9a13b;--red:#c65b3f;--line:#17573e;--white:#fbf8f0;--ink:#12211a}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--cream);
+font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.5;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+.brand{font-size:30px;font-weight:800;letter-spacing:.06em}
+.brand .accent{color:var(--mint)}
+.descriptor{color:var(--cream-dim);font-size:15px;margin-top:2px}
+nav.main{margin-top:12px;display:flex;gap:18px;flex-wrap:wrap}
+nav.main a{color:var(--mint);text-decoration:none;font-weight:600;font-size:15px}
+nav.main a:hover{text-decoration:underline}
+h1{font-size:26px;margin:18px 0 6px}h2{font-size:19px;margin:26px 0 8px;color:var(--cream)}
+h3{font-size:16px;margin:18px 0 6px}
+p,li{font-size:15px;color:var(--cream)}
+.dim{color:var(--cream-dim)} .small{font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.recordbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 6px}
+.recordbar .up{background:var(--mint)} .recordbar .notup{background:var(--rose)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--cream-dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid #0e4430;vertical-align:top}
+tr.rowlink{cursor:pointer} tr.rowlink:hover td{background:#0a3524}
+a{color:var(--mint)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:20px;
+border:1px solid var(--amber);color:var(--amber)}
+.tag.live{border-color:var(--mint);color:var(--mint)}
+.scoreplate{background:var(--white);color:var(--ink);border-radius:16px;padding:20px;margin:14px 0}
+.scoreplate .lab{color:#2e7d52;font-weight:700;font-size:13px;letter-spacing:.08em}
+.bignum{font-size:76px;font-weight:800;line-height:1}
+.bandpill{display:inline-block;background:#f3e3bd;color:#8a5a12;font-weight:700;font-size:13px;
+padding:4px 12px;border-radius:20px;letter-spacing:.04em}
+.ing{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #e5dfcd;font-size:15px}
+.ing b{text-align:right}
+.histrow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.histrow .hd{font-weight:700}
+.up{color:var(--mint)} .notup{color:var(--rose)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);
+background:var(--panel2);color:var(--cream);font-size:16px}
+button{background:var(--mint);color:#06301f;border:0;border-radius:10px;padding:12px 20px;
+font-size:16px;font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:14px;color:var(--cream-dim);font-size:13px}
+.searchbox{margin:14px 0}
+.kicker{color:var(--mint);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+</style></head><body><div class="wrap">
+<header class="top">
+<div class="brand">Sabi <span class="accent"></span></div>
+<div class="descriptor">Nigeria&#x27;s public scorekeeper</div>
+<nav class="main">
+<a href="../index.html">The board</a>
+<a href="../ledger.html">The ledger — every graded score</a>
+<a href="../rules.html">Grading rules</a>
+</nav></header>
+
+<p class="small"><a href="../index.html">← The board</a></p>
+<h1>PRESCO</h1>
+<p style="font-size:17px;margin-top:0">Presco Plc</p>
+<p class="dim">Sector: Agriculture · Sub-sector (feed classification): Crop Production</p>
+<div class="panel">
+<div class="kicker">Today's score</div>
+<p style="margin-bottom:0">No score yet in the current data. The engine's most recent snapshot (05 Dec 2026) carries no score for this name. Its graded scores — each one checked 14 days later — are below.</p>
+</div>
+<h2>Graded history — every score, checked</h2>
+<p class="dim">No graded scores for this name yet. When a score for this name clears the full bar, its grade will appear here 14 days later.</p>
+<p class="small dim">4 further scores for this name were excluded from the record under the printed rules — listed with reasons on <a href="../ledger.html">the ledger</a>.</p>
+<div class="panel"><b>Can't find a company?</b> Requests join the board in the order people ask — <a href="../index.html#request">ask for a name</a>.</div>
+<footer>Scores and method only. Not advice.<br>Sabi — staging build. The name and web address are placeholders while the product is tested.</footer>
+</div>
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var ref = q.get('ref') || localStorage.getItem('sabi_ref') || 'direct';
+    if(q.get('ref')) localStorage.setItem('sabi_ref', ref);
+    window.SABI_REF = ref;
+    var page = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace('.html','');
+    var key = encodeURIComponent(page + '--' + ref);
+    fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key).catch(function(){});
+    var f = document.getElementById('reqform');
+    if(f){ f.addEventListener('submit', function(e){
+      var t = (document.getElementById('req_ticker').value || '').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40) || 'blank';
+      fetch('https://abacus.jasoncameron.dev/hit/sabi-requests/' + encodeURIComponent(ref + '--' + t)).catch(function(){});
+    }); }
+  }catch(e){}
+})();
+</script>
+</body></html>
