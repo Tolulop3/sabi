@@ -32,11 +32,15 @@ a{color:var(--mint)}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:20px;
 border:1px solid var(--amber);color:var(--amber)}
 .tag.live{border-color:var(--mint);color:var(--mint)}
+.tag.read{border-color:var(--cream-dim);color:var(--cream-dim)}
 .scoreplate{background:var(--white);color:var(--ink);border-radius:16px;padding:20px;margin:14px 0}
 .scoreplate .lab{color:#2e7d52;font-weight:700;font-size:13px;letter-spacing:.08em}
 .bignum{font-size:76px;font-weight:800;line-height:1}
-.bandpill{display:inline-block;background:#f3e3bd;color:#8a5a12;font-weight:700;font-size:13px;
+.bandpill{display:inline-block;font-weight:700;font-size:13px;
 padding:4px 12px;border-radius:20px;letter-spacing:.04em}
+.bandpill.strong{background:#bfe9d2;color:#0b4630}
+.bandpill.mixed{background:#f3e3bd;color:#8a5a12}
+.bandpill.weak{background:#f3c4b5;color:#7a2d1a}
 .ing{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #e5dfcd;font-size:15px}
 .ing b{text-align:right}
 .histrow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
@@ -50,6 +54,11 @@ font-size:16px;font-weight:700;cursor:pointer}
 footer{border-top:1px solid var(--line);margin-top:36px;padding-top:14px;color:var(--cream-dim);font-size:13px}
 .searchbox{margin:14px 0}
 .kicker{color:var(--mint);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.explainer{font-size:14px;color:var(--cream);background:var(--panel2);border:1px solid var(--line);
+border-radius:10px;padding:10px 12px;margin:10px 0}
+.gatebox{border:1px dashed var(--amber);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+.lookuprow{display:flex;gap:10px;flex-wrap:wrap}
+.lookuprow input{flex:1;min-width:200px}
 </style></head><body><div class="wrap">
 <header class="top">
 <div class="brand">Sabi <span class="accent"></span></div>
@@ -62,8 +71,27 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:14px;color:v
 
 <h1>Grading rules — v1</h1>
 <p class="dim">How every score on this site is graded. These rules are the engine's own, written down as they already run. A change to any rule is a new version, announced here before it applies — grades are never re-worked under new rules.</p>
+<h2>What a score means, in plain words</h2>
+<div class="explainer">A score is out of 100. It reads the conditions around the share today — its sector, oil, the naira, the wider market, and the share&#x27;s own price path. Higher means conditions are stronger. It is not a grade of the company, and it is not a prediction.</div>
+<p>The words beside a score say the same thing in short:</p>
+<ul>
+<li><b>75 or more — Strong conditions.</b> The conditions around the share are strong today.</li>
+<li><b>45 to 74 — Mixed conditions.</b> Some things help, some things drag on it.</li>
+<li><b>Under 45 — Weak conditions.</b> The conditions around the share are weak today.</li>
+</ul>
+<h2>Every name on the exchange</h2>
+<p>The board lists every name the exchange's price feed carries — 147 names today — and every one of them can be looked up. Names in the graded set (below) carry the public record. Every other name carries a <b>read</b>: its score, its price, and how many days of prices sit behind the score. A read is published as a score only; it is never graded and never enters the record.</p>
+<p>38 names carry no score yet. Where the feed's own grouping mixes kinds of companies that the engine reads with different yardsticks, no score is shown rather than a guessed one — each such name says why, in plain words, on its own page.</p>
 <h2>What gets graded</h2>
 <p>Only scores that clear the full bar: <b>75 or more out of 100, on 3 or more recorded days in a row</b>. Scores in the watching range (45–74) are published as scores, but they are never graded and never enter the record. A score that clears the bar enters the ledger the same day, before its outcome can be known — there is no choosing afterwards.</p>
+<h2>The graded set — and how a name joins it</h2>
+<p>The record began with 29 names — the founding set, graded since 20 Jul 2026. The set grows, but only through a gate, and only forwards:</p>
+<ul>
+<li><b>The trading floor.</b> A name must trade enough for its grades to mean something. Where the number of shares it has issued is on file, its market value must be at least ₦25 billion. And its trading volume — averaged across the days the engine has recorded for it — must be at least 1,000 shares a day. Where no share count is on file, the volume test alone decides.</li>
+<li><b>Recorded days.</b> The engine must have scored the name on at least 10 recorded days. One good day proves nothing; a run of recorded days is what a grade can stand on.</li>
+<li><b>Forwards only.</b> A name that passes both joins the graded set on that day. Its grades count from the joining day forward — never backwards into the record that already stands. Its page shows the day it joined, and its graded count starts at 0.</li>
+</ul>
+<p>Today, no name outside the founding 29 has finished the gate — the full board has only just started being scored, so every candidate is still collecting its recorded days. The names that already pass the trading floor are marked on their pages as collecting days.</p>
 <h2>The grade</h2>
 <ul>
 <li><b>When:</b> 14 calendar days after the score.</li>
@@ -101,7 +129,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:14px;color:v
 <li>The price-frozen check runs before publishing — a score whose exit price equals its entry price is excluded, with the reason printed.</li>
 <li>A day with no verified price list is a day with no grades, and the ledger says so. A stated gap beats a guessed price.</li>
 </ul>
-<footer>Scores and method only. Not advice.<br>Sabi — staging build. The name and web address are placeholders while the product is tested.</footer>
+<footer>Scores and method only. Not advice.<br>Sabi — Nigeria&#x27;s public scorekeeper · https://tolulop3.github.io/sabi</footer>
 </div>
 <script>
 (function(){
