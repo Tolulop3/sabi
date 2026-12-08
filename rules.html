@@ -51,7 +51,7 @@ footer{position:relative;z-index:1;background:#050507;border-top:1px solid var(-
 .footrec{color:var(--mint);font-weight:700;font-size:19px;text-decoration:none}
 /* board layout */
 .board{display:grid;grid-template-columns:400px 1fr;gap:24px;margin-top:24px;
-grid-template-areas:'lesson search' 'record story' 'record news' 'grading ext' 'watchlist cards' '. note' '. request'}
+grid-template-areas:'lesson search' 'record ext' 'record story' 'grading news' 'watchlist cards' '. note' '. request'}
 .a-record{grid-area:record}.a-grading{grid-area:grading}.a-watch{grid-area:watchlist}.a-lesson{grid-area:lesson}
 .board>*{min-width:0}
 .a-search{grid-area:search}.a-story{grid-area:story}.a-news{grid-area:news}.a-ext{grid-area:ext}.a-cards{grid-area:cards}
@@ -111,6 +111,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 34px rgba(0,0,0,.55)}
 .tickpill{font-family:'SpaceMono',monospace;font-weight:700;font-size:17px;background:var(--panel2);
 border:1px solid var(--line);border-radius:19px;padding:8px 16px}
 .nv-grid{display:grid;grid-template-columns:7fr 5fr;gap:24px;margin-top:20px;align-items:start}
+.nv-grid>*{min-width:0}
 .ing{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
 .ing:last-child{border-bottom:0}.ing b{text-align:right}
 .arc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
@@ -143,14 +144,14 @@ td{padding:9px 8px;border-bottom:1px solid #23232b;vertical-align:top}
 .door:hover{text-decoration:underline}
 @media (max-width:1000px){
  .wrap{padding:20px 16px 0}.footin{padding:18px 16px}
- .board{grid-template-columns:1fr;grid-template-areas:'lesson' 'record' 'search' 'story' 'news' 'ext' 'cards' 'note' 'request' 'grading' 'watchlist'}
+ .board{grid-template-columns:1fr;grid-template-areas:'lesson' 'record' 'search' 'ext' 'story' 'news' 'cards' 'note' 'request' 'grading' 'watchlist'}
  .grid{grid-template-columns:1fr}.nv-grid{grid-template-columns:1fr}
  .brand{font-size:38px}.descriptor{font-size:17px}.pagesub{font-size:15px}
  .bignum{font-size:64px}.arc{grid-template-columns:repeat(2,1fr)}
  .searchrow input{font-size:19px}
  .a-story .nc-price{font-size:42px !important}
  .mv-name{font-size:19px}.mv-price{font-size:20px}.door{font-size:18px}
- .nc-top{flex-wrap:wrap}.mover{flex-wrap:wrap}
+ .nc-top{flex-wrap:wrap}.mover{flex-wrap:wrap}.pricerow{flex-wrap:wrap}
 }
 </style></head><body><div class="wrap">
 <header class="top">
