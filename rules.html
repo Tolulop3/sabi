@@ -51,7 +51,7 @@ footer{position:relative;z-index:1;background:#050507;border-top:1px solid var(-
 .footrec{color:var(--mint);font-weight:700;font-size:19px;text-decoration:none}
 /* board layout */
 .board{display:grid;grid-template-columns:400px 1fr;gap:24px;margin-top:24px;
-grid-template-areas:'lesson search' 'record ext' 'record story' 'grading news' 'watchlist cards' '. note' '. request'}
+grid-template-areas:'lesson ext' 'record story' 'grading news' 'watchlist cards' '. note' '. request'}
 .a-record{grid-area:record}.a-grading{grid-area:grading}.a-watch{grid-area:watchlist}.a-lesson{grid-area:lesson}
 .board>*{min-width:0}
 .a-search{grid-area:search}.a-story{grid-area:story}.a-news{grid-area:news}.a-ext{grid-area:ext}.a-cards{grid-area:cards}
@@ -69,6 +69,10 @@ padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:
 .searchrow input{flex:1;background:transparent;border:0;color:var(--cream);font-size:23px;outline:none;min-width:0}
 .searchrow input::placeholder{color:var(--faint)}
 .searchbtn{flex:none}
+.headsearch{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:10px 14px;margin-top:18px}
+.recfilter{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.recfilter input[type=text]{flex:1;min-width:180px}
+.recfilter select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--cream);font-size:16px;padding:12px}
 .secbtn{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;background:transparent;border:0;color:var(--cream);padding:0;cursor:pointer;text-align:left;font-family:inherit}
 .secstate{color:var(--mint);font-weight:700;font-size:15px;white-space:nowrap}
 .sugg{border-top:1px solid var(--line);margin-top:10px}
@@ -193,7 +197,7 @@ padding:13px 24px;font-size:16px;font-weight:700;text-decoration:none;letter-spa
 .chart svg{width:100%;height:auto;display:block}
 @media (max-width:1000px){
  .wrap{padding:20px 16px 0}.footin{padding:18px 16px}
- .board{grid-template-columns:1fr;grid-template-areas:'lesson' 'record' 'search' 'ext' 'story' 'news' 'cards' 'note' 'request' 'grading' 'watchlist'}
+ .board{grid-template-columns:1fr;grid-template-areas:'lesson' 'record' 'ext' 'story' 'news' 'cards' 'note' 'request' 'grading' 'watchlist'}
  .grid{grid-template-columns:1fr}.nv-grid{grid-template-columns:1fr}
  .brand{font-size:38px}.descriptor{font-size:17px}.pagesub{font-size:15px}
  .bignum{font-size:64px}.arc{grid-template-columns:repeat(2,1fr)}
@@ -215,16 +219,13 @@ padding:13px 24px;font-size:16px;font-weight:700;text-decoration:none;letter-spa
 <div><div class="brand">SABI</div><div class="descriptor">Nigeria&#x27;s public scorekeeper</div><nav class="main"><a href="index.html">The board</a><a href="ledger.html">The ledger — every graded score</a><a href="rules.html">Grading rules</a></nav></div>
 <div class="headright"><span class="pagepill">GRADING RULES</span><div class="pagesub">How every score is graded</div></div>
 </header>
+<div class="searchrow headsearch"><span class="faint" style="font-size:23px">⌕</span>
+<input type="text" id="lk-head" placeholder="Look up any company" autocomplete="off">
+<button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
+<div class="sugg" id="sugg-head" style="display:none"></div>
+<p id="nomatch-head" style="display:none;margin:10px 0 0;font-size:17px;color:var(--amber)">Not on the board — Sabi tracks 147 companies. Check the spelling, or tap THE BOARD above.</p>
 
 <p class="dim" style="font-size:19px;margin-top:22px">How every score on this site is graded. These rules are the engine's own, written down as they already run. A change to any rule is a new version, announced here before it applies — grades are never re-worked under new rules.</p>
-
-<div class="card" style="margin-top:24px"><div class="kicker amber">LOOK UP A COMPANY</div>
-<div class="searchrow" style="margin-top:12px"><span class="faint" style="font-size:23px">⌕</span>
-<input type="text" id="lk-ledger" placeholder="Company name — e.g. Oando" autocomplete="off">
-<button type="button" class="searchbtn" onclick="ledgerGo()">SEARCH</button></div>
-<div class="sugg" id="sugg-ledger" style="display:none"></div>
-<p class="small faint" style="margin:8px 0 0">Start typing — tap a name to open its page.</p>
-<p id="nomatch-ledger" style="display:none;margin:10px 0 0;font-size:17px;color:var(--amber)">Not on the board — Sabi tracks 147 companies. Check the spelling, or <a href="index.html#/board" style="color:var(--mint);font-weight:700">open the full board</a>.</p></div>
 <div class="card" style="margin-top:20px"><div class="kicker">WHAT A SCORE MEANS, IN PLAIN WORDS</div>
 <p style="font-size:18px">A score is out of 100. It reads the conditions around the share today — its sector, oil, the naira, the wider market, and the share&#x27;s own price path. Higher means conditions are stronger. It is not a grade of the company, and it is not a prediction.</p>
 <ul>
@@ -405,49 +406,94 @@ document.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('.star') : null;
   if(b){ e.preventDefault(); e.stopPropagation(); wlToggle(b.getAttribute('data-sym')); }
 });
-/* ledger lookup — the ledger carries no name views of its own, so a hit
-   crosses to the board page that holds them (seed-feedback fix, Dec 8:
-   the ledger had no search at all and its company names went nowhere) */
-function ledgerResolve(q){
+/* universal lookup — the header search bar lives on every page and
+   resolves ANY tracked company (Dec 9 spec): a scored name lands on its
+   page with its history; an unscored name lands on its page with its
+   price and the plain reason it carries no score. NAMEBASE crosses from
+   the ledger/rules pages to the board page that holds the views. */
+function nameMatch(name, ql){
+  var nl = name.toLowerCase();
+  if(nl.indexOf(ql) >= 0) return true;
+  var words = ql.split(/\s+/);
+  if(words.length < 2) return false;
+  for(var i=0;i<words.length;i++){ if(words[i] && nl.indexOf(words[i]) < 0) return false; }
+  return true;
+}
+function crossResolve(q){
   q = (q || '').trim(); if(!q) return null;
   var qu = q.toUpperCase();
   if(HOVER[qu]) return qu;
   var ks = Object.keys(HOVER);
   for(var i=0;i<ks.length;i++){ if(ks[i].indexOf(qu) === 0) return ks[i]; }
   var ql = q.toLowerCase();
-  for(var i=0;i<ks.length;i++){ if(HOVER[ks[i]].name.toLowerCase().indexOf(ql) >= 0) return ks[i]; }
+  for(var i=0;i<ks.length;i++){ if(nameMatch(HOVER[ks[i]].name, ql)) return ks[i]; }
   return null;
 }
-function ledgerGo(){
-  var inp = document.getElementById('lk-ledger'); if(!inp) return;
-  var t = ledgerResolve(inp.value);
-  if(t){ location.href = 'index.html#/name/' + t; return; }
-  var el = document.getElementById('nomatch-ledger'); if(el) el.style.display = '';
+function headGo(){
+  var inp = document.getElementById('lk-head'); if(!inp) return;
+  var t = crossResolve(inp.value);
+  if(t){ location.href = NAMEBASE + '#/name/' + t; return; }
+  var el = document.getElementById('nomatch-head'); if(el) el.style.display = '';
 }
 (function(){
-  var inp = document.getElementById('lk-ledger'); if(!inp) return;
-  var box = document.getElementById('sugg-ledger');
+  var inp = document.getElementById('lk-head'); if(!inp) return;
+  var box = document.getElementById('sugg-head');
   function render(){
     var q = inp.value.trim().toLowerCase();
-    var nm = document.getElementById('nomatch-ledger'); if(nm) nm.style.display = 'none';
+    var nm = document.getElementById('nomatch-head'); if(nm) nm.style.display = 'none';
     if(!q || !box){ if(box){ box.style.display='none'; box.innerHTML=''; } return; }
     var ks = Object.keys(HOVER), rows = [];
     for(var i=0;i<ks.length && rows.length<6;i++){
       var s = ks[i], n = HOVER[s];
-      if(s.toLowerCase().indexOf(q) === 0 || n.name.toLowerCase().indexOf(q) >= 0){
+      if(s.toLowerCase().indexOf(q) === 0 || nameMatch(n.name, q)){
         rows.push('<div class="suggrow" data-sym="' + s + '"><b>' + n.name + '</b><span class="faint">' + s + '</span></div>');
       }
     }
     if(!rows.length){ box.style.display='none'; box.innerHTML=''; return; }
     box.innerHTML = rows.join(''); box.style.display = '';
     box.querySelectorAll('.suggrow').forEach(function(r){
-      r.addEventListener('pointerdown', function(e){ e.preventDefault(); location.href = 'index.html#/name/' + r.getAttribute('data-sym'); });
+      r.addEventListener('pointerdown', function(e){ e.preventDefault(); location.href = NAMEBASE + '#/name/' + r.getAttribute('data-sym'); });
     });
   }
   inp.addEventListener('input', render);
   inp.addEventListener('focus', render);
   inp.addEventListener('blur', function(){ setTimeout(function(){ if(box) box.style.display='none'; }, 150); });
-  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); ledgerGo(); } });
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); headGo(); } });
+})();
+/* the record, filterable — company text, outcome and score band narrow
+   the 267 live; the first 30 show until asked for more (Dec 9 redesign) */
+(function(){
+  var q = document.getElementById('rec-q'); if(!q) return;
+  var out = document.getElementById('rec-out'), band = document.getElementById('rec-band'),
+      count = document.getElementById('rec-count'), more = document.getElementById('rec-more'),
+      rows = Array.prototype.slice.call(document.querySelectorAll('#rectable tr[data-q]')),
+      CAP = 30, expanded = false;
+  function apply(){
+    var qv = q.value.trim().toLowerCase(), ov = out.value, bv = band.value;
+    var filtering = !!(qv || ov !== 'all' || bv !== 'all');
+    var matched = 0;
+    rows.forEach(function(r){
+      var ok = (!qv || r.getAttribute('data-q').indexOf(qv) >= 0)
+        && (ov === 'all' || r.getAttribute('data-out') === ov)
+        && (bv === 'all' || r.getAttribute('data-band') === bv);
+      var vis = ok && (filtering || expanded || matched < CAP);
+      if(ok) matched++;
+      r.style.display = vis ? '' : 'none';
+    });
+    if(count) count.textContent = filtering
+      ? ('Showing ' + matched + ' of ' + rows.length + ' grades')
+      : (expanded ? ('Showing all ' + rows.length + ' grades') : ('Showing the first ' + CAP + ' of ' + rows.length + ' grades'));
+    if(more) more.style.display = filtering ? 'none' : '';
+  }
+  q.addEventListener('input', apply);
+  out.addEventListener('change', apply);
+  band.addEventListener('change', apply);
+  if(more) more.addEventListener('click', function(){
+    expanded = !expanded;
+    more.textContent = expanded ? 'Show the first ' + CAP : 'Show all ' + rows.length + ' grades';
+    apply();
+  });
+  apply();
 })();
 </script>
 
