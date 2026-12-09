@@ -223,7 +223,7 @@ padding:13px 24px;font-size:16px;font-weight:700;text-decoration:none;letter-spa
 <input type="text" id="lk-head" placeholder="Look up any company" autocomplete="off">
 <button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
 <div class="sugg" id="sugg-head" style="display:none"></div>
-<p id="nomatch-head" style="display:none;margin:10px 0 0;font-size:17px;color:var(--amber)">Not on the board — Sabi tracks 147 companies. Check the spelling, or tap THE BOARD above.</p>
+<p id="nomatch-head" style="display:none;margin:10px 0 0;font-size:17px;color:var(--amber)">Not covered yet — Sabi tracks 147 companies, and this name has been noted. Check the spelling, or tap THE BOARD above.</p>
 
 <div id="boardview">
 <div id="routemiss" class="card" style="display:none;margin-top:24px;padding:16px 22px"><p style="margin:0;font-size:18px">That name isn't on the board — here are the 147 that are.</p></div>
@@ -1136,6 +1136,13 @@ function headGo(){
   var inp = document.getElementById('lk-head'); if(!inp) return;
   var t = crossResolve(inp.value);
   if(t){ location.href = NAMEBASE + '#/name/' + t; return; }
+  /* a failed search is data, not a dead end: the name is logged on the
+     same free counter the page tallies use, so uncovered names people
+     actually ask for become the C2 read (Strategist, Dec 9) */
+  try{
+    var slug = inp.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+    if(slug){ new Image().src = 'https://abacus.jasoncameron.dev/hit/sabi-search-miss/' + slug; }
+  }catch(e){}
   var el = document.getElementById('nomatch-head'); if(el) el.style.display = '';
 }
 (function(){
@@ -1197,25 +1204,6 @@ function headGo(){
     apply();
   });
   apply();
-})();
-</script>
-
-<script>
-(function(){
-  try{
-    var q = new URLSearchParams(location.search);
-    var ref = q.get('ref') || localStorage.getItem('sabi_ref') || 'direct';
-    if(q.get('ref')) localStorage.setItem('sabi_ref', ref);
-    window.SABI_REF = ref;
-    var page = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace('.html','');
-    var key = encodeURIComponent(page + '--' + ref);
-    fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key).catch(function(){});
-    var f = document.getElementById('reqform');
-    if(f){ f.addEventListener('submit', function(e){
-      var t = (document.getElementById('req_ticker').value || '').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40) || 'blank';
-      fetch('https://abacus.jasoncameron.dev/hit/sabi-requests/' + encodeURIComponent(ref + '--' + t)).catch(function(){});
-    }); }
-  }catch(e){}
 })();
 </script>
 </body></html>
