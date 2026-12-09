@@ -73,6 +73,8 @@ padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:
 .recfilter{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .recfilter input[type=text]{flex:1;min-width:180px}
 .recfilter select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--cream);font-size:16px;padding:12px}
+.sharerow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.sharerow .sharebtn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 18px;color:var(--cream);font-weight:700;font-size:15px;background:var(--panel2);text-decoration:none;cursor:pointer;font-family:inherit}
 .secbtn{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;background:transparent;border:0;color:var(--cream);padding:0;cursor:pointer;text-align:left;font-family:inherit}
 .secstate{color:var(--mint);font-weight:700;font-size:15px;white-space:nowrap}
 .sugg{border-top:1px solid var(--line);margin-top:10px}
@@ -286,7 +288,6 @@ padding:13px 24px;font-size:16px;font-weight:700;text-decoration:none;letter-spa
 </div>
 <footer><div class="footin">
 <div><span class="footbrand">SABI</span>&nbsp;&nbsp;<span class="footline">Nigeria&#x27;s public scorekeeper · Scores and method only. Not advice.</span></div>
-<a class="footrec" href="ledger.html">Full record: tolulop3.github.io/sabi</a>
 </div></footer>
 <div id="hover" role="tooltip"></div>
 
@@ -467,6 +468,12 @@ function headGo(){
   inp.addEventListener('blur', function(){ setTimeout(function(){ if(box) box.style.display='none'; }, 150); });
   inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); headGo(); } });
 })();
+function copyLink(btn, url){
+  function done(){ if(btn) btn.textContent = 'Link copied'; }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, done); return; }
+  var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done();
+}
 /* the record, filterable — company text, outcome and score band narrow
    the 267 live; the first 30 show until asked for more (Dec 9 redesign) */
 (function(){
@@ -513,6 +520,25 @@ function headGo(){
     apply();
   });
   apply();
+})();
+</script>
+
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var ref = q.get('ref') || localStorage.getItem('sabi_ref') || 'direct';
+    if(q.get('ref')) localStorage.setItem('sabi_ref', ref);
+    window.SABI_REF = ref;
+    var page = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace('.html','');
+    var key = encodeURIComponent(page + '--' + ref);
+    fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key).catch(function(){});
+    var f = document.getElementById('reqform');
+    if(f){ f.addEventListener('submit', function(e){
+      var t = (document.getElementById('req_ticker').value || '').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40) || 'blank';
+      fetch('https://abacus.jasoncameron.dev/hit/sabi-requests/' + encodeURIComponent(ref + '--' + t)).catch(function(){});
+    }); }
+  }catch(e){}
 })();
 </script>
 </body></html>
