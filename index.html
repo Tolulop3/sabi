@@ -216,11 +216,11 @@ padding:13px 24px;font-size:16px;font-weight:700;text-decoration:none;letter-spa
 }
 </style></head><body><div class="wrap">
 <header class="top">
-<div><div class="brand">SABI</div><div class="descriptor">Nigeria&#x27;s public scorekeeper</div><nav class="main"><a href="index.html">The board</a><a href="ledger.html">The ledger — every graded score</a><a href="rules.html">Grading rules</a></nav></div>
+<div><div class="brand">SABI</div><div class="descriptor">Nigeria&#x27;s public scorekeeper</div><nav class="main"><a href="index.html">The board</a><a href="ledger.html">Our record — every graded score</a><a href="rules.html">Grading rules</a></nav></div>
 <div class="headright"><span class="pagepill">THE BOARD</span><div class="pagesub">Data as of Tue, Dec 8, 2026 · 109 companies carry a score · 147 tracked in all</div></div>
 </header>
 <div class="searchrow headsearch"><span class="faint" style="font-size:23px">⌕</span>
-<input type="text" id="lk-head" placeholder="Look up any company" autocomplete="off">
+<input type="text" id="lk-head" placeholder="Check any stock" autocomplete="off">
 <button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
 <div class="sugg" id="sugg-head" style="display:none"></div>
 <p id="nomatch-head" style="display:none;margin:10px 0 0;font-size:17px;color:var(--amber)">Not covered yet — Sabi tracks 147 companies, and this name has been noted. Check the spelling, or tap THE BOARD above.</p>
@@ -1175,9 +1175,19 @@ function headGo(){
 (function(){
   var q = document.getElementById('rec-q'); if(!q) return;
   var out = document.getElementById('rec-out'), band = document.getElementById('rec-band'),
+      sortSel = document.getElementById('rec-sort'),
       count = document.getElementById('rec-count'), more = document.getElementById('rec-more'),
+      table = document.getElementById('rectable'),
       rows = Array.prototype.slice.call(document.querySelectorAll('#rectable tr[data-q]')),
       CAP = 30, expanded = false;
+  function sortRows(){
+    var dir = sortSel && sortSel.value === 'asc' ? 1 : -1;
+    rows.sort(function(a, b){
+      var da = a.getAttribute('data-date'), db = b.getAttribute('data-date');
+      return da < db ? -dir : (da > db ? dir : 0);
+    });
+    rows.forEach(function(r){ table.appendChild(r); });
+  }
   function apply(){
     var qv = q.value.trim().toLowerCase(), ov = out.value, bv = band.value;
     var filtering = !!(qv || ov !== 'all' || bv !== 'all');
@@ -1198,6 +1208,8 @@ function headGo(){
   q.addEventListener('input', apply);
   out.addEventListener('change', apply);
   band.addEventListener('change', apply);
+  if(sortSel) sortSel.addEventListener('change', function(){ sortRows(); apply(); });
+  sortRows();
   if(more) more.addEventListener('click', function(){
     expanded = !expanded;
     more.textContent = expanded ? 'Show the first ' + CAP : 'Show all ' + rows.length + ' grades';
