@@ -527,29 +527,4 @@ function copyLink(btn, url){
   apply();
 })();
 </script>
-
-<script>
-(function(){
-  try{
-    var q = new URLSearchParams(location.search);
-    var ref = q.get('ref') || localStorage.getItem('sabi_ref') || 'direct';
-    if(q.get('ref')) localStorage.setItem('sabi_ref', ref);
-    window.SABI_REF = ref;
-    var page = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace('.html','');
-    var key = encodeURIComponent(page + '--' + ref);
-    /* once per browser session per page+ref (Tolulope's tap, Dec 9):
-       reloads must not inflate the count */
-    var guard = 'sabi_counted_' + key;
-    if(!sessionStorage.getItem(guard)){
-      sessionStorage.setItem(guard, '1');
-      fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key).catch(function(){});
-    }
-    var f = document.getElementById('reqform');
-    if(f){ f.addEventListener('submit', function(e){
-      var t = (document.getElementById('req_ticker').value || '').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40) || 'blank';
-      fetch('https://abacus.jasoncameron.dev/hit/sabi-requests/' + encodeURIComponent(ref + '--' + t)).catch(function(){});
-    }); }
-  }catch(e){}
-})();
-</script>
 </body></html>
