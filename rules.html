@@ -69,6 +69,8 @@ padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:
 .searchrow input{flex:1;background:transparent;border:0;color:var(--cream);font-size:23px;outline:none;min-width:0}
 .searchrow input::placeholder{color:var(--faint)}
 .searchbtn{flex:none}
+.secbtn{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;background:transparent;border:0;color:var(--cream);padding:0;cursor:pointer;text-align:left;font-family:inherit}
+.secstate{color:var(--mint);font-weight:700;font-size:15px;white-space:nowrap}
 .sugg{border-top:1px solid var(--line);margin-top:10px}
 .suggrow{display:flex;justify-content:space-between;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:19px}
 .suggrow:last-child{border-bottom:0}
@@ -344,9 +346,34 @@ function highlightTickers(root){
     node.parentNode.replaceChild(frag, node);
   });
 }
-function toggleGrades(id){
+function toggleGrades(id, el){
   var e = document.getElementById(id);
-  if(e){ e.style.display = (e.style.display === 'none') ? '' : 'none'; }
+  if(e){ var open = e.style.display === 'none'; e.style.display = open ? '' : 'none';
+    if(el) el.textContent = open ? 'Hide the grades ‹' : 'See every grade ›'; }
+}
+/* collapsible sections — the answer stays on top; deeper sections open
+   behind a clear tap target, and the choice is remembered for the page
+   session (Tolulope, Dec 8: "pages are still long — we should be able
+   to collapse, expand") */
+window.SABI_OPEN = window.SABI_OPEN || {};
+function toggleSec(id, btn){
+  var body = document.querySelector('[data-sec="' + id + '"]');
+  if(!body) return;
+  var open = body.style.display === 'none';
+  body.style.display = open ? '' : 'none';
+  window.SABI_OPEN[id] = open;
+  if(btn){ var st = btn.querySelector('.secstate'); if(st) st.textContent = open ? 'Tap to close ▾' : 'Tap to open ▸'; btn.setAttribute('aria-expanded', String(open)); }
+}
+function applySecState(root){
+  (root || document).querySelectorAll('[data-sec]').forEach(function(b){
+    if(window.SABI_OPEN[b.getAttribute('data-sec')]) b.style.display = '';
+  });
+  (root || document).querySelectorAll('[data-secbtn]').forEach(function(btn){
+    if(window.SABI_OPEN[btn.getAttribute('data-secbtn')]){
+      var st = btn.querySelector('.secstate'); if(st) st.textContent = 'Tap to close ▾';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
 }
 /* watchlist — saved in this browser only, no account */
 function wlGet(){ try{ return JSON.parse(localStorage.getItem('sabi_watchlist') || '[]'); }catch(e){ return []; } }
