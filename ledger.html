@@ -169,6 +169,7 @@ border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1
 .ranges{display:flex;gap:6px;margin:18px 0 6px}
 .ranges button{background:none;border:0;color:var(--dim);font:600 13px var(--font);padding:9px 14px;
 border-radius:8px;cursor:pointer;min-height:40px}
+.ranges button:disabled{opacity:.35;cursor:default}
 .ranges button.on{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .chartbox{position:relative}
 canvas.pxchart{cursor:crosshair;touch-action:pan-y;display:block}
@@ -678,9 +679,10 @@ function drawChart(cv, hoverIdx){
   var rp = wrap ? wrap.querySelector('.rangepct') : null;
   if(rp && pts.length > 1){
     var rch = (pts[pts.length-1][1]/pts[0][1] - 1) * 100;
+    var span = pts.length >= n ? 'in ' + range : 'since ' + fmtDate(pts[0][0]);
     rp.innerHTML = '<span class="' + (rch >= 0 ? 'up' : 'down') + '">'
       + (rch >= 0 ? '+' : '') + rch.toFixed(1) + '%</span> '
-      + '<span style="color:var(--dim);font-weight:400">in ' + range + '</span>';
+      + '<span style="color:var(--dim);font-weight:400">' + span + '</span>';
   }
   var dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = 220;
   if(!W) return;
@@ -700,8 +702,8 @@ function drawChart(cv, hoverIdx){
   ctx.globalAlpha = 1;
   var meta = cv.parentElement ? cv.parentElement.querySelector('.chartmeta') : null;
   if(meta){
-    meta.innerHTML = '<span>' + pts[0][0] + '</span><span>Low ' + ngnFmt(Math.min.apply(null,vals))
-      + ' · High ' + ngnFmt(Math.max.apply(null,vals)) + '</span><span>' + pts[pts.length-1][0] + '</span>';
+    meta.innerHTML = '<span>' + fmtDate(pts[0][0]) + '</span><span>Low ' + ngnFmt(Math.min.apply(null,vals))
+      + ' · High ' + ngnFmt(Math.max.apply(null,vals)) + '</span><span>' + fmtDate(pts[pts.length-1][0]) + '</span>';
   }
   cv._pts = pts; cv._W = W; cv._X = X; cv._Y = Y;
   if(hoverIdx != null && pts[hoverIdx]){
