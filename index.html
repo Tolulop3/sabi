@@ -64,7 +64,7 @@ border-radius:12px;padding:0 8px 0 16px;height:52px}
 cursor:pointer;border-top:1px solid var(--line);font-size:15px}
 .suggrow:first-child{border-top:0}
 .suggrow b{font-weight:600}
-.lbl{color:var(--dim);font-size:13px;font-weight:500;margin:26px 0 10px}
+.lbl{color:var(--ink);font-size:14.5px;font-weight:700;margin:26px 0 10px}
 .chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;background:var(--surface);min-width:150px;max-width:260px}
@@ -94,10 +94,13 @@ border-bottom:1px solid var(--line);cursor:pointer;text-decoration:none}
 .record .b{color:var(--dim);font-size:13.5px;margin-top:3px}
 .chev{color:var(--faint);font-size:20px}
 .ext{display:none}
-@media(min-width:900px){.ext{display:flex;justify-content:space-between;align-items:center;gap:20px;
-padding:22px 0;border-bottom:1px solid var(--line)}
-.ext .a{font-weight:600}.ext .b{color:var(--dim);font-size:14px;margin-top:3px;line-height:1.5}}
 .extimg{display:none}
+@media(min-width:900px){.extimg{display:block}.ext{display:flex;justify-content:space-between;align-items:center;gap:20px;
+padding:22px 0;border-bottom:1px solid var(--line)}
+.ext .a{font-weight:600}.ext .b{color:var(--dim);font-size:14px;margin-top:3px;line-height:1.5}
+.extbtn{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;border:0}
+.extbtn[disabled]{opacity:.45;cursor:not-allowed}
+.extimg{width:220px;max-width:42%;border-radius:12px;flex:none;height:auto}}
 .railsec{padding:20px 0 4px;border-bottom:1px solid var(--line)}
 .railsec .lbl{margin:0 0 10px}
 .railsec svg{max-width:100%;height:auto}
@@ -311,12 +314,14 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <div style="margin-top:10px"><svg width="320" height="44" viewBox="0 0 320 44" aria-hidden="true"><polyline points="0.0,30.8 16.8,29.4 33.7,29.4 50.5,34.0 67.4,34.0 84.2,37.4 101.1,37.4 117.9,42.0 134.7,40.9 151.6,33.3 168.4,25.1 185.3,16.1 202.1,8.9 218.9,4.3 235.8,2.0 252.6,2.0 269.5,6.6 286.3,8.9 303.2,7.7 320.0,6.6" fill="none" stroke="var(--up)" stroke-width="1.6"/></svg></div>
 <p class="dim" style="font-size:14.5px;line-height:1.55;margin:10px 0 14px">The rights issue is priced at ₦50.00 a share — the close sits below the rights price: ₦48.00 is ₦2.00 under it (-4.0%).</p></div></div>
 <div class="railsec"><div class="lbl">News, in effect</div><div class="newsitem"><div class="h"><span class="tk" data-sym="FIDELITYBK">Fidelity Bank Plc</span> — <a href="https://businessday.ng/companies/article/fidelity-banks-profit-falls-despite-n824bn-gross-earnings-in-h1/" target="_blank" rel="noopener">Fidelity Bank’s profit falls despite N824bn gross earnings in H1</a></div><div class="s">BusinessDay · 2026-12-09</div></div><div class="newsitem"><div class="h"><span class="tk" data-sym="AIRTELAFRI">Airtel Africa Plc</span> — <a href="https://nairametrics.com/2026/12/08/airtel-africa-repurchases-3-52-million-shares-in-first-week-of-new-barclays-buyback-programme/" target="_blank" rel="noopener">Airtel Africa repurchases 3.52 million shares in first week of new Barclays buyback programme</a></div><div class="s">Nairametrics · 2026-12-08</div></div><div class="newsitem"><div class="h"><span class="tk" data-sym="AVACAP">AVA Capital</span> — <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOV045ZTFkNzBNZlNncGFJYW10Sl9ELWhUY3lDUFFvdm1mODRyZUxuTDRBcHhKYmgyY1NPWXVYQVl1MDN0bWtuUksyMzZIbjl0OXIwTHBibTZOc3lQRURCd1hLNE95UnpiQ21teVdWWjJEaUlua3Jibk1nZWpPSFNrYmtOVjVoNmNEbDZlMmJGVGpadXdjdks2WTk3ZHBVdkdIaDVMS0Rn?oc=5" target="_blank" rel="noopener">AVA Capital leads N363.3bn commercial paper quotation on NASD</a></div><div class="s">Business News Nigeria · 2026-12-08</div></div></div>
-<div class="railsec"><div class="lbl">Today's lesson</div>
-<div class="lesson">Day one&#x27;s price is not day two&#x27;s. <span class="dim">Dangote&#x27;s first week proved it four times.</span></div></div>
+<div class="railsec"><div class="lbl">Today's lesson</div><div class="lesson">Oando&#x27;s rights issue is open at ₦50 a share — one new share for every two held. <span class="dim">Acceptance closes Jan 15, 2027; the rights trade separately as OAON until Jan 12.</span></div><div class="small dim" style="margin-top:6px">Source: Oando rights issue circular</div></div>
 <div class="ext ">
 <div><div class="a">Sabi on every page you read</div>
-<div class="b">Hover any ticker on a Nigerian markets page, see its score. The extension is in testing and its download returns when it reads the same live scores as this page — a stale score helps nobody.</div>
+<div class="b">Hover any ticker on a Nigerian markets page, see its score.</div>
+<button type="button" class="extbtn" disabled aria-disabled="true">Get the extension — free</button>
+<div class="b" style="margin-top:8px">In testing — the download opens when it reads the same live scores as this page. A stale score helps nobody.</div>
 <div class="b" style="margin-top:8px">The hover is live on this page too — try it: Guaranty Trust Holding (<span class="tk" data-sym="GTCO">GTCO</span>) is one of the 147 companies the board tracks.</div></div>
+<img class="extimg" src="ProductVisual_ExtensionOnNews_2026-12-07.png" alt="The Sabi extension at work on a Nigerian markets page">
 </div>
 </div>
 <div class="board-rest">
