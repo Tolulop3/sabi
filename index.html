@@ -364,7 +364,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <script>
 var READ = {};
 function loadName(sym, cb){ if(READ[sym]) return cb();
-  fetch('names.json').then(function(r){if(!r.ok) throw 0; return r.json()})
+  fetch('names-' + ([...sym].reduce(function(a,c){return a+c.charCodeAt(0)},0)%8) + '.json').then(function(r){if(!r.ok) throw 0; return r.json()})
   .then(function(d){READ=d;cb();})
   .catch(function(){ var rv=document.getElementById('readview');
     rv.innerHTML='<p class="dim" style="padding:24px 0">This page could not load on this connection yet. <a href="javascript:location.reload()" style="color:var(--accent)">Tap to try again</a></p>';}); }
