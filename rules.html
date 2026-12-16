@@ -305,7 +305,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <p>The board lists every name the exchange's price feed carries — 147 names today — and every one of them can be looked up. Names in the graded set (below) carry the public record. Every other name carries a <b>read</b>: its score, its price, and how many days of prices sit behind the score. A read is published as a score only; it is never graded and never enters the record.</p>
 <p style="margin-bottom:0">38 names carry no score yet. Where the feed's own grouping mixes kinds of companies that the engine reads with different yardsticks, no score is shown rather than a guessed one — each such name says why, in plain words, on its own page.</p></div>
 <div style="padding:18px 0;border-bottom:1px solid var(--line)"><div class="lbl" style="margin-top:0">WHAT GETS GRADED</div>
-<p style="margin-bottom:0">Only scores that clear the full bar: <b>75 or more out of 100, on 3 or more recorded days in a row</b>. Scores in the watching range (45–74) are published as scores, but they are never graded and never enter the record. A score that clears the bar enters the ledger the same day, before its outcome can be known — there is no choosing afterwards.</p></div>
+<p style="margin-bottom:0">Only scores that clear the full bar: <b>75 or more out of 100, on 3 or more recorded days in a row</b>. Scores in the watching range (45–74) are published as scores, but they are never graded and never enter the record. (The ledger's score column shows the signal-day score — the score on the first of the 3 days — so graded rows can read below 75 there.) A score that clears the bar enters the ledger the same day, before its outcome can be known — there is no choosing afterwards.</p></div>
 <div style="padding:18px 0;border-bottom:1px solid var(--line)"><div class="lbl" style="margin-top:0">THE GRADED SET — AND HOW A NAME JOINS IT</div>
 <p>The record began with 29 names — the founding set, graded since 20 Jul 2026. The set grows, but only through a gate, and only forwards:</p>
 <ul>
@@ -524,12 +524,12 @@ function wlRender(){
 (function(){
   var box = document.getElementById('onboard'); if(!box) return;
   try{ if(localStorage.getItem('sabi_onboarded') || wlGet().length) return; }catch(e){ return; }
-  var PICKS = ['GTCO','MTNN','DANGCEM','ZENITHBANK','ACCESSCORP','UBA','SEPLAT','BUAFOODS','AIRTELAFRI','TRANSCORP','OANDO','FBNH'].filter(function(s){ return HOVER[s]; });
+  var PICKS = ['GTCO','MTNN','DANGCEM','ZENITHBANK','ACCESSCORP','UBA','SEPLAT','BUAFOODS','AIRTELAFRI','TRANSCORP','OANDO','FIRSTHOLDCO'].filter(function(s){ return HOVER[s]; });
   var chosen = [];
   box.style.display = 'block';
   box.innerHTML = '<div style="border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0">'
     + '<div style="font-weight:700;font-size:18px">Which 3 do you follow?</div>'
-    + '<p class="dim" style="margin:6px 0 12px;font-size:14px">Pick three — your board opens on them, with today's score beside each. No account; saved in this browser.</p>'
+    + '<p class="dim" style="margin:6px 0 12px;font-size:14px">Pick three — your board opens on them, with today’s score beside each. No account; saved in this browser.</p>'
     + '<div id="ob-picks" style="display:flex;flex-wrap:wrap;gap:8px">' + PICKS.map(function(s){
         return '<button type="button" data-ob="' + s + '" style="border:1px solid var(--line);background:none;color:inherit;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer">' + HOVER[s].name + '</button>';
       }).join('') + '</div>'
