@@ -64,7 +64,7 @@ nav.main a:hover{color:var(--ink)}
 .searchwrap{position:sticky;top:0;background:var(--bg);padding:12px 0 10px;z-index:30}
 .searchrow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
 border-radius:12px;padding:0 8px 0 16px;height:52px}
-.searchrow input[type=text]{flex:1;background:none;border:0;outline:0;color:var(--ink);font:400 16px var(--font);min-width:0;padding:0;width:auto}
+.searchrow input[type=text]{flex:1;background:none;border:0;outline:0;color:var(--ink);font:400 16px/1.5 var(--font);line-height:1.5;height:44px;box-sizing:border-box;min-width:0;padding:8px 0;width:auto}
 .searchrow input::placeholder{color:var(--faint)}
 .searchbtn{background:none;border:0;color:var(--accent);font:600 13px var(--font);letter-spacing:.04em;cursor:pointer;padding:10px 12px;min-height:44px}
 .sugg{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden;background:var(--surface)}
@@ -93,7 +93,21 @@ border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:
 .wl-card{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px;background:var(--surface)}
 .wl-card .lbl{margin-top:0}
 .wl-star{border:1px solid var(--accent);color:var(--accent);background:none;border-radius:11px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}
-.wl-star.on{background:var(--accent);color:var(--accent-ink)}
+button.star.wl-star.on{background:var(--accent);color:var(--accent-ink)}
+/* answer-first stock page (Design stock_template_v2, Dec 23): search,
+   strip, name, price, score in first screen; paragraphs below */
+.ans-price{font-size:30px;font-weight:800;margin-top:6px}
+.ans-price .chg{font-size:17px;font-weight:700}
+.ans-grid{display:grid;gap:16px;margin-top:22px;align-items:start}
+@media(min-width:768px){.ans-grid{grid-template-columns:2fr 1fr}}
+.ans-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface)}
+.ans-card .lbl{margin-top:0}
+.ans-score{font-size:52px;font-weight:800;line-height:1.05}
+.ans-score .of{font-size:17px;color:var(--dim);font-weight:700}
+.ans-grid .wl-card{margin-top:0}
+.search-note{color:var(--dim);font-size:13.5px;margin:6px 0 0}
+@media(max-width:767px){.mstrip{gap:10px 16px;padding:12px 14px;margin-top:14px}
+.mstrip div{min-width:calc(50% - 8px)}.mstrip b{font-size:15px}}
 .wl-note{color:var(--dim);font-size:13.5px;line-height:1.55;margin:10px 0 12px}
 .tabs{display:flex;gap:22px;margin-top:8px}
 .tabs button{background:none;border:0;color:var(--dim);font:600 15px var(--font);padding:12px 2px;cursor:pointer;
@@ -302,7 +316,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <div class="pagesub">Data as of Tue, Dec 22, 2026 · 109 scored · 147 tracked</div></div>
 </header>
 <div class="searchwrap"><div class="searchrow"><span class="faint" style="font-size:18px">⌕</span>
-<input type="text" id="lk-head" placeholder="Check any stock or loan app" autocomplete="off">
+<input type="text" id="lk-head" placeholder="presco, gtco, dangcem — any case works" autocomplete="off">
 <button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
 <div class="sugg" id="sugg-head" style="display:none"></div>
 <p id="nomatch-head" style="display:none;margin:10px 0 0;font-size:15px;color:var(--accent)">Not covered yet — Sabi tracks 147 companies and 26 loan apps, and this name has been noted. Check the spelling, or tap The board above.</p></div>
@@ -448,9 +462,9 @@ function askFor(s){
   document.getElementById('request').scrollIntoView();
 }
 function filterBoard(){
-  var q = document.getElementById('lookup2').value.toLowerCase();
+  var q = normQ(document.getElementById('lookup2').value);
   document.querySelectorAll('#fullcards .namecard').forEach(function(c){
-    var hit = c.textContent.toLowerCase().indexOf(q) >= 0;
+    var hit = normQ(c.textContent).indexOf(q) >= 0;
     if(!hit && q && typeof HOVER !== 'undefined' && HOVER[c.getAttribute('data-sym')]){
       hit = aliasMatch(HOVER[c.getAttribute('data-sym')], q);
     }
@@ -464,12 +478,12 @@ function suggWire(inputId, suggId, listId){
   var inp = document.getElementById(inputId), box = document.getElementById(suggId);
   if(!inp || !box) return;
   function render(){
-    var q = inp.value.trim().toLowerCase();
+    var q = normQ(inp.value);
     if(!q){ box.style.display='none'; box.innerHTML=''; return; }
     var opts = document.querySelectorAll('#' + listId + ' option'), rows = [];
     for(var i=0;i<opts.length && rows.length<6;i++){
       var v = opts[i].value, label = opts[i].textContent;
-      if(v.toLowerCase().indexOf(q) === 0 || label.toLowerCase().indexOf(q) >= 0){
+      if(normQ(v).indexOf(q) === 0 || normQ(label).indexOf(q) >= 0){
         rows.push('<div class="suggrow" data-sym="' + v + '"><b>' + label + '</b><span class="faint">' + v + '</span></div>');
       }
     }
@@ -734,8 +748,9 @@ document.addEventListener('click', function(e){
    page with its history; an unscored name lands on its page with its
    price and the plain reason it carries no score. NAMEBASE crosses from
    the ledger/rules pages to the board page that holds the views. */
-function nameMatch(name, ql){
-  var nl = name.toLowerCase();
+function normQ(v){ return (v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' '); }
+function nameMatch(name, ql){ ql=normQ(ql);
+  var nl = normQ(name);
   if(nl.indexOf(ql) >= 0) return true;
   var words = ql.split(/\s+/);
   if(words.length < 2) return false;
@@ -743,13 +758,13 @@ function nameMatch(name, ql){
   return true;
 }
 function matchRank(s, n, q){
-  var sl = s.toLowerCase(), nl = n.name.toLowerCase(), al = n.aliases || [], i;
+  q=normQ(q); var sl = normQ(s), nl = normQ(n.name), al = n.aliases || [], i;
   if(sl === q) return 0;
-  for(i=0;i<al.length;i++){ if(al[i].toLowerCase() === q) return 0; }
+  for(i=0;i<al.length;i++){ if(normQ(al[i]) === q) return 0; }
   if(nl.indexOf(q) === 0 || sl.indexOf(q) === 0) return 1;
-  for(i=0;i<al.length;i++){ if(al[i].toLowerCase().indexOf(q) === 0) return 1; }
+  for(i=0;i<al.length;i++){ if(normQ(al[i]).indexOf(q) === 0) return 1; }
   if(nl.indexOf(q) >= 0) return 2;
-  for(i=0;i<al.length;i++){ if(al[i].toLowerCase().indexOf(q) >= 0) return 2; }
+  for(i=0;i<al.length;i++){ if(normQ(al[i]).indexOf(q) >= 0) return 2; }
   if(nameMatch(n.name, q) || aliasMatch(n, q)) return 3;
   return -1;
 }
@@ -759,12 +774,12 @@ function aliasMatch(n, ql){
   return false;
 }
 function crossResolve(q){
-  q = (q || '').trim(); if(!q) return null;
-  var qu = q.toUpperCase();
+  q = normQ(q); if(!q) return null;
+  var qu = q.replace(/ /g,'').toUpperCase();
   if(HOVER[qu]) return qu;
   var ks = Object.keys(HOVER);
   for(var i=0;i<ks.length;i++){ if(ks[i].indexOf(qu) === 0) return ks[i]; }
-  var ql = q.toLowerCase(), best = null, bestRank = 99;
+  var ql = q, best = null, bestRank = 99;
   for(var i=0;i<ks.length;i++){ var r = matchRank(ks[i], HOVER[ks[i]], ql);
     if(r >= 0 && r < bestRank){ bestRank = r; best = ks[i]; if(r === 0) break; } }
   return best;
@@ -773,9 +788,9 @@ function headGo(){
   var inp = document.getElementById('lk-head'); if(!inp) return;
   var t = crossResolve(inp.value);
   if(t){ location.href = NAMEBASE + '#/name/' + t; return; }
-  var ql = inp.value.trim().toLowerCase();
+  var ql = normQ(inp.value);
   for(var i=0;i<LENDERS_JS.length;i++){
-    if(LENDERS_JS[i].name.toLowerCase().indexOf(ql)>=0 || (LENDERS_JS[i].company||'').toLowerCase().indexOf(ql)>=0){
+    if(normQ(LENDERS_JS[i].name).indexOf(ql)>=0 || normQ(LENDERS_JS[i].company||'').indexOf(ql)>=0){
       location.href = NAMEBASE + 'lender/' + LENDERS_JS[i].slug + '.html'; return; } }
   /* a failed search is data, not a dead end: the name is logged on the
      same free counter the page tallies use, so uncovered names people
@@ -790,7 +805,7 @@ function headGo(){
   var inp = document.getElementById('lk-head'); if(!inp) return;
   var box = document.getElementById('sugg-head');
   function render(){
-    var q = inp.value.trim().toLowerCase();
+    var q = normQ(inp.value);
     var nm = document.getElementById('nomatch-head'); if(nm) nm.style.display = 'none';
     if(!q || !box){ if(box){ box.style.display='none'; box.innerHTML=''; } return; }
     var ks = Object.keys(HOVER), hits = [];
@@ -803,7 +818,7 @@ function headGo(){
       return '<div class="suggrow" data-sym="' + h.s + '"><b>' + h.n.name + '</b><span class="faint">' + h.s + '</span></div>';
     });
     LENDERS_JS.forEach(function(L){
-      if(rows.length<6 && (L.name.toLowerCase().indexOf(q)>=0 || (L.company||'').toLowerCase().indexOf(q)>=0))
+      if(rows.length<6 && (normQ(L.name).indexOf(q)>=0 || normQ(L.company||'').indexOf(q)>=0))
         rows.push('<div class="suggrow" data-lender="' + L.slug + '"><b>' + L.name + '</b><span class="faint">loan app</span></div>');
     });
     if(!rows.length){ box.style.display='none'; box.innerHTML=''; return; }
