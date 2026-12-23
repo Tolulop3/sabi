@@ -83,6 +83,18 @@ cursor:pointer;border-top:1px solid var(--line);font-size:15px}
 .strip{display:flex;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:14px;padding:14px 0;
 border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:22px}
 .strip b{color:var(--ink);font-weight:600}
+.mstrip{display:flex;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:22px;background:var(--surface);font-size:14px}
+.mstrip div{min-width:118px}.mstrip span{display:block;color:var(--dim);font-size:12.5px;font-weight:600}
+.mstrip b{display:block;color:var(--ink);font-size:17px;margin-top:3px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{font-weight:700;font-size:16px;cursor:pointer;min-height:24px}
+.faq p{color:var(--dim);line-height:1.6;margin:8px 0 0;font-size:15px}
+.wl-card{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px;background:var(--surface)}
+.wl-card .lbl{margin-top:0}
+.wl-star{border:1px solid var(--accent);color:var(--accent);background:none;border-radius:11px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}
+.wl-star.on{background:var(--accent);color:var(--accent-ink)}
+.wl-note{color:var(--dim);font-size:13.5px;line-height:1.55;margin:10px 0 12px}
 .tabs{display:flex;gap:22px;margin-top:8px}
 .tabs button{background:none;border:0;color:var(--dim);font:600 15px var(--font);padding:12px 2px;cursor:pointer;
 border-bottom:2px solid transparent;min-height:46px}
@@ -364,6 +376,7 @@ a.cr-card{display:block;text-decoration:none;color:var(--ink)}
 </div>
 <div class="lbl">STATUS HISTORY: DATED, NEVER SILENTLY EDITED</div>
 <div class="cr-card cr-hist"><div><time>22 Dec 2026</time>Status read: on fccpc approved list, on fccpc watch list, on fccpc delisted list. Source: FCCPC register. First tracked read in this dataset; earlier history is not shown because no earlier dated read is held.</div></div>
+<div class="faq"><div class="lbl">QUESTIONS PEOPLE ASK</div><details open><summary>Is TopChance licensed?</summary><p>In the FCCPC register read checked 22 Dec 2026, TopChance sits on: the FCCPC approved list; the FCCPC watch list; the FCCPC delisted list. Every list is shown, because a name can sit on more than one at once. Listing is a register fact, not a safety promise.</p></details><details><summary>What does TopChance truly cost?</summary><p>No true cost is shown for TopChance: Only secondary press rate (39-45%/7d), not published terms. The app does not publish terms we can read, so no figure is invented.</p></details><details><summary>How is the call on TopChance graded?</summary><p>No call is made on TopChance: it already sits on the FCCPC delisted list in the register read we hold, so there is nothing to predict. Its status stays shown and dated.</p></details><details><summary>Is this advice?</summary><p>No. Explain only: this page shows licence facts and published cost, with no recommendation either way.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is TopChance licensed?", "acceptedAnswer": {"@type": "Answer", "text": "In the FCCPC register read checked 22 Dec 2026, TopChance sits on: the FCCPC approved list; the FCCPC watch list; the FCCPC delisted list. Every list is shown, because a name can sit on more than one at once. Listing is a register fact, not a safety promise."}}, {"@type": "Question", "name": "What does TopChance truly cost?", "acceptedAnswer": {"@type": "Answer", "text": "No true cost is shown for TopChance: Only secondary press rate (39-45%/7d), not published terms. The app does not publish terms we can read, so no figure is invented."}}, {"@type": "Question", "name": "How is the call on TopChance graded?", "acceptedAnswer": {"@type": "Answer", "text": "No call is made on TopChance: it already sits on the FCCPC delisted list in the register read we hold, so there is nothing to predict. Its status stays shown and dated."}}, {"@type": "Question", "name": "Is this advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Explain only: this page shows licence facts and published cost, with no recommendation either way."}}]}</script>
 <p class="cr-src" style="margin-top:20px">Explain only: this page shows licence facts and published cost, with no recommendation either way.</p>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialService", "name": "TopChance", "description": "TopChance licence status and true cost on Sabi: Nigeria stock and credit scores, graded in public.", "url": "https://tolulop3.github.io/sabi/lender/topchance.html", "isPartOf": {"@type": "WebSite", "name": "Sabi", "url": "https://tolulop3.github.io/sabi/"}}</script>
 
@@ -515,7 +528,10 @@ function wlRender(){
   var a = wlGet();
   document.querySelectorAll('.star').forEach(function(b){
     var on = wlFind(a, b.getAttribute('data-sym')) >= 0;
-    b.classList.toggle('on', on); b.textContent = on ? '\u2605' : '\u2606';
+    b.classList.toggle('on', on);
+    var lbl = b.getAttribute('data-wl-label');
+    b.textContent = lbl ? ((on ? '\u2605 ' : '\u2606 ') + lbl) : (on ? '\u2605' : '\u2606');
+    b.setAttribute('aria-pressed', String(on));
     b.title = on ? 'On your watchlist' : 'Add to your watchlist';
   });
   document.querySelectorAll('.wl-list').forEach(function(box){
@@ -887,6 +903,7 @@ document.addEventListener('click', function(e){
   }
 });
 window.addEventListener('resize', drawCharts);
+wlRender();
 </script>
 
 <script>
