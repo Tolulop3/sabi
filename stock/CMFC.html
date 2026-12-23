@@ -83,6 +83,18 @@ cursor:pointer;border-top:1px solid var(--line);font-size:15px}
 .strip{display:flex;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:14px;padding:14px 0;
 border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:22px}
 .strip b{color:var(--ink);font-weight:600}
+.mstrip{display:flex;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:22px;background:var(--surface);font-size:14px}
+.mstrip div{min-width:118px}.mstrip span{display:block;color:var(--dim);font-size:12.5px;font-weight:600}
+.mstrip b{display:block;color:var(--ink);font-size:17px;margin-top:3px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{font-weight:700;font-size:16px;cursor:pointer;min-height:24px}
+.faq p{color:var(--dim);line-height:1.6;margin:8px 0 0;font-size:15px}
+.wl-card{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px;background:var(--surface)}
+.wl-card .lbl{margin-top:0}
+.wl-star{border:1px solid var(--accent);color:var(--accent);background:none;border-radius:11px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}
+.wl-star.on{background:var(--accent);color:var(--accent-ink)}
+.wl-note{color:var(--dim);font-size:13.5px;line-height:1.55;margin:10px 0 12px}
 .tabs{display:flex;gap:22px;margin-top:8px}
 .tabs button{background:none;border:0;color:var(--dim);font:600 15px var(--font);padding:12px 2px;cursor:pointer;
 border-bottom:2px solid transparent;min-height:46px}
@@ -300,6 +312,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <p style="font-size:16px">Latest close: <b>₦3.46</b> · Data as of 22 Dec 2026</p>
 <p style="margin-top:22px"><a class="door" href="../index.html#/name/CMFC">Open Critical Minerals Financing Corp on the board ›</a></p>
 <p class="dim" style="margin-top:18px">Our record: 267 scores graded. 127 went up, 140 did not. Highest scores have not done best yet.</p>
+<div class="wl-card"><div class="lbl">YOUR WATCHLIST</div><button type="button" class="star wl-star" data-sym="CMFC" data-wl-label="Star CMFC" aria-pressed="false">☆ Star CMFC</button><p class="wl-note">Saved in this browser, no account. Grades for your names land here first.</p><div class="wl-list"><p class="wl-empty">Star a company to keep it here — saved in this browser, no account needed, with the day you added it and its score that day.</p></div></div>
+<div class="faq"><div class="lbl">QUESTIONS PEOPLE ASK</div><details open><summary>What does Critical Minerals Financing Corp&#x27;s score mean?</summary><p>Critical Minerals Financing Corp carries no score today. This company sits in the feed&#x27;s Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score — a missing score is more honest than a guessed one. Its price is still reported daily, with the reason shown rather than hidden. Data as of 22 Dec 2026.</p></details><details><summary>How is Critical Minerals Financing Corp graded?</summary><p>Qualifying scores are checked against the price fourteen days later, in public, and losers are kept. Critical Minerals Financing Corp is read only and not in the graded set, so its scores are published as reads and never graded into the record. The record so far: 267 scores graded, 127 went up, 140 did not.</p></details><details><summary>Is this advice?</summary><p>No. Scores and method only. Nothing here tells you what to do with your money; the score, the method and the graded record are shown so you can judge for yourself.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Critical Minerals Financing Corp's score mean?", "acceptedAnswer": {"@type": "Answer", "text": "Critical Minerals Financing Corp carries no score today. This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one. Its price is still reported daily, with the reason shown rather than hidden. Data as of 22 Dec 2026."}}, {"@type": "Question", "name": "How is Critical Minerals Financing Corp graded?", "acceptedAnswer": {"@type": "Answer", "text": "Qualifying scores are checked against the price fourteen days later, in public, and losers are kept. Critical Minerals Financing Corp is read only and not in the graded set, so its scores are published as reads and never graded into the record. The record so far: 267 scores graded, 127 went up, 140 did not."}}, {"@type": "Question", "name": "Is this advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Scores and method only. Nothing here tells you what to do with your money; the score, the method and the graded record are shown so you can judge for yourself."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Critical Minerals Financing Corp (CMFC) score today", "description": "Critical Minerals Financing Corp (CMFC) on Sabi: Nigeria stock and credit scores, graded in public. No score today, price reported daily with the reason shown.", "url": "https://tolulop3.github.io/sabi/stock/CMFC.html", "about": {"@type": "Corporation", "name": "Critical Minerals Financing Corp", "tickerSymbol": "CMFC"}, "isPartOf": {"@type": "WebSite", "name": "Sabi", "url": "https://tolulop3.github.io/sabi/"}}</script></div>
 </div>
 <footer><div class="footin">
@@ -307,6 +321,58 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <p class="dim" style="font-size:13.5px;margin:8px 0 0">Scores and method only — never advice. Prices from the official NGX price list and public market feeds, dated on every page.</p>
 </div></footer>
 <div id="hover" role="tooltip"></div>
+
+<script>
+(function(){
+ var DATA = {"ABBEYBANK":["Abbey Bank","\u20a66.40",-5.19,null],"ABCTRANS":["Associated Bus Company","\u20a65.30",0.0,null],"ACADEMY":["Academy Press","\u20a64.50",0.0,null],"ACCESSCORP":["Access Holdings Plc","\u20a623.50",1.73,53.5],"AFRINSURE":["African Alliance Insurance","\u20a60.20",null,null],"AFRIPRUD":["Africa Prudential Plc","\u20a611.00",8.91,50.0],"AFROMEDIA":["Afromedia Plc","\u20a60.24",null,null],"AIICO":["Aiico Insurance Plc","\u20a63.70",0.0,43.9],"AIRTELAFRI":["Airtel Africa Plc","\u20a66,258.20",0.0,64.5],"ALEX":["Aluminium Extrusion Industries","\u20a69.90",null,null],"ARADEL":["Aradel Holdings","\u20a61,019.50",0.0,52.4],"AUSTINLAZ":["Austin Laz & Company","\u20a62.20",0.0,44.1],"AVACAP":["AVA Capital","\u20a68.60",-2.82,null],"AVAIF":["AVA Infrastructure Fund","\u20a61,000,000",null,null],"BAPLC":["Briclinks Africa Plc","\u20a66.25",null,49.9],"BERGER":["Berger Paints","\u20a6147.10",0.0,53.7],"BETAGLAS":["Beta Glass Company","\u20a6511.50",0.0,44.1],"BUACEMENT":["BUA Cement Plc","\u20a6280.00",0.0,44.1],"BUAFOODS":["BUA Foods","\u20a6760.60",0.0,41.8],"CADBURY":["Cadbury Nigeria","\u20a657.00",1.79,43.4],"CAP":["CAP Plc","\u20a6110.00",0.0,50.5],"CAVERTON":["Caverton Offshore Support Group","\u20a64.10",3.8,null],"CHAMPION":["Champion Breweries","\u20a68.95",-3.76,40.2],"CHAMS":["Chams Plc","\u20a63.00",-1.32,40.4],"CHELLARAM":["Chellarams Plc","\u20a611.70",0.0,50.5],"CILEASING":["C&I Leasing Plc","\u20a64.95",0.0,null],"CMFC":["Critical Minerals Financing Corp","\u20a63.46",2.06,null],"CNIF":["Coronation Infrastructure Fund","\u20a6154.30",0.0,51.6],"CONHALLPLC":["Consolidated Hallmark Holdings","\u20a66.80",-0.58,51.6],"CONOIL":["Conoil Plc","\u20a6208.00",0.0,62.0],"CORNERST":["Cornerstone Insurance Company","\u20a65.05",0.0,50.3],"CUSTODIAN":["Custodian & Allied Plc","\u20a661.20",0.0,44.1],"CUTIX":["Cutix Plc","\u20a62.09",1.46,45.7],"CWG":["Computer Warehouse Group","\u20a618.50",0.0,49.2],"DAARCOMM":["Daar Communications","\u20a61.30",1.56,null],"DANGCEM":["Dangote Cement","\u20a61,190.70",0.0,58.7],"DANGREF":["Dangote Petroleum Refinery","\u20a6535.00",0.56,null],"DANGSUGAR":["Dangote Sugar Refinery","\u20a668.70",-0.36,48.2],"EKOCORP":["Ekocorp Plc","\u20a65.79",null,42.9],"ELLAHLAKES":["Ellah Lakes Plc","\u20a66.55",0.0,45.1],"ENAMELWA":["Nigerian Enamelware Plc","\u20a633.00",0.0,41.8],"ETERNA":["Eterna Plc","\u20a632.50",0.0,52.4],"ETI":["Ecobank Transnational Inc","\u20a668.00",0.0,46.9],"ETRANZACT":["E-Tranzact International","\u20a614.00",0.0,42.8],"EUNISELL":["Eunisell Interlinked Plc","\u20a6189.00",0.0,51.6],"FCMB":["FCMB Group Plc","\u20a612.35",-0.4,62.9],"FIDELITYBK":["Fidelity Bank Plc","\u20a620.00",0.0,46.9],"FIDSON":["Fidson Healthcare","\u20a680.00",-9.81,41.3],"FIRSTHOLDCO":["First HoldCo Plc","\u20a6101.00",0.0,61.5],"FTGINSURE":["Fortis Global Insurance","\u20a61.48",9.63,null],"FTNCOCOA":["FTN Cocoa Processors","\u20a65.95",9.17,46.7],"GEREGU":["Geregu Power Plc","\u20a6825.70",0.0,43.2],"GOLDBREW":["Golden Guinea Breweries","\u20a67.10",null,57.8],"GTCO":["Guaranty Trust Holding","\u20a6107.50",-1.01,50.3],"GUINEAINS":["Guinea Insurance","\u20a60.84",0.0,null],"GUINNESS":["Guinness Nigeria","\u20a6399.90",-3.87,49.8],"HBMNG":["HBM Nigeria","\u20a6321.90",1.39,55.3],"HMCALL":["Haldane McCall","\u20a62.70",0.0,42.0],"HONYFLOUR":["Honeywell Flour Mill","\u20a633.00",0.0,57.8],"IKEJAHOTEL":["Ikeja Hotel Plc","\u20a642.00",0.0,42.0],"IMG":["Industrial & Medical Gases","\u20a629.00",0.0,null],"INFINITY":["Infinity Trust Mortgage Bank","\u20a611.25",0.0,42.0],"INTBREW":["International Breweries","\u20a68.30",-9.78,40.2],"INTENEGINS":["International Energy Insurance","\u20a62.77",9.92,null],"JAIZBANK":["Jaiz Bank Plc","\u20a68.00",-2.44,51.7],"JAPAULGOLD":["Japaul Gold and Ventures Plc","\u20a62.27",0.89,54.0],"JBERGER":["Julius Berger Nigeria Plc","\u20a6279.80",0.0,42.0],"JOHNHOLT":["John Holt Plc","\u20a67.25",1.4,45.7],"JULI":["Juli Plc","\u20a66.55",0.0,null],"LASACO":["Lasaco Assurance","\u20a61.75",2.34,null],"LEARNAFRCA":["Learn Africa","\u20a67.10",-1.39,null],"LEGENDINT":["Legend Internet","\u20a63.55",7.58,50.8],"LINKASSURE":["Linkage Assurance","\u20a61.53",1.32,45.5],"LIVESTOCK":["Livestock Feeds","\u20a610.15",0.0,54.7],"LIVINGTRUST":["LivingTrust Mortgage Bank","\u20a62.44",0.0,null],"MANSARD":["AXA Mansard Insurance","\u20a610.25",0.0,43.9],"MAYBAKER":["May & Baker Nigeria","\u20a640.30",0.0,52.5],"MBENEFIT":["Mutual Benefits Assurance","\u20a62.68",-0.74,42.0],"MCNICHOLS":["McNichols Plc","\u20a63.85",0.0,41.8],"MECURE":["MeCure Industries","\u20a656.20",0.0,42.9],"MEYER":["Meyer Plc","\u20a615.80",0.0,44.1],"MOFIREIF":["MOFI Real Estate Investment Fund","\u20a6100.00",null,null],"MORISON":["Morison Industries","\u20a69.40",-9.62,41.3],"MTNN":["MTN Nigeria","\u20a6744.00",0.0,54.9],"MULTITREX":["Multi-Trex Integrated Foods","\u20a60.79",null,57.8],"MULTIVERSE":["Multiverse Mining & Exploration","\u20a613.75",0.0,null],"NAHCO":["Nigerian Aviation Handling Co.","\u20a6129.10",0.08,42.2],"NASCON":["National Salt Company","\u20a6158.00",0.0,41.8],"NB":["Nigerian Breweries","\u20a666.00",-4.21,40.2],"NCR":["NCR Nigeria","\u20a6161.20",0.0,42.8],"NEIMETH":["Neimeth International Pharma","\u20a66.95",0.72,44.5],"NEM":["N.E.M. Insurance Company","\u20a628.00",0.0,43.9],"NESTLE":["Nestle Nigeria","\u20a62,650",0.0,41.8],"NGXGROUP":["Nigerian Exchange Group","\u20a6170.00",0.0,59.9],"NIDF":["Nigeria Infrastructure Debt Fund","\u20a6158.00",0.0,58.0],"NNFM":["Northern Nigeria Flour Mills","\u20a679.40",0.0,41.8],"NPFMCRFBK":["NPF Microfinance Bank","\u20a64.50",2.27,54.9],"NREIT":["Nigeria REIT","\u20a6113.00",0.0,51.6],"NSLTECH":["Secure Electronic Technology","\u20a60.54",1.89,null],"OANDO":["Oando Plc","\u20a647.80",-0.1,68.4],"OKOMUOIL":["Okomu Oil Palm","\u20a61,023.40",0.0,45.1],"OMATEK":["Omatek Ventures","\u20a61.25",2.46,44.4],"PHARMDEKO":["Pharma-Deko Plc","\u20a61.83",null,42.9],"PREMPAINTS":["Premier Paints","\u20a630.40",0.0,44.1],"PRESCO":["Presco Plc","\u20a61,620.70",-10.0,43.5],"PRESTIGE":["Prestige Assurance Company","\u20a61.20",-5.51,null],"PZ":["PZ Cussons Nigeria","\u20a660.00",0.0,41.8],"REDSTAREX":["Red Star Express Plc","\u20a610.55",0.0,null],"REGALINS":["Regency Alliance Insurance","\u20a60.69",2.99,null],"RONCHESS":["Ronchess Global Resources","\u20a681.00",null,44.1],"ROYALEX":["Royal Exchange","\u20a60.95",3.26,null],"RTBRISCOE":["RT Briscoe","\u20a68.00",0.0,null],"SCOA":["SCOA Nigeria","\u20a629.75",0.0,44.1],"SEPLAT":["Seplat Petroleum Development Co.","\u20a615,918.60",0.0,67.0],"SFSREIT":["Skye Shelter Fund Plc","\u20a6418.75",0.0,null],"SKYAVN":["Skyway Aviation Handling Co. Plc","\u20a6171.20",0.0,51.6],"SOVRENINS":["Sovereign Trust Insurance","\u20a62.02",0.0,43.9],"STANBIC":["Stanbic IBTC Holdings","\u20a6159.00",0.0,46.9],"STERLINGNG":["Sterling Bank","\u20a670.00",0.0,56.5],"SUNUASSUR":["Sunu Assurances Nigeria Plc","\u20a62.50",0.0,null],"TANTALIZER":["Tantalizers Plc","\u20a63.05",-0.33,null],"THOMASWY":["Thomas Wyatt Nigeria","\u20a62.25",0.0,null],"TIP":["The Initiates Plc","\u20a623.90",-0.42,42.0],"TOTAL":["Total Nigeria","\u20a6518.40",0.0,52.4],"TRANSCOHOT":["Transcorp Hotels Plc","\u20a6319.50",9.98,59.6],"TRANSCORP":["Transcorp Nigeria","\u20a630.95",3.17,45.7],"TRANSEXPR":["Trans-Nationwide Express","\u20a62.13",2.9,null],"TRANSPOWER":["Transcorp Power","\u20a6232.00",0.0,49.6],"TRIPPLEG":["Tripple Gee & Co. Plc","\u20a62.60",0.0,42.8],"UACN":["UAC of Nigeria","\u20a6182.80",7.53,61.7],"UBA":["United Bank for Africa","\u20a636.80",0.55,53.5],"UCAP":["United Capital Plc","\u20a616.40",1.23,45.5],"UHREIT":["UH REIT","\u20a670.00",0.0,42.0],"UNILEVER":["Unilever Nigeria","\u20a6113.00",1.8,49.8],"UNIONDICON":["Union Dicon Salt","\u20a623.75",0.0,51.4],"UNITYBNK":["Unity Bank","\u20a61.50",null,null],"UNIVINSURE":["Universal Insurance Company","\u20a60.77",null,null],"UPDC":["UPDC Plc","\u20a63.40",0.0,42.0],"UPDCREIT":["UPDC Real Estate Investment Trust","\u20a618.25",-1.08,50.0],"UPL":["University Press","\u20a64.35",0.0,null],"VERITASKAP":["Veritas Kapital Assurance Plc","\u20a61.03",-2.83,null],"VFDGROUP":["VFD Group","\u20a611.50",9.52,53.2],"VITAFOAM":["Vitafoam Nigeria","\u20a6135.00",0.0,41.8],"WAPIC":["Coronation Insurance","\u20a62.30",null,43.9],"WEMABANK":["Wema Bank","\u20a634.95",1.75,64.5],"ZENITHBANK":["Zenith Bank Plc","\u20a6103.00",0.0,51.9],"ZICHIS":["Zichis Agro Allied Industries","\u20a613.95",-0.36,45.1]};
+ function get(){ try{ var raw=JSON.parse(localStorage.getItem('sabi_watchlist')||'[]'),out=[];
+   raw.forEach(function(e){ if(typeof e==='string')out.push({s:e}); else if(e&&e.s)out.push(e); });
+   return out; }catch(e){ return []; } }
+ function set(a){ try{ localStorage.setItem('sabi_watchlist',JSON.stringify(a)); }catch(e){} }
+ function today(){ var d=new Date(),p=function(x){return (x<10?'0':'')+x;};
+   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+ function score(x){ return (''+(Math.round(x*10)/10)).replace(/\.0$/,''); }
+ function render(){
+   var a=get(),on={}; a.forEach(function(e){ on[e.s]=1; });
+   document.querySelectorAll('.wl-star').forEach(function(b){
+     var s=b.getAttribute('data-sym'),is=!!on[s];
+     b.classList.toggle('on',is); b.setAttribute('aria-pressed',String(is));
+     b.textContent=(is?'\u2605 ':'\u2606 ')+b.getAttribute('data-wl-label');
+     b.title=is?'On your watchlist':'Add to your watchlist';
+   });
+   document.querySelectorAll('.wl-list').forEach(function(box){
+     box.textContent='';
+     if(!a.length){ var p=document.createElement('p'); p.className='wl-empty';
+       p.textContent='Star a company to keep it here — saved in this browser, no account needed, with the day you added it and its score that day.';
+       box.appendChild(p); return; }
+     var chips=document.createElement('div'); chips.className='chips';
+     a.forEach(function(e){ var n=DATA[e.s]; if(!n)return;
+       var chip=document.createElement('div'); chip.className='chip';
+       chip.setAttribute('role','link'); chip.tabIndex=0;
+       var nm=document.createElement('div'); nm.className='n'; nm.textContent=n[0];
+       var pr=document.createElement('div'); pr.className='p';
+       pr.textContent=n[1]+(n[2]==null?'':'  '+(n[2]>0?'+':'')+n[2].toFixed(2)+'%');
+       var ln=document.createElement('div'); ln.className='t';
+       ln.textContent=n[3]==null?'No score today':'Now '+score(n[3])+'/100'
+         +(e.sc!=null&&e.sc!==n[3]?' · was '+score(e.sc)+' when added':'');
+       chip.appendChild(nm); chip.appendChild(pr); chip.appendChild(ln);
+       chip.addEventListener('click',function(){ location.href='../index.html#/name/'+e.s; });
+       chips.appendChild(chip);
+     });
+     box.appendChild(chips);
+   });
+ }
+ document.addEventListener('click',function(e){
+   var b=e.target.closest?e.target.closest('.wl-star'):null; if(!b)return;
+   var s=b.getAttribute('data-sym'),a=get(),i=-1;
+   a.forEach(function(x,j){ if(x.s===s)i=j; });
+   if(i>=0)a.splice(i,1);
+   else a.push({s:s,d:today(),sc:DATA[s]?DATA[s][3]:null});
+   set(a); render();
+ });
+ render();
+})();
+</script>
 
 <script>
 (function(){
