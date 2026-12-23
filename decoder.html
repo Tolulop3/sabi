@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Decode your free annual Nigerian credit bureau report in plain words. Browser-only: nothing sent, nothing stored, no BVN.">
+<link rel="canonical" href="https://tolulop3.github.io/sabi/decoder.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Decode your credit report — Sabi</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+body{background:#0b0b0e;color:#f4f2ea;padding:24px 18px 56px;max-width:none;line-height:1.5}
+.wrap{max-width:1180px;margin:auto}
+@media(min-width:768px){.wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.head{grid-column:1/-1}
+h1{font-size:38px}}
+@media(max-width:767px){.wrap{max-width:560px}}
+.logo{font-size:26px;font-weight:800}.logo span{color:#fdbf68}
+.sub{color:#a3a3ad;font-size:14px;margin-top:3px}
+nav{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#a3a3ad;text-decoration:none;font-weight:600;font-size:14px}
+h1{font-size:30px;font-weight:800;margin:26px 0 8px;line-height:1.15}
+.lede{color:#a3a3ad;font-size:15.5px;line-height:1.55}
+.promise{background:#123324;border:1px solid #34c77b;border-radius:14px;padding:16px 18px;margin-top:18px;font-size:14.5px;line-height:1.6}
+.promise b{color:#34c77b}
+.meta{color:#a3a3ad;font-size:13.5px;margin-top:14px;line-height:1.55}
+label{display:block;font-weight:700;font-size:15px;margin-top:20px}
+label span{display:block;color:#a3a3ad;font-weight:400;font-size:13.5px;margin-top:3px;line-height:1.5}
+input[type=number]{width:100%;height:54px;border-radius:12px;border:1px solid #2a2a34;background:#18181d;color:#f4f2ea;padding:0 16px;font-size:16px;margin-top:8px}
+.err{color:#f0645a;font-size:13.5px;margin-top:6px}
+.cta{width:100%;height:56px;border:0;border-radius:12px;background:#fdbf68;color:#0b0b0e;font-weight:800;font-size:17px;margin-top:24px;cursor:pointer}
+.lbl{color:#a3a3ad;font-size:12.5px;font-weight:700;letter-spacing:.05em;margin-top:26px}
+.card{background:#18181d;border:1px solid #2a2a34;border-radius:16px;padding:18px;margin-top:14px}
+.card .meta{margin-top:6px}
+.gauge{text-align:center}.gauge b{font-size:56px;font-weight:800}.gauge span{color:#a3a3ad;font-size:14px}
+.bandbar{display:flex;gap:4px;margin-top:14px}.bandbar div{height:10px;border-radius:5px;flex:1}
+.factor{display:flex;justify-content:space-between;font-size:14px;margin-top:14px}
+.fbar{height:8px;border-radius:4px;background:#2a2a34;margin:6px 0 2px}.fbar div{height:100%;border-radius:4px}
+.blurred{filter:blur(8px);pointer-events:none;user-select:none}
+.src{color:#6f6f7a;font-size:12px;margin-top:22px;line-height:1.5}
+a{color:#fdbf68}
+</style></head><body>
+<div class="wrap"><div class="head"><div class="logo">Sabi<span>.</span></div>
+<div class="sub">Nigeria stock and credit scores, graded in public</div>
+<nav><a href="index.html">The board</a><a href="credit.html">Credit</a><a href="lenders.html">Lender scorecard</a><a href="ledger.html">Our record</a></nav>
+<h1>Decode your credit report</h1>
+<p class="lede">Type the numbers from your free annual bureau report. This page explains what they mean, in plain words.</p>
+<div class="promise"><b>Nothing you type leaves this phone.</b> No account, nothing sent, nothing stored. This page works offline after it loads, and closing it erases everything. We never ask for your BVN.</div>
+<p class="meta">No report yet? Every Nigerian can get one free each year from a licensed credit bureau. Ask your bank for the bureau it reports to, or search for the CRC Credit Bureau free report.</p>
+</div><div><label>Your score <span>The headline number on the report, usually 300 to 900.</span></label>
+<input type="number" id="score" inputmode="numeric" placeholder="e.g. 742">
+<div class="err" id="scoreErr"></div>
+<label>Open accounts <span>Loans and cards the report shows as open.</span></label>
+<input type="number" id="accounts" inputmode="numeric" placeholder="e.g. 3">
+<div class="err" id="accountsErr"></div>
+<label>Defaults <span>Accounts marked defaulted or written off.</span></label>
+<input type="number" id="defaults" inputmode="numeric" placeholder="e.g. 0">
+<div class="err" id="defaultsErr"></div>
+<label>Enquiries, last 12 months <span>Times a lender checked your report.</span></label>
+<input type="number" id="enquiries" inputmode="numeric" placeholder="e.g. 2">
+<div class="err" id="enquiriesErr"></div>
+<label>Oldest account, years <span>How long your oldest account has existed.</span></label>
+<input type="number" id="oldest" inputmode="numeric" placeholder="e.g. 6">
+<div class="err" id="oldestErr"></div>
+<button class="cta" id="go" type="button">Explain my numbers</button></div>
+<div id="out"></div>
+<p class="src">Explain only. This page reads the numbers you type from your own report and explains them in plain words. It does not pull your report, and nothing you type is stored or sent. The bands are a plain-words reading of the 300 to 900 scale; each bureau prints its own band names, so read this beside your report.</p></div>
+<script>
+var $=function(id){return document.getElementById(id)};
+function band(s){return s>=725?['Good','Lenders reading this band see a borrower who has repaid reliably.']:
+ s>=660?['Fair','Lenders see some risk here; terms offered in this band are usually tighter.']:
+ s>=560?['Poor','Lenders see real risk in this band; approvals are harder and cost more.']:
+ ['Very poor','Lenders see high risk in this band; the record below explains why.'];}
+function factor(name,value,pct,colour){
+ return '<div class="factor"><span>'+name+'</span><b>'+value+'</b></div>'
+  +'<div class="fbar"><div style="width:'+pct+'%;background:'+colour+'"></div></div>';}
+function decode(){
+ var s=parseInt($('score').value,10),a=parseInt($('accounts').value,10),
+ d=parseInt($('defaults').value,10),e=parseInt($('enquiries').value,10),
+ o=parseInt($('oldest').value,10);
+ ['score','accounts','defaults','enquiries','oldest'].forEach(function(k){$(k+'Err').textContent='';});
+ var bad=false;
+ if(isNaN(s)||s<300||s>900){$('scoreErr').textContent='A bureau score is 300-900, check your report.';bad=true;}
+ [['accounts',a,'Open accounts'],['defaults',d,'Defaults'],['enquiries',e,'Enquiries'],['oldest',o,'Oldest account years']].forEach(function(x){
+  if(!isNaN(x[1])&&x[1]<0){$(x[0]+'Err').textContent=x[2]+' cannot be below zero, check your report.';bad=true;}});
+ if(bad){$('out').innerHTML='';return;}
+ var b=band(s);
+ var line=function(t,x){return '<div class="card"><b>'+t+'</b><p class="meta">'+x+'</p></div>';};
+ $('out').innerHTML='<div class="lbl">YOUR NUMBERS, EXPLAINED</div>'
+  +'<button class="cta" id="reveal" type="button">Tap to reveal your explained numbers</button>'
+  +'<div id="explained" class="blurred">'
+  +'<div class="card"><div class="gauge"><b>'+s+'</b> <span>/ 900 · '+b[0]+' band</span></div>'
+  +'<div class="bandbar"><div style="background:#f0645a"></div><div style="background:#e08a3c"></div>'
+  +'<div style="background:#fdbf68"></div><div style="background:#34c77b;flex:1.6"></div></div>'
+  +factor('Defaults',isNaN(d)?'Not entered':(d===0?'None':d),isNaN(d)?10:(d===0?100:25),isNaN(d)?'#a3a3ad':(d===0?'#34c77b':'#f0645a'))
+  +factor('Open accounts',isNaN(a)?'Not entered':a,isNaN(a)?10:Math.max(10,100-a*10),'#fdbf68')
+  +factor('Enquiries, 12 months',isNaN(e)?'Not entered':e,isNaN(e)?10:Math.max(10,100-e*10),'#34c77b')
+  +factor('Oldest account',isNaN(o)?'Not entered':o+' years',isNaN(o)?10:Math.min(100,o*10),'#fdbf68')
+  +'<p class="meta">'+b[1]+'</p></div>'
+  +line('Open accounts',isNaN(a)?'Not entered. This count shows lenders how much you already owe across loans and cards.':
+    a+' open. Lenders read this beside your income: many open accounts can look stretched even when payments are on time.')
+  +line('Defaults',isNaN(d)?'Not entered. A default is the single heaviest mark most lenders weigh.':
+    d===0?'None. No defaulted account is the strongest line a report can carry.':
+    d+' on record. Lenders weigh defaults heavily; each one stays visible for years from its date.')
+  +line('Enquiries',isNaN(e)?'Not entered. Each enquiry is a lender checking you before a decision.':
+    e+' in 12 months. A cluster of enquiries in a short window reads as credit-hungry; spaced-out checks read as normal.')
+  +line('Oldest account',isNaN(o)?'Not entered. Longer history gives lenders more evidence to read.':
+    o+' years. Longer history usually reads as more evidence of repayment behaviour.')
+  +line('If a line is wrong','You can dispute any entry with the bureau that printed it. The bureau must investigate within 10 working days of your dispute. Keep the report copy you typed from; it is your evidence.')
+  +line('Your next free report','One free report every 12 months by law. If this report is dated today, the next free one opens 12 months from its date; extra reports in between carry a bureau fee.')
+  +'</div>';
+ $('reveal').onclick=function(){
+  $('explained').classList.remove('blurred');
+  $('reveal').style.display='none';};
+}
+$('go').onclick=decode;
+</script>
+</body></html>

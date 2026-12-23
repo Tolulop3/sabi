@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Renmoney (Renmoney Microfinance Bank / Renmoney Lending Company Limited) on Sabi: every FCCPC list it sits on, checked 22 Dec 2026, true cost where published. Nigeria stock and credit scores, graded in public.">
+<meta property="og:title" content="Renmoney licence status and true cost — Sabi, Nigeria's public scorekeeper">
+<meta property="og:description" content="Renmoney (Renmoney Microfinance Bank / Renmoney Lending Company Limited) on Sabi: every FCCPC list it sits on, checked 22 Dec 2026, true cost where published. Nigeria stock and credit scores, graded in public.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tolulop3.github.io/sabi/lender/renmoney.html">
+<link rel="canonical" href="https://tolulop3.github.io/sabi/lender/renmoney.html">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:image" content="https://tolulop3.github.io/sabi/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Renmoney licence status and true cost — Sabi</title>
+<script>try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+@font-face{font-family:'Inter';src:url('../fonts/Inter-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
+/* Modern restructure (approved Dec 10, 2026 — both themes): one type
+   family, tabular numbers, colour one job each (green/red = price
+   direction only, amber = accent/toggle/active, ink = score), flat
+   rows instead of identical cards. Black loads first (street-card
+   continuity); light is one tap away and the choice persists.
+   Legacy variable names are aliased onto the theme tokens so every
+   existing component re-themes from one place. */
+:root{--font:'Inter',-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+html[data-theme="black"]{--bg:#0b0b0e;--surface:#141419;--ink:#f4f2ea;--dim:#a3a3ad;--faint:#6e6e78;
+--line:#26262e;--up:#34c77b;--down:#f0645a;--accent:#fdbf68;--accent-ink:#14100a;--chart:#e8e4d8}
+html[data-theme="light"]{--bg:#faf8f3;--surface:#ffffff;--ink:#17171c;--dim:#5c5c66;--faint:#8a8a94;
+--line:#e6e2d8;--up:#12805c;--down:#d92d20;--accent:#b07414;--accent-ink:#ffffff;--chart:#26262e}
+:root{--ground:var(--bg);--panel:var(--surface);--panel2:var(--surface);--hair:var(--line);
+--cream:var(--ink);--mint:var(--ink);--amber:var(--accent);--rose:var(--down);--green:var(--up);
+--upbg:transparent;--downbg:transparent;--amberbg:transparent;--flatbg:transparent}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-variant-numeric:tabular-nums;
+-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px}
+.wl-rail{display:none}
+@media(min-width:1100px){.wrap{max-width:none;padding:0 56px 64px}
+.board-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0 56px;align-items:start;
+grid-template-areas:"main rail" "rest rail"}
+.board-main{grid-area:main;min-width:0}.board-rest{grid-area:rest;min-width:0}
+.rail{grid-area:rail;position:sticky;top:24px;min-width:0}
+.wl-rail{display:none}
+.co-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;align-items:start}
+.co-main,.co-side{min-width:0}
+body[data-view="board"] .searchwrap{width:calc(100% - 436px)}
+.wl-main{display:none}.wl-rail{display:block}
+body[data-view="name"] .searchwrap{width:calc((100% - 56px)*0.615)}
+body[data-view="ledger"] .searchwrap,body[data-view="rules"] .searchwrap{max-width:880px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}}
+a{color:inherit}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 0 6px}
+.logo{font-weight:700;font-size:24px;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.descriptor{color:var(--dim);font-size:13.5px;margin-top:2px;white-space:nowrap}
+nav.main{margin-top:8px;display:flex;gap:16px;flex-wrap:nowrap;white-space:nowrap}
+nav.main a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
+nav.main a:hover{color:var(--ink)}
+.headright{text-align:right}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.toggle button{background:none;border:0;color:var(--dim);font:600 13px var(--font);padding:9px 16px;cursor:pointer;min-height:40px}
+.toggle button.on{background:var(--accent);color:var(--accent-ink)}
+.pagesub{color:var(--faint);font-size:13px;margin-top:8px}
+.pagepill{display:none}
+.searchwrap{position:sticky;top:0;background:var(--bg);padding:12px 0 10px;z-index:30}
+.searchrow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
+border-radius:12px;padding:0 8px 0 16px;height:52px}
+.searchrow input[type=text]{flex:1;background:none;border:0;outline:0;color:var(--ink);font:400 16px var(--font);min-width:0;padding:0;width:auto}
+.searchrow input::placeholder{color:var(--faint)}
+.searchbtn{background:none;border:0;color:var(--accent);font:600 13px var(--font);letter-spacing:.04em;cursor:pointer;padding:10px 12px;min-height:44px}
+.sugg{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden;background:var(--surface)}
+.suggrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;min-height:50px;
+cursor:pointer;border-top:1px solid var(--line);font-size:15px}
+.suggrow:first-child{border-top:0}
+.suggrow b{font-weight:600}
+.lbl{color:var(--ink);font-size:14.5px;font-weight:700;margin:26px 0 10px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;background:var(--surface);min-width:150px;max-width:260px}
+.chip .n{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .p{font-size:14px;margin-top:3px}
+.chip .t{color:var(--dim);font-size:12.5px;margin-top:4px;line-height:1.4}
+.wl-empty{color:var(--dim);font-size:14.5px;line-height:1.55;margin:0}
+.strip{display:flex;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:14px;padding:14px 0;
+border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:22px}
+.strip b{color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:22px;margin-top:8px}
+.tabs button{background:none;border:0;color:var(--dim);font:600 15px var(--font);padding:12px 2px;cursor:pointer;
+border-bottom:2px solid transparent;min-height:46px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:62px}
+.row .nm{flex:1;min-width:0}
+.row .nm .a{font-weight:600;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm .b{color:var(--faint);font-size:12.5px;margin-top:2px}
+.row .pr{text-align:right;flex:none}
+.row .pr .a{font-weight:600;font-size:15.5px}
+.row .pr .b{font-size:13px;margin-top:2px}
+.row svg{flex:none}
+.up{color:var(--up)}.down{color:var(--down)}.notup{color:var(--down)}.flat{color:var(--dim)}
+.record{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;
+border-bottom:1px solid var(--line);cursor:pointer;text-decoration:none}
+.record .a{font-weight:600;font-size:15.5px}
+.record .b{color:var(--dim);font-size:13.5px;margin-top:3px}
+.chev{color:var(--faint);font-size:20px}
+.ext{display:none}
+.extimg{display:none}
+@media(min-width:900px){.extimg{display:block}.ext{display:flex;justify-content:space-between;align-items:center;gap:20px;
+padding:22px 0;border-bottom:1px solid var(--line)}
+.ext .a{font-weight:600}.ext .b{color:var(--dim);font-size:14px;margin-top:3px;line-height:1.5}
+.extbtn{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;border:0}
+.extbtn[disabled]{opacity:.45;cursor:not-allowed}
+.extimg{width:220px;max-width:42%;border-radius:12px;flex:none;height:auto}}
+.railsec{padding:20px 0 4px;border-bottom:1px solid var(--line)}
+.railsec .lbl{margin:0 0 10px}
+.railsec svg{max-width:100%;height:auto}
+.storyline{font-size:15.5px;line-height:1.55}
+.storyline b{font-weight:700}
+.newsitem{position:relative;padding:11px 0;border-top:1px solid var(--line)}
+.newsitem:first-of-type{border-top:0;padding-top:2px}
+.newsitem .h{font-size:14.5px;line-height:1.5}
+.newsitem .h a{color:inherit;text-decoration:none}
+.newsitem .h a:hover{text-decoration:underline}
+.newsitem .s{color:var(--faint);font-size:12px;margin-top:3px}
+.lesson{font-size:15.5px;line-height:1.6}
+.card{padding:20px 0;border-bottom:1px solid var(--line)}
+.kicker{font-weight:600;font-size:13px;letter-spacing:.02em;color:var(--dim);text-transform:none}
+.kicker.amber{color:var(--accent)}
+.dim{color:var(--dim)}.faint{color:var(--faint)}.small{font-size:13.5px}
+h1{font-size:28px;margin:22px 0 6px;letter-spacing:-.01em}h2{font-size:19px;margin:0 0 8px}
+.serif{color:var(--dim);font-size:15px}
+.pill{display:inline-block;font-weight:600;font-size:13px;white-space:nowrap}
+.pill.up{color:var(--up)}.pill.down{color:var(--down)}.pill.flat{color:var(--dim)}.pill.amber{color:var(--accent)}
+.bandpill{display:inline-block;font-weight:600;font-size:13px;color:var(--dim)}
+.whatstrip{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline}
+.whatstrip .ws-label{font-weight:600;font-size:13px;color:var(--accent);white-space:nowrap}
+.whatstrip .ws-text{font-size:15px;margin:0;color:var(--dim)}
+button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 20px;
+font:600 14px var(--font);cursor:pointer;min-height:46px}
+button.ghost{background:none;color:var(--accent);border:1px solid var(--line)}
+input[type=text]{background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);
+font:400 16px var(--font);padding:12px;width:100%}
+.recfilter{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.recfilter input[type=text]{flex:1;min-width:170px;width:auto}
+.recfilter select{background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);
+font:400 15px var(--font);padding:11px;min-height:46px}
+.sharerow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.sharerow .sharebtn{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:9px 18px;
+color:var(--ink);font-weight:600;font-size:14px;background:none;text-decoration:none;cursor:pointer;font-family:inherit;min-height:42px}
+.secbtn{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;background:none;
+border:0;color:var(--ink);padding:6px 0;cursor:pointer;text-align:left;font-family:inherit;min-height:46px}
+.secstate{color:var(--accent);font-weight:600;font-size:14px;white-space:nowrap}
+.star{background:none;border:0;color:var(--faint);font-size:24px;cursor:pointer;padding:8px;line-height:1;min-height:44px}
+.star.on{color:var(--accent)}
+.tk{font-weight:600;border-bottom:2px solid var(--accent);cursor:pointer;white-space:nowrap}
+#hover{position:absolute;display:none;z-index:60;width:360px;max-width:calc(100vw - 24px);background:var(--surface);
+border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+#hover .hname{font-weight:600;font-size:17px}
+#hover .hname a{color:inherit;text-decoration:none}
+#hover .htick{font-size:13px;color:var(--faint);float:right}
+#hover .hprice{font-weight:700;font-size:24px;margin-top:4px}
+#hover .hmove{font-weight:600;font-size:15px}
+#hover .hscore{font-weight:700;font-size:22px;margin-top:6px}
+#hover .hband{font-size:13px;font-weight:600;color:var(--dim)}
+#hover .hline{color:var(--dim);font-size:14.5px;margin-top:4px;line-height:1.5}
+#hover .hfoot{color:var(--faint);font-size:13px;margin-top:8px}
+.story{padding:14px 0;border-bottom:1px solid var(--line)}
+.story:last-child{border-bottom:0}
+.story a.hl{font-weight:600;font-size:15px;line-height:1.45;text-decoration:none}
+.story a.hl:hover{text-decoration:underline}
+.storymeta{color:var(--faint);font-size:12.5px;margin-top:4px}
+.evtag{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:1px 9px;color:var(--dim);margin-left:6px}
+/* company page */
+.back{color:var(--dim);font-size:14px;font-weight:500;display:inline-block;padding:14px 0 4px;cursor:pointer;text-decoration:none}
+.co-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.co-name{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.co-sub{color:var(--dim);font-size:13.5px;margin-top:3px}
+.co-price{font-size:44px;font-weight:700;letter-spacing:-.02em;margin-top:16px;line-height:1.1}
+.co-chg{font-size:15px;font-weight:600;margin-top:4px}
+.ranges{display:flex;gap:6px;margin:18px 0 6px}
+.ranges button{background:none;border:0;color:var(--dim);font:600 13px var(--font);padding:9px 14px;
+border-radius:8px;cursor:pointer;min-height:40px}
+.ranges button:disabled{opacity:.35;cursor:default}
+.ranges button.on{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.chartbox{position:relative}
+canvas.pxchart{cursor:crosshair;touch-action:pan-y;display:block}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);
+border-radius:10px;padding:8px 12px;font-size:13px;display:none;z-index:5;white-space:nowrap;color:var(--ink)}
+.tip b{font-size:15px}
+.rangepct{font-weight:600;font-size:14px;margin-left:10px;align-self:center}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+outline:2px solid var(--accent);outline-offset:2px}
+.searchrow:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.searchrow input[type=text]:focus-visible{outline:0}
+.chartmeta{display:flex;justify-content:space-between;gap:10px;color:var(--faint);font-size:12px;margin-top:6px}
+.score-line{display:flex;align-items:baseline;gap:12px;margin-top:30px;flex-wrap:wrap}
+.score-band{font-size:22px;font-weight:700}
+.score-driver{color:var(--dim);font-size:14.5px;margin-top:5px;line-height:1.5}
+.info{background:none;border:1px solid var(--line);color:var(--dim);border-radius:50%;width:24px;height:24px;
+min-height:24px;font-size:12px;cursor:pointer;flex:none;align-self:center;padding:0}
+.explain{display:none;color:var(--dim);font-size:14px;line-height:1.55;margin-top:10px;max-width:560px}
+.explain.open{display:block}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:6px}
+.fact{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;margin:0}
+.fact .k{color:var(--dim)}.fact .v{font-weight:600;text-align:right}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.dot{width:13px;height:13px;border-radius:50%;display:inline-block}
+.dot.u{background:var(--up)}.dot.d,.dot.n{background:var(--down)}
+.gatebox{border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:20px 0;font-size:15px;line-height:1.55}
+.histrow{padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55}
+.histrow .hd{font-weight:600}
+.ing{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.ing:last-child{border-bottom:0}.ing b{text-align:right;font-weight:600}
+.steps{margin-top:6px}
+.step{display:flex;gap:14px;align-items:baseline;padding:5px 0}
+.step .n{font-weight:700;color:var(--accent)}
+.step .t{font-weight:600;font-size:15px;min-width:118px}
+.step .d{color:var(--dim);font-size:14.5px}
+/* ledger */
+.statrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:12px}
+.statnum{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.pairbar{height:8px;border-radius:4px;margin:6px 0 14px}
+.pairbar.up{background:var(--up)}.pairbar.down{background:var(--down)}
+.recordbar{display:flex;gap:4px;height:8px;margin:16px 0 10px}
+.recordbar .up{background:var(--up);border-radius:4px}.recordbar .notup{background:var(--down);border-radius:4px}
+.gradecards{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;margin-top:10px}
+.gradecards .n{font-weight:700;color:var(--accent);font-size:18px}
+.gradecards .t{font-weight:600;font-size:15.5px;margin-top:4px}
+.gradecards .s{color:var(--dim);font-size:14px;margin-top:3px;line-height:1.5}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--dim);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:600}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tablewrap td a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.rulecard{display:flex;gap:16px;align-items:flex-start;margin-top:16px}
+.rulecard .n{font-weight:700;color:var(--accent);font-size:20px}
+.rulecard p{margin:0;font-size:16px}
+.door{display:block;margin-top:16px;font-weight:600;font-size:15.5px;color:var(--accent);text-decoration:none;cursor:pointer}
+.door:hover{text-decoration:underline}
+.doorlink{color:var(--accent);font-weight:600;font-size:14.5px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.mover{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:62px}
+.mv-name{font-weight:600;font-size:15.5px}
+.mv-tick{font-size:12.5px;color:var(--faint);margin-left:8px}
+.mv-right{margin-left:auto;display:flex;align-items:center;gap:16px;text-align:right}
+.mv-price{font-weight:600;font-size:15.5px;white-space:nowrap}
+.grid{display:block}
+.namecard{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:62px}
+.nc-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex:1;min-width:0}
+.nc-name{font-weight:600;font-size:15.5px}
+.nc-name .star{font-size:18px;padding:4px;min-height:36px}
+.nc-tick{font-size:12.5px;color:var(--faint);margin-top:2px}
+.nc-price{font-weight:600;font-size:15.5px;text-align:right;white-space:nowrap}
+.nc-state{color:var(--dim);font-size:13.5px;margin-top:3px}
+.nc-sub{color:var(--faint);font-size:12.5px;margin-top:2px}
+.bignum{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.countrow{display:flex;gap:30px;flex-wrap:wrap}
+.countrow .cnt{font-weight:700;font-size:20px}
+.scorebar{height:6px;border-radius:3px;background:var(--line);margin-top:14px;overflow:hidden;max-width:420px}
+.scorebar .fill{height:100%;background:var(--ink);border-radius:3px}
+.gstrip-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.gstrip-main{margin-top:10px}
+.gstrip-count{display:flex;gap:10px;align-items:baseline}
+.gstrip-num{font-size:30px;font-weight:700}
+.arc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.arc .d{font-weight:600;font-size:13px;color:var(--faint)}.arc .p{font-weight:700;font-size:19px}.arc .m{font-weight:600;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:40px}
+.footin{max-width:760px;margin:0 auto;padding:22px 20px;color:var(--faint);font-size:13px;line-height:1.6}
+@media(min-width:1100px){.footin{max-width:none;padding:22px 56px}}
+.footbrand{font-weight:700;color:var(--ink);font-size:16px}
+.footline{color:var(--faint)}
+@media(max-width:640px){
+ header.top{display:grid;grid-template-columns:1fr auto;align-items:start}
+ header.top>div:first-child{display:contents}
+ .logo{grid-row:1;grid-column:1}
+ .headright{grid-row:1;grid-column:2}
+ .descriptor{grid-row:2;grid-column:1/3}
+ nav.main{grid-row:3;grid-column:1/3}
+ .pagesub{display:none}
+ .facts{grid-template-columns:1fr}
+ .gradecards{grid-template-columns:1fr}
+ .statnum{font-size:32px}
+ .co-price{font-size:38px}
+ .row svg{display:none}
+ .whatstrip{flex-direction:column;gap:4px}
+ .step{flex-wrap:wrap}.step .t{min-width:0}
+}
+</style></head><body data-view="credit"><div class="wrap">
+<header class="top">
+<div><div class="logo">Sabi<span>.</span></div><div class="descriptor">Nigeria stock and credit scores, graded in public</div><nav class="main"><a href="../index.html">The board</a><a href="../credit.html">Credit</a><a href="../ledger.html">Our record</a><a href="../rules.html">Grading rules</a></nav></div>
+<div class="headright"><div class="toggle"><button type="button" id="tBlack" onclick="setTheme('black')">Black</button><button type="button" id="tLight" onclick="setTheme('light')">Light</button></div>
+<div class="pagesub">FCCPC register checked 22 Dec 2026</div></div>
+</header>
+<div class="searchwrap"><div class="searchrow"><span class="faint" style="font-size:18px">⌕</span>
+<input type="text" id="lk-head" placeholder="Check any stock or loan app" autocomplete="off">
+<button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
+<div class="sugg" id="sugg-head" style="display:none"></div>
+<p id="nomatch-head" style="display:none;margin:10px 0 0;font-size:15px;color:var(--accent)">Not covered yet — Sabi tracks 147 companies and 26 loan apps, and this name has been noted. Check the spelling, or tap The board above.</p></div>
+
+<style>
+.cr-h1{font-size:38px;letter-spacing:-.02em;line-height:1.12;margin:26px 0 8px}
+.cr-h1 span{color:var(--accent)}
+.cr-lede{color:var(--dim);font-size:16px;line-height:1.55;margin:0}
+.cr-doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media(max-width:560px){.cr-doors{grid-template-columns:1fr}}
+.cr-door{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;display:block}
+.cr-door b{font-size:17px;display:block;line-height:1.3;color:var(--ink)}
+.cr-door p{color:var(--dim);font-size:13.5px;line-height:1.5;margin:6px 0 0}
+.cr-door .go{color:var(--accent);font-weight:800;font-size:14px;margin-top:12px;display:block}
+.cr-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+a.cr-card{display:block;text-decoration:none;color:var(--ink)}
+.cr-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.cr-name{font-size:19px;font-weight:800}
+.cr-op{color:var(--dim);font-size:13.5px;margin-top:2px}
+.cr-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cr-status{font-size:12.5px;font-weight:700;border-radius:7px;padding:4px 9px;white-space:nowrap}
+.st-approved{background:rgba(52,199,123,.16);color:var(--up)}
+.st-conditional,.st-watch{background:rgba(253,191,104,.16);color:var(--accent)}
+.st-delisted{background:rgba(240,100,90,.16);color:var(--down)}
+.st-waiver{background:rgba(163,163,173,.16);color:var(--dim)}
+.cr-cost{font-size:28px;font-weight:800;margin-top:10px}
+.cr-cost small{font-size:13px;color:var(--dim);font-weight:600}
+.cr-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:12px}
+.cr-bar .p{background:var(--up)}.cr-bar .c{background:var(--accent)}
+.cr-src{color:var(--faint);font-size:12px;margin-top:8px;line-height:1.5}
+.cr-meta{color:var(--dim);font-size:13.5px;line-height:1.55;margin-top:8px}
+.cr-call{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;font-size:14.5px}
+.cr-call .clean{color:var(--up);font-weight:800}.cr-call .watch{color:var(--accent);font-weight:800}
+.cr-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cr-chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--dim);background:none;cursor:pointer;min-height:40px}
+.cr-chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cr-empty{border:1px dashed var(--line);border-radius:16px;padding:26px 20px;margin-top:18px}
+.cr-empty b{font-size:17px}.cr-empty p{color:var(--dim);font-size:14.5px;line-height:1.55;margin:6px 0 0}
+.cr-banner{background:rgba(253,191,104,.12);border:1px solid var(--accent);color:var(--ink);border-radius:14px;padding:16px 18px;margin-top:18px;font-size:14.5px;line-height:1.55}
+.cr-promise{background:rgba(52,199,123,.12);border:1px solid var(--up);border-radius:14px;padding:15px 17px;margin-top:16px;font-size:14.5px;line-height:1.6}
+.cr-promise b{color:var(--up)}
+.cr-cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:16px;border-radius:13px;padding:16px;margin-top:16px;text-decoration:none}
+.cr-gauge{text-align:center;padding:8px 0 2px}.cr-gauge b{font-size:56px;font-weight:800}
+.cr-gauge span{color:var(--dim);font-size:14px}
+.cr-bandbar{display:flex;gap:4px;margin-top:14px}.cr-bandbar div{height:10px;border-radius:5px;flex:1}
+.cr-factor{display:flex;justify-content:space-between;font-size:14px;margin-top:14px}
+.cr-fbar{height:8px;border-radius:4px;background:var(--line);margin:6px 0 2px}
+.cr-fbar div{height:100%;border-radius:4px}
+.cr-hist div{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55}
+.cr-hist div:last-child{border-bottom:0}.cr-hist time{color:var(--dim);font-size:13px;display:block}
+</style>
+
+<p style="margin-top:18px"><a class="door" href="../lenders.html">‹ Every lender we track</a></p>
+<h1 class="cr-h1">Renmoney</h1>
+<p class="cr-lede">Renmoney Microfinance Bank / Renmoney Lending Company Limited</p>
+<div class="cr-card"><div class="cr-row"><b>FCCPC status today</b><span class="cr-badges"><span class="cr-status st-approved">On FCCPC approved list</span></span></div>
+
+<p class="cr-src">Source: FCCPC register · checked 22 Dec 2026 · listing is a register fact, not a safety promise</p>
+<div class="cr-cost">₦53,715–54,519 <small>total repayment on ₦50,000 over 91 days, the shortest tenor this app offers</small></div><div class="cr-bar"><div class="p" style="width:92%"></div><div class="c" style="width:8%"></div></div><p class="cr-src">₦50,000 borrowed, the rest is cost. Published terms: 2.12%-2.65% monthly +1% management fee; 91d-12mo</p>
+<p class="cr-src">Source: <a href="https://skyweb.com.ng/best-loan-apps-nigeria-low-interest/" target="_blank" rel="noopener">published terms</a> · 2026-12</p></div>
+<div class="cr-card"><div class="lbl" style="margin-top:0">OUR CALL</div>
+<div class="cr-call">Our call: <span class="clean">CLEAN</span> · made 22 Dec 2026 · graded only on register changes after that date, at 90 days</div>
+<p class="cr-meta">Grading rule: a call is graded only on FCCPC register changes after the call date. A WATCH call is a hit only if the lender is newly delisted after the call; a CLEAN call is a hit only if no adverse listing appears after the call. Names already delisted get no call. Hits and misses stay public. CLEAN accuracy is reported beside the base rate: how often approved lenders are delisted within 90 days. That base rate is not yet known from dated register reads we hold, so no accuracy claim is made until it is.</p></div>
+<div class="lbl">FACTS, SOURCED AND DATED</div>
+<div class="cr-card">
+ <div class="cr-meta"><b>App:</b> Renmoney</div>
+ <div class="cr-meta"><b>Company:</b> Renmoney Microfinance Bank / Renmoney Lending Company Limited</div>
+ <div class="cr-meta"><b>CBN licence:</b> Not on the CBN-licensed waiver list in sources checked on 22 Dec 2026</div>
+ <div class="cr-meta"><b>Published terms:</b> 2.12%-2.65% monthly +1% management fee; 91d-12mo</div>
+ <div class="cr-meta"><b>Register note:</b> Two approved register entries same app</div>
+</div>
+<div class="lbl">STATUS HISTORY: DATED, NEVER SILENTLY EDITED</div>
+<div class="cr-card cr-hist"><div><time>22 Dec 2026</time>Status read: on fccpc approved list. Source: FCCPC register. First tracked read in this dataset; earlier history is not shown because no earlier dated read is held.</div></div>
+<p class="cr-src" style="margin-top:20px">Explain only: this page shows licence facts and published cost, with no recommendation either way.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialService", "name": "Renmoney", "description": "Renmoney licence status and true cost on Sabi: Nigeria stock and credit scores, graded in public.", "url": "https://tolulop3.github.io/sabi/lender/renmoney.html", "isPartOf": {"@type": "WebSite", "name": "Sabi", "url": "https://tolulop3.github.io/sabi/"}}</script>
+
+</div>
+<footer><div class="footin">
+<span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock and credit scores, graded in public · Scores and method only. Not advice.</span>
+<p class="dim" style="font-size:13.5px;margin:8px 0 0">Scores and method only — never advice. Prices from the official NGX price list and public market feeds, dated on every page.</p>
+</div></footer>
+<div id="hover" role="tooltip"></div>
+
+<script>
+var HOVER = {"ABBEYBANK": {"sym": "ABBEYBANK", "name": "Abbey Bank", "price": "\u20a66.40", "move": -5.19, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "ABCTRANS": {"sym": "ABCTRANS", "name": "Associated Bus Company", "price": "\u20a65.30", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "ACADEMY": {"sym": "ACADEMY", "name": "Academy Press", "price": "\u20a64.50", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "ACCESSCORP": {"sym": "ACCESSCORP", "name": "Access Holdings Plc", "price": "\u20a623.50", "move": 1.73, "score": "53.5", "scorev": 53.5, "reason": "", "aliases": ["Access Bank", "Access Corporation"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a626.31) \u00b7 below its 200-day average (\u20a626.50).", "stateline": ""}, "AFRINSURE": {"sym": "AFRINSURE", "name": "African Alliance Insurance", "price": "\u20a60.20", "move": null, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "AFRIPRUD": {"sym": "AFRIPRUD", "name": "Africa Prudential Plc", "price": "\u20a611.00", "move": 8.91, "score": "50", "scorev": 50.0, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a610.78) \u00b7 below its 200-day average (\u20a612.27).", "stateline": ""}, "AFROMEDIA": {"sym": "AFROMEDIA", "name": "Afromedia Plc", "price": "\u20a60.24", "move": null, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "AIICO": {"sym": "AIICO", "name": "Aiico Insurance Plc", "price": "\u20a63.70", "move": 0.0, "score": "43.9", "scorev": 43.9, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a63.87) \u00b7 below its 200-day average (\u20a64.08).", "stateline": ""}, "AIRTELAFRI": {"sym": "AIRTELAFRI", "name": "Airtel Africa Plc", "price": "\u20a66,258.20", "move": 0.0, "score": "64.5", "scorev": 64.5, "reason": "", "aliases": ["Airtel Africa", "Airtel"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a66,278.26) \u00b7 above its 200-day average (\u20a64,943.28).", "stateline": ""}, "ALEX": {"sym": "ALEX", "name": "Aluminium Extrusion Industries", "price": "\u20a69.90", "move": null, "score": null, "scorev": null, "reason": "This company sits in the feed's Basic Materials group, which mixes factory companies with mining companies. The engine has no mining yardstick by design, so no score is shown rather than a borrowed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "ARADEL": {"sym": "ARADEL", "name": "Aradel Holdings", "price": "\u20a61,019.50", "move": 0.0, "score": "52.4", "scorev": 52.4, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a61,272.45) \u00b7 below its 200-day average (\u20a61,477.49).", "stateline": ""}, "AUSTINLAZ": {"sym": "AUSTINLAZ", "name": "Austin Laz & Company", "price": "\u20a62.20", "move": 0.0, "score": "44.1", "scorev": 44.1, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a62.44) \u00b7 below its 200-day average (\u20a63.16).", "stateline": ""}, "AVACAP": {"sym": "AVACAP", "name": "AVA Capital", "price": "\u20a68.60", "move": -2.82, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "AVAIF": {"sym": "AVAIF", "name": "AVA Infrastructure Fund", "price": "\u20a61,000,000", "move": null, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "BAPLC": {"sym": "BAPLC", "name": "Briclinks Africa Plc", "price": "\u20a66.25", "move": null, "score": "49.9", "scorev": 49.9, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a66.25) \u00b7 below its 200-day average (\u20a66.25).", "stateline": ""}, "BERGER": {"sym": "BERGER", "name": "Berger Paints", "price": "\u20a6147.10", "move": 0.0, "score": "53.7", "scorev": 53.7, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6147.34) \u00b7 above its 200-day average (\u20a6131.09).", "stateline": ""}, "BETAGLAS": {"sym": "BETAGLAS", "name": "Beta Glass Company", "price": "\u20a6511.50", "move": 0.0, "score": "44.1", "scorev": 44.1, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a6511.50) \u00b7 below its 200-day average (\u20a6529.67).", "stateline": ""}, "BUACEMENT": {"sym": "BUACEMENT", "name": "BUA Cement Plc", "price": "\u20a6280.00", "move": 0.0, "score": "44.1", "scorev": 44.1, "reason": "", "aliases": ["BUA Cement"], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a6293.44) \u00b7 below its 200-day average (\u20a6321.17).", "stateline": ""}, "BUAFOODS": {"sym": "BUAFOODS", "name": "BUA Foods", "price": "\u20a6760.60", "move": 0.0, "score": "41.8", "scorev": 41.8, "reason": "", "aliases": ["BUA Foods"], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a6760.60) \u00b7 below its 200-day average (\u20a6830.02).", "stateline": ""}, "CADBURY": {"sym": "CADBURY", "name": "Cadbury Nigeria", "price": "\u20a657.00", "move": 1.79, "score": "43.4", "scorev": 43.4, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a658.77) \u00b7 below its 200-day average (\u20a663.40).", "stateline": ""}, "CAP": {"sym": "CAP", "name": "CAP Plc", "price": "\u20a6110.00", "move": 0.0, "score": "50.5", "scorev": 50.5, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a6109.73) \u00b7 below its 200-day average (\u20a6128.96).", "stateline": ""}, "CAVERTON": {"sym": "CAVERTON", "name": "Caverton Offshore Support Group", "price": "\u20a64.10", "move": 3.8, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "CHAMPION": {"sym": "CHAMPION", "name": "Champion Breweries", "price": "\u20a68.95", "move": -3.76, "score": "40.2", "scorev": 40.2, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a69.87) \u00b7 below its 200-day average (\u20a612.05).", "stateline": ""}, "CHAMS": {"sym": "CHAMS", "name": "Chams Plc", "price": "\u20a63.00", "move": -1.32, "score": "40.4", "scorev": 40.4, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a63.17) \u00b7 below its 200-day average (\u20a63.72).", "stateline": ""}, "CHELLARAM": {"sym": "CHELLARAM", "name": "Chellarams Plc", "price": "\u20a611.70", "move": 0.0, "score": "50.5", "scorev": 50.5, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a610.60) \u00b7 below its 200-day average (\u20a611.83).", "stateline": ""}, "CILEASING": {"sym": "CILEASING", "name": "C&I Leasing Plc", "price": "\u20a64.95", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "CMFC": {"sym": "CMFC", "name": "Critical Minerals Financing Corp", "price": "\u20a63.46", "move": 2.06, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "CNIF": {"sym": "CNIF", "name": "Coronation Infrastructure Fund", "price": "\u20a6154.30", "move": 0.0, "score": "51.6", "scorev": 51.6, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6154.30) \u00b7 above its 200-day average (\u20a6133.33).", "stateline": ""}, "CONHALLPLC": {"sym": "CONHALLPLC", "name": "Consolidated Hallmark Holdings", "price": "\u20a66.80", "move": -0.58, "score": "51.6", "scorev": 51.6, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a66.90) \u00b7 above its 200-day average (\u20a66.40).", "stateline": ""}, "CONOIL": {"sym": "CONOIL", "name": "Conoil Plc", "price": "\u20a6208.00", "move": 0.0, "score": "62", "scorev": 62.0, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6209.52) \u00b7 above its 200-day average (\u20a6204.92).", "stateline": ""}, "CORNERST": {"sym": "CORNERST", "name": "Cornerstone Insurance Company", "price": "\u20a65.05", "move": 0.0, "score": "50.3", "scorev": 50.3, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a64.85) \u00b7 below its 200-day average (\u20a65.40).", "stateline": ""}, "CUSTODIAN": {"sym": "CUSTODIAN", "name": "Custodian & Allied Plc", "price": "\u20a661.20", "move": 0.0, "score": "44.1", "scorev": 44.1, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a664.99) \u00b7 below its 200-day average (\u20a672.96).", "stateline": ""}, "CUTIX": {"sym": "CUTIX", "name": "Cutix Plc", "price": "\u20a62.09", "move": 1.46, "score": "45.7", "scorev": 45.7, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a62.27) \u00b7 below its 200-day average (\u20a62.72).", "stateline": ""}, "CWG": {"sym": "CWG", "name": "Computer Warehouse Group", "price": "\u20a618.50", "move": 0.0, "score": "49.2", "scorev": 49.2, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a618.36) \u00b7 below its 200-day average (\u20a620.19).", "stateline": ""}, "DAARCOMM": {"sym": "DAARCOMM", "name": "Daar Communications", "price": "\u20a61.30", "move": 1.56, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "DANGCEM": {"sym": "DANGCEM", "name": "Dangote Cement", "price": "\u20a61,190.70", "move": 0.0, "score": "58.7", "scorev": 58.7, "reason": "", "aliases": ["Dangote Cement"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a61,275.14) \u00b7 above its 200-day average (\u20a61,069.92).", "stateline": ""}, "DANGREF": {"sym": "DANGREF", "name": "Dangote Petroleum Refinery", "price": "\u20a6535.00", "move": 0.56, "score": null, "scorev": null, "reason": "Listed on 1 Dec 2026 \u2014 only a few days of prices exist, and a score needs the share's own price path behind it. Its first read comes when that history can carry one; until then its prices are reported, not scored.", "aliases": ["Dangote Refinery", "Dangote Petroleum Refinery"], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 first score at the next grading."}, "DANGSUGAR": {"sym": "DANGSUGAR", "name": "Dangote Sugar Refinery", "price": "\u20a668.70", "move": -0.36, "score": "48.2", "scorev": 48.2, "reason": "", "aliases": ["Dangote Sugar"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a666.85) \u00b7 below its 200-day average (\u20a671.54).", "stateline": ""}, "EKOCORP": {"sym": "EKOCORP", "name": "Ekocorp Plc", "price": "\u20a65.79", "move": null, "score": "42.9", "scorev": 42.9, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a65.79) \u00b7 below its 200-day average (\u20a65.79).", "stateline": ""}, "ELLAHLAKES": {"sym": "ELLAHLAKES", "name": "Ellah Lakes Plc", "price": "\u20a66.55", "move": 0.0, "score": "45.1", "scorev": 45.1, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a67.26) \u00b7 below its 200-day average (\u20a69.06).", "stateline": ""}, "ENAMELWA": {"sym": "ENAMELWA", "name": "Nigerian Enamelware Plc", "price": "\u20a633.00", "move": 0.0, "score": "41.8", "scorev": 41.8, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a634.85) \u00b7 below its 200-day average (\u20a638.01).", "stateline": ""}, "ETERNA": {"sym": "ETERNA", "name": "Eterna Plc", "price": "\u20a632.50", "move": 0.0, "score": "52.4", "scorev": 52.4, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a636.85) \u00b7 below its 200-day average (\u20a635.11).", "stateline": ""}, "ETI": {"sym": "ETI", "name": "Ecobank Transnational Inc", "price": "\u20a668.00", "move": 0.0, "score": "46.9", "scorev": 46.9, "reason": "", "aliases": ["Ecobank"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a669.60) \u00b7 below its 200-day average (\u20a673.65).", "stateline": ""}, "ETRANZACT": {"sym": "ETRANZACT", "name": "E-Tranzact International", "price": "\u20a614.00", "move": 0.0, "score": "42.8", "scorev": 42.8, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a615.99) \u00b7 below its 200-day average (\u20a615.98).", "stateline": ""}, "EUNISELL": {"sym": "EUNISELL", "name": "Eunisell Interlinked Plc", "price": "\u20a6189.00", "move": 0.0, "score": "51.6", "scorev": 51.6, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6189.00) \u00b7 above its 200-day average (\u20a6186.05).", "stateline": ""}, "FCMB": {"sym": "FCMB", "name": "FCMB Group Plc", "price": "\u20a612.35", "move": -0.4, "score": "62.9", "scorev": 62.9, "reason": "", "aliases": ["First City Monument Bank"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a611.67) \u00b7 above its 200-day average (\u20a611.61).", "stateline": ""}, "FIDELITYBK": {"sym": "FIDELITYBK", "name": "Fidelity Bank Plc", "price": "\u20a620.00", "move": 0.0, "score": "46.9", "scorev": 46.9, "reason": "", "aliases": ["Fidelity Bank"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a621.88) \u00b7 below its 200-day average (\u20a620.77).", "stateline": ""}, "FIDSON": {"sym": "FIDSON", "name": "Fidson Healthcare", "price": "\u20a680.00", "move": -9.81, "score": "41.3", "scorev": 41.3, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a686.77) \u00b7 below its 200-day average (\u20a695.66).", "stateline": ""}, "FIRSTHOLDCO": {"sym": "FIRSTHOLDCO", "name": "First HoldCo Plc", "price": "\u20a6101.00", "move": 0.0, "score": "61.5", "scorev": 61.5, "reason": "", "aliases": ["First Bank", "FirstBank", "FBN", "First Bank of Nigeria"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6114.89) \u00b7 above its 200-day average (\u20a697.73).", "stateline": ""}, "FTGINSURE": {"sym": "FTGINSURE", "name": "Fortis Global Insurance", "price": "\u20a61.48", "move": 9.63, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "FTNCOCOA": {"sym": "FTNCOCOA", "name": "FTN Cocoa Processors", "price": "\u20a65.95", "move": 9.17, "score": "46.7", "scorev": 46.7, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a66.89) \u00b7 below its 200-day average (\u20a67.48).", "stateline": ""}, "GEREGU": {"sym": "GEREGU", "name": "Geregu Power Plc", "price": "\u20a6825.70", "move": 0.0, "score": "43.2", "scorev": 43.2, "reason": "", "aliases": ["Geregu Power"], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a6825.70) \u00b7 below its 200-day average (\u20a6942.64).", "stateline": ""}, "GOLDBREW": {"sym": "GOLDBREW", "name": "Golden Guinea Breweries", "price": "\u20a67.10", "move": null, "score": "57.8", "scorev": 57.8, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a67.09) \u00b7 above its 200-day average (\u20a65.53).", "stateline": ""}, "GTCO": {"sym": "GTCO", "name": "Guaranty Trust Holding", "price": "\u20a6107.50", "move": -1.01, "score": "50.3", "scorev": 50.3, "reason": "", "aliases": ["GTBank", "GTB", "Guaranty Trust Bank"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6117.16) \u00b7 below its 200-day average (\u20a6126.66).", "stateline": ""}, "GUINEAINS": {"sym": "GUINEAINS", "name": "Guinea Insurance", "price": "\u20a60.84", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "GUINNESS": {"sym": "GUINNESS", "name": "Guinness Nigeria", "price": "\u20a6399.90", "move": -3.87, "score": "49.8", "scorev": 49.8, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6417.78) \u00b7 above its 200-day average (\u20a6399.27).", "stateline": ""}, "HBMNG": {"sym": "HBMNG", "name": "HBM Nigeria", "price": "\u20a6321.90", "move": 1.39, "score": "55.3", "scorev": 55.3, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6339.15) \u00b7 above its 200-day average (\u20a6319.49).", "stateline": ""}, "HMCALL": {"sym": "HMCALL", "name": "Haldane McCall", "price": "\u20a62.70", "move": 0.0, "score": "42", "scorev": 42.0, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a63.20) \u00b7 below its 200-day average (\u20a63.54).", "stateline": ""}, "HONYFLOUR": {"sym": "HONYFLOUR", "name": "Honeywell Flour Mill", "price": "\u20a633.00", "move": 0.0, "score": "57.8", "scorev": 57.8, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a628.50) \u00b7 above its 200-day average (\u20a620.65).", "stateline": ""}, "IKEJAHOTEL": {"sym": "IKEJAHOTEL", "name": "Ikeja Hotel Plc", "price": "\u20a642.00", "move": 0.0, "score": "42", "scorev": 42.0, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a643.67) \u00b7 below its 200-day average (\u20a642.08).", "stateline": ""}, "IMG": {"sym": "IMG", "name": "Industrial & Medical Gases", "price": "\u20a629.00", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Basic Materials group, which mixes factory companies with mining companies. The engine has no mining yardstick by design, so no score is shown rather than a borrowed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "INFINITY": {"sym": "INFINITY", "name": "Infinity Trust Mortgage Bank", "price": "\u20a611.25", "move": 0.0, "score": "42", "scorev": 42.0, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a611.25) \u00b7 below its 200-day average (\u20a612.13).", "stateline": ""}, "INTBREW": {"sym": "INTBREW", "name": "International Breweries", "price": "\u20a68.30", "move": -9.78, "score": "40.2", "scorev": 40.2, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a69.15) \u00b7 below its 200-day average (\u20a611.34).", "stateline": ""}, "INTENEGINS": {"sym": "INTENEGINS", "name": "International Energy Insurance", "price": "\u20a62.77", "move": 9.92, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "JAIZBANK": {"sym": "JAIZBANK", "name": "Jaiz Bank Plc", "price": "\u20a68.00", "move": -2.44, "score": "51.7", "scorev": 51.7, "reason": "", "aliases": ["Jaiz Bank"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a67.43) \u00b7 below its 200-day average (\u20a68.57).", "stateline": ""}, "JAPAULGOLD": {"sym": "JAPAULGOLD", "name": "Japaul Gold and Ventures Plc", "price": "\u20a62.27", "move": 0.89, "score": "54", "scorev": 54.0, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a62.47) \u00b7 below its 200-day average (\u20a62.96).", "stateline": ""}, "JBERGER": {"sym": "JBERGER", "name": "Julius Berger Nigeria Plc", "price": "\u20a6279.80", "move": 0.0, "score": "42", "scorev": 42.0, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a6298.40) \u00b7 below its 200-day average (\u20a6304.28).", "stateline": ""}, "JOHNHOLT": {"sym": "JOHNHOLT", "name": "John Holt Plc", "price": "\u20a67.25", "move": 1.4, "score": "45.7", "scorev": 45.7, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a68.31) \u00b7 below its 200-day average (\u20a611.15).", "stateline": ""}, "JULI": {"sym": "JULI", "name": "Juli Plc", "price": "\u20a66.55", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "LASACO": {"sym": "LASACO", "name": "Lasaco Assurance", "price": "\u20a61.75", "move": 2.34, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "LEARNAFRCA": {"sym": "LEARNAFRCA", "name": "Learn Africa", "price": "\u20a67.10", "move": -1.39, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "LEGENDINT": {"sym": "LEGENDINT", "name": "Legend Internet", "price": "\u20a63.55", "move": 7.58, "score": "50.8", "scorev": 50.8, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a63.21) \u00b7 below its 200-day average (\u20a64.68).", "stateline": ""}, "LINKASSURE": {"sym": "LINKASSURE", "name": "Linkage Assurance", "price": "\u20a61.53", "move": 1.32, "score": "45.5", "scorev": 45.5, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a61.59) \u00b7 below its 200-day average (\u20a61.65).", "stateline": ""}, "LIVESTOCK": {"sym": "LIVESTOCK", "name": "Livestock Feeds", "price": "\u20a610.15", "move": 0.0, "score": "54.7", "scorev": 54.7, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a613.20) \u00b7 above its 200-day average (\u20a69.42).", "stateline": ""}, "LIVINGTRUST": {"sym": "LIVINGTRUST", "name": "LivingTrust Mortgage Bank", "price": "\u20a62.44", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "MANSARD": {"sym": "MANSARD", "name": "AXA Mansard Insurance", "price": "\u20a610.25", "move": 0.0, "score": "43.9", "scorev": 43.9, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a611.84) \u00b7 below its 200-day average (\u20a612.93).", "stateline": ""}, "MAYBAKER": {"sym": "MAYBAKER", "name": "May & Baker Nigeria", "price": "\u20a640.30", "move": 0.0, "score": "52.5", "scorev": 52.5, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a640.50) \u00b7 above its 200-day average (\u20a640.07).", "stateline": ""}, "MBENEFIT": {"sym": "MBENEFIT", "name": "Mutual Benefits Assurance", "price": "\u20a62.68", "move": -0.74, "score": "42", "scorev": 42.0, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a62.88) \u00b7 below its 200-day average (\u20a63.56).", "stateline": ""}, "MCNICHOLS": {"sym": "MCNICHOLS", "name": "McNichols Plc", "price": "\u20a63.85", "move": 0.0, "score": "41.8", "scorev": 41.8, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a64.52) \u00b7 below its 200-day average (\u20a65.86).", "stateline": ""}, "MECURE": {"sym": "MECURE", "name": "MeCure Industries", "price": "\u20a656.20", "move": 0.0, "score": "42.9", "scorev": 42.9, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a656.20) \u00b7 below its 200-day average (\u20a666.47).", "stateline": ""}, "MEYER": {"sym": "MEYER", "name": "Meyer Plc", "price": "\u20a615.80", "move": 0.0, "score": "44.1", "scorev": 44.1, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a616.29) \u00b7 below its 200-day average (\u20a617.69).", "stateline": ""}, "MOFIREIF": {"sym": "MOFIREIF", "name": "MOFI Real Estate Investment Fund", "price": "\u20a6100.00", "move": null, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "MORISON": {"sym": "MORISON", "name": "Morison Industries", "price": "\u20a69.40", "move": -9.62, "score": "41.3", "scorev": 41.3, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a610.38) \u00b7 below its 200-day average (\u20a610.68).", "stateline": ""}, "MTNN": {"sym": "MTNN", "name": "MTN Nigeria", "price": "\u20a6744.00", "move": 0.0, "score": "54.9", "scorev": 54.9, "reason": "", "aliases": ["MTN Nigeria", "MTN"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6809.51) \u00b7 below its 200-day average (\u20a6807.01).", "stateline": ""}, "MULTITREX": {"sym": "MULTITREX", "name": "Multi-Trex Integrated Foods", "price": "\u20a60.79", "move": null, "score": "57.8", "scorev": 57.8, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a60.71) \u00b7 above its 200-day average (\u20a60.46).", "stateline": ""}, "MULTIVERSE": {"sym": "MULTIVERSE", "name": "Multiverse Mining & Exploration", "price": "\u20a613.75", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Basic Materials group, which mixes factory companies with mining companies. The engine has no mining yardstick by design, so no score is shown rather than a borrowed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "NAHCO": {"sym": "NAHCO", "name": "Nigerian Aviation Handling Co.", "price": "\u20a6129.10", "move": 0.08, "score": "42.2", "scorev": 42.2, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a6138.90) \u00b7 below its 200-day average (\u20a6162.51).", "stateline": ""}, "NASCON": {"sym": "NASCON", "name": "National Salt Company", "price": "\u20a6158.00", "move": 0.0, "score": "41.8", "scorev": 41.8, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a6170.67) \u00b7 below its 200-day average (\u20a6183.82).", "stateline": ""}, "NB": {"sym": "NB", "name": "Nigerian Breweries", "price": "\u20a666.00", "move": -4.21, "score": "40.2", "scorev": 40.2, "reason": "", "aliases": ["Nigerian Breweries"], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a671.70) \u00b7 below its 200-day average (\u20a675.00).", "stateline": ""}, "NCR": {"sym": "NCR", "name": "NCR Nigeria", "price": "\u20a6161.20", "move": 0.0, "score": "42.8", "scorev": 42.8, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a6161.20) \u00b7 below its 200-day average (\u20a6170.35).", "stateline": ""}, "NEIMETH": {"sym": "NEIMETH", "name": "Neimeth International Pharma", "price": "\u20a66.95", "move": 0.72, "score": "44.5", "scorev": 44.5, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a67.09) \u00b7 below its 200-day average (\u20a68.54).", "stateline": ""}, "NEM": {"sym": "NEM", "name": "N.E.M. Insurance Company", "price": "\u20a628.00", "move": 0.0, "score": "43.9", "scorev": 43.9, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a628.10) \u00b7 below its 200-day average (\u20a630.08).", "stateline": ""}, "NESTLE": {"sym": "NESTLE", "name": "Nestle Nigeria", "price": "\u20a62,650", "move": 0.0, "score": "41.8", "scorev": 41.8, "reason": "", "aliases": ["Nestle Nigeria"], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a62,680) \u00b7 below its 200-day average (\u20a62,956.92).", "stateline": ""}, "NGXGROUP": {"sym": "NGXGROUP", "name": "Nigerian Exchange Group", "price": "\u20a6170.00", "move": 0.0, "score": "59.9", "scorev": 59.9, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a6166.81) \u00b7 above its 200-day average (\u20a6154.50).", "stateline": ""}, "NIDF": {"sym": "NIDF", "name": "Nigeria Infrastructure Debt Fund", "price": "\u20a6158.00", "move": 0.0, "score": "58", "scorev": 58.0, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a6157.38) \u00b7 above its 200-day average (\u20a6143.54).", "stateline": ""}, "NNFM": {"sym": "NNFM", "name": "Northern Nigeria Flour Mills", "price": "\u20a679.40", "move": 0.0, "score": "41.8", "scorev": 41.8, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a679.40) \u00b7 below its 200-day average (\u20a679.40).", "stateline": ""}, "NPFMCRFBK": {"sym": "NPFMCRFBK", "name": "NPF Microfinance Bank", "price": "\u20a64.50", "move": 2.27, "score": "54.9", "scorev": 54.9, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a64.43) \u00b7 below its 200-day average (\u20a65.01).", "stateline": ""}, "NREIT": {"sym": "NREIT", "name": "Nigeria REIT", "price": "\u20a6113.00", "move": 0.0, "score": "51.6", "scorev": 51.6, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6113.00) \u00b7 above its 200-day average (\u20a6108.40).", "stateline": ""}, "NSLTECH": {"sym": "NSLTECH", "name": "Secure Electronic Technology", "price": "\u20a60.54", "move": 1.89, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "OANDO": {"sym": "OANDO", "name": "Oando Plc", "price": "\u20a647.80", "move": -0.1, "score": "68.4", "scorev": 68.4, "reason": "", "aliases": ["Oando"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a638.92) \u00b7 above its 200-day average (\u20a641.42).", "stateline": ""}, "OKOMUOIL": {"sym": "OKOMUOIL", "name": "Okomu Oil Palm", "price": "\u20a61,023.40", "move": 0.0, "score": "45.1", "scorev": 45.1, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a61,168.97) \u00b7 below its 200-day average (\u20a61,458.76).", "stateline": ""}, "OMATEK": {"sym": "OMATEK", "name": "Omatek Ventures", "price": "\u20a61.25", "move": 2.46, "score": "44.4", "scorev": 44.4, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a61.36) \u00b7 below its 200-day average (\u20a61.74).", "stateline": ""}, "PHARMDEKO": {"sym": "PHARMDEKO", "name": "Pharma-Deko Plc", "price": "\u20a61.83", "move": null, "score": "42.9", "scorev": 42.9, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a61.97) \u00b7 below its 200-day average (\u20a61.97).", "stateline": ""}, "PREMPAINTS": {"sym": "PREMPAINTS", "name": "Premier Paints", "price": "\u20a630.40", "move": 0.0, "score": "44.1", "scorev": 44.1, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a630.40) \u00b7 below its 200-day average (\u20a631.21).", "stateline": ""}, "PRESCO": {"sym": "PRESCO", "name": "Presco Plc", "price": "\u20a61,620.70", "move": -10.0, "score": "43.5", "scorev": 43.5, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a61,770.19) \u00b7 below its 200-day average (\u20a62,053.14).", "stateline": ""}, "PRESTIGE": {"sym": "PRESTIGE", "name": "Prestige Assurance Company", "price": "\u20a61.20", "move": -5.51, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "PZ": {"sym": "PZ", "name": "PZ Cussons Nigeria", "price": "\u20a660.00", "move": 0.0, "score": "41.8", "scorev": 41.8, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a664.32) \u00b7 below its 200-day average (\u20a679.55).", "stateline": ""}, "REDSTAREX": {"sym": "REDSTAREX", "name": "Red Star Express Plc", "price": "\u20a610.55", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "REGALINS": {"sym": "REGALINS", "name": "Regency Alliance Insurance", "price": "\u20a60.69", "move": 2.99, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "RONCHESS": {"sym": "RONCHESS", "name": "Ronchess Global Resources", "price": "\u20a681.00", "move": null, "score": "44.1", "scorev": 44.1, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a681.00) \u00b7 below its 200-day average (\u20a681.00).", "stateline": ""}, "ROYALEX": {"sym": "ROYALEX", "name": "Royal Exchange", "price": "\u20a60.95", "move": 3.26, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "RTBRISCOE": {"sym": "RTBRISCOE", "name": "RT Briscoe", "price": "\u20a68.00", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "SCOA": {"sym": "SCOA", "name": "SCOA Nigeria", "price": "\u20a629.75", "move": 0.0, "score": "44.1", "scorev": 44.1, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a632.06) \u00b7 below its 200-day average (\u20a630.80).", "stateline": ""}, "SEPLAT": {"sym": "SEPLAT", "name": "Seplat Petroleum Development Co.", "price": "\u20a615,918.60", "move": 0.0, "score": "67", "scorev": 67.0, "reason": "", "aliases": ["Seplat Energy"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a616,071.17) \u00b7 above its 200-day average (\u20a612,706.77).", "stateline": ""}, "SFSREIT": {"sym": "SFSREIT", "name": "Skye Shelter Fund Plc", "price": "\u20a6418.75", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "SKYAVN": {"sym": "SKYAVN", "name": "Skyway Aviation Handling Co. Plc", "price": "\u20a6171.20", "move": 0.0, "score": "51.6", "scorev": 51.6, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6171.20) \u00b7 above its 200-day average (\u20a6162.25).", "stateline": ""}, "SOVRENINS": {"sym": "SOVRENINS", "name": "Sovereign Trust Insurance", "price": "\u20a62.02", "move": 0.0, "score": "43.9", "scorev": 43.9, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a62.20) \u00b7 below its 200-day average (\u20a62.15).", "stateline": ""}, "STANBIC": {"sym": "STANBIC", "name": "Stanbic IBTC Holdings", "price": "\u20a6159.00", "move": 0.0, "score": "46.9", "scorev": 46.9, "reason": "", "aliases": ["Stanbic IBTC"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6162.25) \u00b7 below its 200-day average (\u20a6159.01).", "stateline": ""}, "STERLINGNG": {"sym": "STERLINGNG", "name": "Sterling Bank", "price": "\u20a670.00", "move": 0.0, "score": "56.5", "scorev": 56.5, "reason": "", "aliases": ["Sterling Bank"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a674.82) \u00b7 above its 200-day average (\u20a624.59).", "stateline": ""}, "SUNUASSUR": {"sym": "SUNUASSUR", "name": "Sunu Assurances Nigeria Plc", "price": "\u20a62.50", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "TANTALIZER": {"sym": "TANTALIZER", "name": "Tantalizers Plc", "price": "\u20a63.05", "move": -0.33, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "THOMASWY": {"sym": "THOMASWY", "name": "Thomas Wyatt Nigeria", "price": "\u20a62.25", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Basic Materials group, which mixes factory companies with mining companies. The engine has no mining yardstick by design, so no score is shown rather than a borrowed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "TIP": {"sym": "TIP", "name": "The Initiates Plc", "price": "\u20a623.90", "move": -0.42, "score": "42", "scorev": 42.0, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a624.80) \u00b7 below its 200-day average (\u20a625.96).", "stateline": ""}, "TOTAL": {"sym": "TOTAL", "name": "Total Nigeria", "price": "\u20a6518.40", "move": 0.0, "score": "52.4", "scorev": 52.4, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6518.40) \u00b7 below its 200-day average (\u20a6597.12).", "stateline": ""}, "TRANSCOHOT": {"sym": "TRANSCOHOT", "name": "Transcorp Hotels Plc", "price": "\u20a6319.50", "move": 9.98, "score": "59.6", "scorev": 59.6, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a6291.08) \u00b7 above its 200-day average (\u20a6246.67).", "stateline": ""}, "TRANSCORP": {"sym": "TRANSCORP", "name": "Transcorp Nigeria", "price": "\u20a630.95", "move": 3.17, "score": "45.7", "scorev": 45.7, "reason": "", "aliases": ["Transcorp"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a632.07) \u00b7 below its 200-day average (\u20a639.85).", "stateline": ""}, "TRANSEXPR": {"sym": "TRANSEXPR", "name": "Trans-Nationwide Express", "price": "\u20a62.13", "move": 2.9, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "TRANSPOWER": {"sym": "TRANSPOWER", "name": "Transcorp Power", "price": "\u20a6232.00", "move": 0.0, "score": "49.6", "scorev": 49.6, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a6212.70) \u00b7 below its 200-day average (\u20a6240.01).", "stateline": ""}, "TRIPPLEG": {"sym": "TRIPPLEG", "name": "Tripple Gee & Co. Plc", "price": "\u20a62.60", "move": 0.0, "score": "42.8", "scorev": 42.8, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a62.60) \u00b7 below its 200-day average (\u20a63.36).", "stateline": ""}, "UACN": {"sym": "UACN", "name": "UAC of Nigeria", "price": "\u20a6182.80", "move": 7.53, "score": "61.7", "scorev": 61.7, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a6173.63) \u00b7 above its 200-day average (\u20a6165.59).", "stateline": ""}, "UBA": {"sym": "UBA", "name": "United Bank for Africa", "price": "\u20a636.80", "move": 0.55, "score": "53.5", "scorev": 53.5, "reason": "", "aliases": ["United Bank for Africa"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a639.85) \u00b7 below its 200-day average (\u20a643.59).", "stateline": ""}, "UCAP": {"sym": "UCAP", "name": "United Capital Plc", "price": "\u20a616.40", "move": 1.23, "score": "45.5", "scorev": 45.5, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a616.48) \u00b7 below its 200-day average (\u20a617.42).", "stateline": ""}, "UHREIT": {"sym": "UHREIT", "name": "UH REIT", "price": "\u20a670.00", "move": 0.0, "score": "42", "scorev": 42.0, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a670.00) \u00b7 below its 200-day average (\u20a672.19).", "stateline": ""}, "UNILEVER": {"sym": "UNILEVER", "name": "Unilever Nigeria", "price": "\u20a6113.00", "move": 1.8, "score": "49.8", "scorev": 49.8, "reason": "", "aliases": ["Unilever Nigeria"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a6109.45) \u00b7 below its 200-day average (\u20a6119.82).", "stateline": ""}, "UNIONDICON": {"sym": "UNIONDICON", "name": "Union Dicon Salt", "price": "\u20a623.75", "move": 0.0, "score": "51.4", "scorev": 51.4, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a623.75) \u00b7 above its 200-day average (\u20a622.06).", "stateline": ""}, "UNITYBNK": {"sym": "UNITYBNK", "name": "Unity Bank", "price": "\u20a61.50", "move": null, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "UNIVINSURE": {"sym": "UNIVINSURE", "name": "Universal Insurance Company", "price": "\u20a60.77", "move": null, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "UPDC": {"sym": "UPDC", "name": "UPDC Plc", "price": "\u20a63.40", "move": 0.0, "score": "42", "scorev": 42.0, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a63.65) \u00b7 below its 200-day average (\u20a63.96).", "stateline": ""}, "UPDCREIT": {"sym": "UPDCREIT", "name": "UPDC Real Estate Investment Trust", "price": "\u20a618.25", "move": -1.08, "score": "50", "scorev": 50.0, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a619.59) \u00b7 above its 200-day average (\u20a613.54).", "stateline": ""}, "UPL": {"sym": "UPL", "name": "University Press", "price": "\u20a64.35", "move": 0.0, "score": null, "scorev": null, "reason": "This company sits in the feed's Consumer Services group \u2014 a mix of transport, media, education, shops and services companies that no single yardstick honestly covers. Until the group can be split without guessing, its names carry no score.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "VERITASKAP": {"sym": "VERITASKAP", "name": "Veritas Kapital Assurance Plc", "price": "\u20a61.03", "move": -2.83, "score": null, "scorev": null, "reason": "This company sits in the feed's Financials group. That group mixes banks with insurance and other finance companies, and the engine reads those with two different yardsticks. Until this name can be placed on the right yardstick without guessing, it carries no score \u2014 a missing score is more honest than a guessed one.", "aliases": [], "band": "", "bandcls": "", "driver": "", "stateline": "No score yet \u2014 the reason is on its page."}, "VFDGROUP": {"sym": "VFDGROUP", "name": "VFD Group", "price": "\u20a611.50", "move": 9.52, "score": "53.2", "scorev": 53.2, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a611.89) \u00b7 above its 200-day average (\u20a611.38).", "stateline": ""}, "VITAFOAM": {"sym": "VITAFOAM", "name": "Vitafoam Nigeria", "price": "\u20a6135.00", "move": 0.0, "score": "41.8", "scorev": 41.8, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a6148.95) \u00b7 below its 200-day average (\u20a6167.55).", "stateline": ""}, "WAPIC": {"sym": "WAPIC", "name": "Coronation Insurance", "price": "\u20a62.30", "move": null, "score": "43.9", "scorev": 43.9, "reason": "", "aliases": [], "band": "Weak conditions", "bandcls": "weak", "driver": "Price path: below its 50-day average (\u20a62.31) \u00b7 below its 200-day average (\u20a62.59).", "stateline": ""}, "WEMABANK": {"sym": "WEMABANK", "name": "Wema Bank", "price": "\u20a634.95", "move": 1.75, "score": "64.5", "scorev": 64.5, "reason": "", "aliases": ["Wema Bank"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: above its 50-day average (\u20a632.40) \u00b7 above its 200-day average (\u20a630.30).", "stateline": ""}, "ZENITHBANK": {"sym": "ZENITHBANK", "name": "Zenith Bank Plc", "price": "\u20a6103.00", "move": 0.0, "score": "51.9", "scorev": 51.9, "reason": "", "aliases": ["Zenith Bank"], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a6113.53) \u00b7 below its 200-day average (\u20a6118.40).", "stateline": ""}, "ZICHIS": {"sym": "ZICHIS", "name": "Zichis Agro Allied Industries", "price": "\u20a613.95", "move": -0.36, "score": "45.1", "scorev": 45.1, "reason": "", "aliases": [], "band": "Mixed conditions", "bandcls": "mixed", "driver": "Price path: below its 50-day average (\u20a615.92) \u00b7 below its 200-day average (\u20a619.49).", "stateline": ""}};
+var LENDERS_JS = [{"name": "FairMoney", "company": "Fair Money Microfinance Bank", "slug": "fairmoney"}, {"name": "Carbon", "company": "Carbon Microfinance Bank Limited", "slug": "carbon"}, {"name": "Branch", "company": "Branch International Financial Limited", "slug": "branch"}, {"name": "Renmoney", "company": "Renmoney Microfinance Bank / Renmoney Lending Company Limited", "slug": "renmoney"}, {"name": "Palmcredit", "company": "Perennial Finance Limited (CBN list); Palmcredit Plus under Moblaspay Nigeria Limited (approved list)", "slug": "palmcredit"}, {"name": "OKash", "company": "OPay Microfinance Bank Ltd", "slug": "okash"}, {"name": "EaseMoni", "company": "OPay Microfinance Bank Ltd", "slug": "easemoni"}, {"name": "QuickCheck", "company": "Arve Limited", "slug": "quickcheck"}, {"name": "Aella", "company": "Aella Financial Solutions Limited", "slug": "aella"}, {"name": "PalmPay (Flexi credit)", "company": "PalmPay Limited (CBN list); product powered by Flexi Microfinance Bank", "slug": "palmpay-flexi-credit"}, {"name": "Umba", "company": "Umba Digital Solutions Limited", "slug": "umba"}, {"name": "Sycamore", "company": "Sycamore Integrated Solutions Limited", "slug": "sycamore"}, {"name": "Newcredit", "company": "Fezotech Nigeria Limited (register); developer shown as Newedge Newcredit", "slug": "newcredit"}, {"name": "Specta", "company": "Sterling Bank Ltd", "slug": "specta"}, {"name": "Migo", "company": "Mines.io Nigeria Limited", "slug": "migo"}, {"name": "KiaKia / Kiya", "company": "Kiaya Bits Limited / Kiakia Bits Ltd", "slug": "kiakia-kiya"}, {"name": "Soko Loan", "company": "Soko Loan", "slug": "soko-loan"}, {"name": "Cashlawn", "company": "", "slug": "cashlawn"}, {"name": "Ultra Cash", "company": "Piska Technology Nigeria Limited", "slug": "ultra-cash"}, {"name": "Ultra Naira", "company": "Piska Technology Nigeria Limited", "slug": "ultra-naira"}, {"name": "TopChance", "company": "Magnet Lending Limited", "slug": "topchance"}, {"name": "NCredit", "company": "Finnew Fintech Limited", "slug": "ncredit"}, {"name": "Galaxy Credit", "company": "Yegon Tech Ltd", "slug": "galaxy-credit"}, {"name": "Vidus Loan", "company": "Sipan Finance Nigeria Limited", "slug": "vidus-loan"}, {"name": "Mint Bag / Mintbag", "company": "Phoenix Payment Solution Limited", "slug": "mint-bag-mintbag"}, {"name": "GetLoan", "company": "", "slug": "getloan"}];
+(function(){var c=navigator.connection||{};var slow=c.saveData||/2g/.test(c.effectiveType||'');
+document.querySelectorAll('img[data-src]').forEach(function(im){
+  if(slow){im.alt+=' (image skipped on this connection)';return;}
+  im.src=im.dataset.src;});})();
+var NAMEBASE = "../index.html";
+function hovHTML(s){
+  var n = HOVER[s]; if(!n) return '';
+  var mv = n.move==null ? '<span class="hmove dim">no change recorded</span>'
+    : '<span class="hmove '+(n.move>0?'up':(n.move<0?'down':'dim'))+'">'+(n.move>0?'+':'')+n.move.toFixed(2)+'%</span>';
+  var mid;
+  if(n.score!=null){
+    mid = '<div class="hscore">'+n.score+' <span style="font-size:16px">of 100</span> '
+        + '<span class="hband bandpill '+n.bandcls+'">'+n.band.toUpperCase()+'</span></div>'
+        + '<div class="hline">'+n.driver+'</div>';
+  } else {
+    mid = '<div class="hline">'+n.stateline+'</div>';
+  }
+  return '<span class="htick">'+n.sym+'</span><div class="hname"><a href="'+NAMEBASE+'#/name/'+s+'">'+n.name+'</a></div>'
+    + '<div class="hprice">'+n.price+' '+mv+'</div>' + mid
+    + '<div class="hfoot">Scores and method only · <a href="../ledger.html">Full record</a></div>';
+}
+var hovEl = document.getElementById('hover'), hovPinned = null;
+function showHover(el){
+  var s = el.getAttribute('data-sym'); if(!HOVER[s]) return;
+  hovEl.innerHTML = hovHTML(s); hovEl.style.display = 'block';
+  var r = el.getBoundingClientRect();
+  var x = window.scrollX + r.left, y = window.scrollY + r.bottom + 10;
+  var w = hovEl.offsetWidth;
+  if(x + w > window.scrollX + window.innerWidth - 12) x = window.scrollX + window.innerWidth - w - 12;
+  if(x < window.scrollX + 8) x = window.scrollX + 8;
+  hovEl.style.left = x + 'px'; hovEl.style.top = y + 'px';
+}
+function hideHover(){ if(!hovPinned){ hovEl.style.display = 'none'; } }
+document.addEventListener('mouseover', function(e){ var t = e.target.closest ? e.target.closest('.tk') : null; if(t) showHover(t); });
+document.addEventListener('mouseout', function(e){ var t = e.target.closest ? e.target.closest('.tk') : null; if(t) hideHover(); });
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('.tk') : null;
+  if(t){ if(hovPinned === t){ hovPinned = null; hovEl.style.display = 'none'; } else { hovPinned = t; showHover(t); } }
+  else if(hovPinned){ hovPinned = null; hovEl.style.display = 'none'; }
+});
+function highlightTickers(root){
+  if(!root) return;
+  var syms = Object.keys(HOVER).sort(function(a,b){ return b.length - a.length; });
+  var rx = new RegExp('\\b(' + syms.join('|') + ')\\b', 'g');
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  var nodes = [];
+  while(walker.nextNode()){ if(!walker.currentNode.parentElement.closest('a,.tk')) nodes.push(walker.currentNode); }
+  nodes.forEach(function(node){
+    if(!rx.test(node.nodeValue)) return; rx.lastIndex = 0;
+    var frag = document.createDocumentFragment(), last = 0, m;
+    while((m = rx.exec(node.nodeValue))){
+      frag.appendChild(document.createTextNode(node.nodeValue.slice(last, m.index)));
+      var sp = document.createElement('span'); sp.className = 'tk'; sp.setAttribute('data-sym', m[1]); sp.textContent = m[1];
+      frag.appendChild(sp); last = m.index + m[1].length;
+    }
+    frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+function toggleGrades(id, el){
+  var e = document.getElementById(id);
+  if(e){ var open = e.style.display === 'none'; e.style.display = open ? '' : 'none';
+    if(el) el.textContent = open ? 'Hide the grades ‹' : 'See every grade ›'; }
+}
+/* collapsible sections — the answer stays on top; deeper sections open
+   behind a clear tap target, and the choice is remembered for the page
+   session. */
+window.SABI_OPEN = window.SABI_OPEN || {};
+function toggleSec(id, btn){
+  var body = document.querySelector('[data-sec="' + id + '"]');
+  if(!body) return;
+  var open = body.style.display === 'none';
+  body.style.display = open ? '' : 'none';
+  window.SABI_OPEN[id] = open;
+  if(btn){ var st = btn.querySelector('.secstate'); if(st) st.textContent = open ? 'Tap to close ▾' : 'Tap to open ▸'; btn.setAttribute('aria-expanded', String(open)); }
+}
+function applySecState(root){
+  (root || document).querySelectorAll('[data-sec]').forEach(function(b){
+    if(window.SABI_OPEN[b.getAttribute('data-sec')]) b.style.display = '';
+  });
+  (root || document).querySelectorAll('[data-secbtn]').forEach(function(btn){
+    if(window.SABI_OPEN[btn.getAttribute('data-secbtn')]){
+      var st = btn.querySelector('.secstate'); if(st) st.textContent = 'Tap to close ▾';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+}
+/* watchlist — saved in this browser only, no account. From Dec 9 each
+   entry also carries the date it was added and the score on that day, so
+   the list tracks itself: added / was / now / the change in plain words.
+   Entries saved before this carry neither — no backfill; they read
+   "saved earlier" and start tracking from their next add. */
+function wlGet(){
+  try{
+    var raw = JSON.parse(localStorage.getItem('sabi_watchlist') || '[]'), out = [];
+    for(var i=0;i<raw.length;i++){
+      var e = raw[i];
+      if(typeof e === 'string') out.push({s: e});
+      else if(e && e.s) out.push(e);
+    }
+    return out;
+  }catch(e){ return []; }
+}
+function wlSet(a){ try{ localStorage.setItem('sabi_watchlist', JSON.stringify(a)); }catch(e){} }
+function wlFind(a, s){ for(var i=0;i<a.length;i++){ if(a[i].s === s) return i; } return -1; }
+function wlToday(){ var d = new Date(); function p(x){ return (x<10?'0':'')+x; } return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()); }
+var WL_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function wlDate(iso){ if(!iso) return ''; var p = iso.split('-'); return parseInt(p[2],10) + ' ' + WL_MONTHS[parseInt(p[1],10)-1]; }
+function wlScore(x){ return ('' + (Math.round(x*10)/10)).replace(/\.0$/, ''); }
+function wlToggle(s){
+  var a = wlGet(), i = wlFind(a, s);
+  if(i >= 0) a.splice(i, 1);
+  else {
+    var n = HOVER[s];
+    a.push({s: s, d: wlToday(), sc: (n && n.scorev != null) ? n.scorev : null});
+  }
+  wlSet(a); wlRender();
+}
+function wlLine(e){
+  var n = HOVER[e.s]; if(!n) return '';
+  var now = n.scorev;
+  if(now == null){
+    return (e.sc != null ? 'Was ' + wlScore(e.sc) + ' when added · ' : '') + 'No score today — ' + (n.reason || 'the reason is on its page.');
+  }
+  if(e.d && e.sc != null){
+    var diff = Math.round((now - e.sc)*10)/10;
+    var chg = diff > 0 ? 'up ' + wlScore(diff) + ' since you added it'
+            : diff < 0 ? 'down ' + wlScore(-diff) + ' since you added it'
+            : 'unchanged since you added it';
+    return 'Added ' + wlDate(e.d) + ' · was ' + wlScore(e.sc) + ' · now ' + wlScore(now) + ' · ' + chg;
+  }
+  if(e.d){ return 'Added ' + wlDate(e.d) + ' · now ' + wlScore(now); }
+  return 'Saved earlier · now ' + wlScore(now) + ' — the date and first score are recorded from today on.';
+}
+function wlRender(){
+  var a = wlGet();
+  document.querySelectorAll('.star').forEach(function(b){
+    var on = wlFind(a, b.getAttribute('data-sym')) >= 0;
+    b.classList.toggle('on', on); b.textContent = on ? '\u2605' : '\u2606';
+    b.title = on ? 'On your watchlist' : 'Add to your watchlist';
+  });
+  document.querySelectorAll('.wl-list').forEach(function(box){
+    if(!a.length){ box.innerHTML = '<p class="wl-empty">Star a company to keep it here — saved in this browser, no account needed, with the day you added it and its score that day.</p>'; }
+    else {
+      box.innerHTML = '<div class="chips">' + a.map(function(e){
+        var n = HOVER[e.s]; if(!n) return '';
+        var mv = n.move==null ? '<span class="flat">—</span>'
+          : '<span class="' + (n.move>0?'up':(n.move<0?'down':'flat')) + '">' + (n.move>0?'+':'') + n.move.toFixed(2) + '%</span>';
+                return '<div class="chip" data-wlsym="' + e.s + '">'
+          + '<div class="n">' + n.name + '</div>'
+          + '<div class="p">' + n.price + ' &nbsp;' + mv + '</div>'
+          + '<div class="t">' + wlLine(e) + '</div></div>';
+      }).join('') + '</div>';
+    }
+  });
+}
+
+/* Onboarding: first visit, pick 3 stocks
+   you follow — choice, not tutorial. No account; watchlist + its name live
+   in this browser. Skippable, shown once. */
+(function(){
+  var box = document.getElementById('onboard'); if(!box) return;
+  try{ if(localStorage.getItem('sabi_onboarded') || wlGet().length) return; }catch(e){ return; }
+  var PICKS = ['GTCO','MTNN','DANGCEM','ZENITHBANK','ACCESSCORP','UBA','SEPLAT','BUAFOODS','AIRTELAFRI','TRANSCORP','OANDO','FIRSTHOLDCO'].filter(function(s){ return HOVER[s]; });
+  var chosen = [];
+  box.style.display = 'block';
+  box.innerHTML = '<div style="border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0">'
+    + '<div style="font-weight:700;font-size:18px">Which 3 do you follow?</div>'
+    + '<p class="dim" style="margin:6px 0 12px;font-size:14px">Pick three — your board opens on them, with today’s score beside each. No account; saved in this browser.</p>'
+    + '<div id="ob-picks" style="display:flex;flex-wrap:wrap;gap:8px">' + PICKS.map(function(s){
+        return '<button type="button" data-ob="' + s + '" style="border:1px solid var(--line);background:none;color:inherit;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer">' + HOVER[s].name + '</button>';
+      }).join('') + '</div>'
+    + '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center">'
+    + '<input id="ob-name" placeholder="Name your list (optional)" maxlength="40" style="flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;font-size:14px">'
+    + '<button type="button" id="ob-done" disabled style="padding:10px 18px;border-radius:10px;border:none;background:var(--accent);color:#111;font-weight:700;cursor:pointer;opacity:.45">Show my board</button>'
+    + '<button type="button" id="ob-skip" style="background:none;border:none;color:inherit;cursor:pointer;font-size:14px;text-decoration:underline">Skip</button></div>'
+    + '<p class="dim" id="ob-count" style="margin:10px 0 0;font-size:13px">0 of 3 picked</p></div>';
+  function paint(){
+    box.querySelectorAll('[data-ob]').forEach(function(b){
+      var on = chosen.indexOf(b.getAttribute('data-ob')) >= 0;
+      b.style.background = on ? 'var(--accent)' : 'none'; b.style.color = on ? '#111' : 'inherit'; b.style.fontWeight = on ? '700' : '400';
+    });
+    var d = document.getElementById('ob-done');
+    d.disabled = chosen.length !== 3; d.style.opacity = chosen.length === 3 ? '1' : '.45';
+    document.getElementById('ob-count').textContent = chosen.length + ' of 3 picked';
+  }
+  box.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-ob]') : null;
+    if(b){ var s = b.getAttribute('data-ob'), i = chosen.indexOf(s);
+      if(i >= 0) chosen.splice(i,1); else if(chosen.length < 3) chosen.push(s); paint(); return; }
+    if(e.target.id === 'ob-skip'){ try{ localStorage.setItem('sabi_onboarded','skipped'); }catch(x){} box.style.display='none'; }
+    if(e.target.id === 'ob-done' && chosen.length === 3){
+      var nm = document.getElementById('ob-name').value.trim();
+      chosen.forEach(function(s){ if(wlFind(wlGet(), s) < 0) wlToggle(s); });
+      try{ localStorage.setItem('sabi_onboarded','done'); if(nm) localStorage.setItem('sabi_wl_name', nm); }catch(x){}
+      box.style.display = 'none'; wlNamePaint(); wlRender();
+      var w = document.querySelector('.wl-main, .wl-rail'); if(w) w.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+})();
+function wlNamePaint(){
+  try{ var nm = localStorage.getItem('sabi_wl_name');
+    if(nm) document.querySelectorAll('.wl-lbl').forEach(function(el){ el.textContent = nm; });
+  }catch(e){}
+}
+wlNamePaint();
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.star') : null;
+  if(b){ e.preventDefault(); e.stopPropagation(); wlToggle(b.getAttribute('data-sym')); }
+});
+/* universal lookup — the header search bar lives on every page and
+   resolves ANY tracked company (Dec 9 spec): a scored name lands on its
+   page with its history; an unscored name lands on its page with its
+   price and the plain reason it carries no score. NAMEBASE crosses from
+   the ledger/rules pages to the board page that holds the views. */
+function nameMatch(name, ql){
+  var nl = name.toLowerCase();
+  if(nl.indexOf(ql) >= 0) return true;
+  var words = ql.split(/\s+/);
+  if(words.length < 2) return false;
+  for(var i=0;i<words.length;i++){ if(words[i] && nl.indexOf(words[i]) < 0) return false; }
+  return true;
+}
+function matchRank(s, n, q){
+  var sl = s.toLowerCase(), nl = n.name.toLowerCase(), al = n.aliases || [], i;
+  if(sl === q) return 0;
+  for(i=0;i<al.length;i++){ if(al[i].toLowerCase() === q) return 0; }
+  if(nl.indexOf(q) === 0 || sl.indexOf(q) === 0) return 1;
+  for(i=0;i<al.length;i++){ if(al[i].toLowerCase().indexOf(q) === 0) return 1; }
+  if(nl.indexOf(q) >= 0) return 2;
+  for(i=0;i<al.length;i++){ if(al[i].toLowerCase().indexOf(q) >= 0) return 2; }
+  if(nameMatch(n.name, q) || aliasMatch(n, q)) return 3;
+  return -1;
+}
+function aliasMatch(n, ql){
+  var al = n.aliases || [];
+  for(var i=0;i<al.length;i++){ if(nameMatch(al[i], ql)) return true; }
+  return false;
+}
+function crossResolve(q){
+  q = (q || '').trim(); if(!q) return null;
+  var qu = q.toUpperCase();
+  if(HOVER[qu]) return qu;
+  var ks = Object.keys(HOVER);
+  for(var i=0;i<ks.length;i++){ if(ks[i].indexOf(qu) === 0) return ks[i]; }
+  var ql = q.toLowerCase(), best = null, bestRank = 99;
+  for(var i=0;i<ks.length;i++){ var r = matchRank(ks[i], HOVER[ks[i]], ql);
+    if(r >= 0 && r < bestRank){ bestRank = r; best = ks[i]; if(r === 0) break; } }
+  return best;
+}
+function headGo(){
+  var inp = document.getElementById('lk-head'); if(!inp) return;
+  var t = crossResolve(inp.value);
+  if(t){ location.href = NAMEBASE + '#/name/' + t; return; }
+  var ql = inp.value.trim().toLowerCase();
+  for(var i=0;i<LENDERS_JS.length;i++){
+    if(LENDERS_JS[i].name.toLowerCase().indexOf(ql)>=0 || (LENDERS_JS[i].company||'').toLowerCase().indexOf(ql)>=0){
+      location.href = NAMEBASE + 'lender/' + LENDERS_JS[i].slug + '.html'; return; } }
+  /* a failed search is data, not a dead end: the name is logged on the
+     same free counter the page tallies use, so uncovered names people
+     actually ask for become the C2 read (Strategist, Dec 9) */
+  try{
+    var slug = inp.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+    if(slug){ new Image().src = 'https://abacus.jasoncameron.dev/hit/sabi-search-miss/' + slug; }
+  }catch(e){}
+  var el = document.getElementById('nomatch-head'); if(el) el.style.display = '';
+}
+(function(){
+  var inp = document.getElementById('lk-head'); if(!inp) return;
+  var box = document.getElementById('sugg-head');
+  function render(){
+    var q = inp.value.trim().toLowerCase();
+    var nm = document.getElementById('nomatch-head'); if(nm) nm.style.display = 'none';
+    if(!q || !box){ if(box){ box.style.display='none'; box.innerHTML=''; } return; }
+    var ks = Object.keys(HOVER), hits = [];
+    for(var i=0;i<ks.length;i++){
+      var s = ks[i], n = HOVER[s], r = matchRank(s, n, q);
+      if(r >= 0) hits.push({r:r, s:s, n:n});
+    }
+    hits.sort(function(a,b){ return a.r - b.r || a.n.name.localeCompare(b.n.name); });
+    var rows = hits.slice(0,6).map(function(h){
+      return '<div class="suggrow" data-sym="' + h.s + '"><b>' + h.n.name + '</b><span class="faint">' + h.s + '</span></div>';
+    });
+    LENDERS_JS.forEach(function(L){
+      if(rows.length<6 && (L.name.toLowerCase().indexOf(q)>=0 || (L.company||'').toLowerCase().indexOf(q)>=0))
+        rows.push('<div class="suggrow" data-lender="' + L.slug + '"><b>' + L.name + '</b><span class="faint">loan app</span></div>');
+    });
+    if(!rows.length){ box.style.display='none'; box.innerHTML=''; return; }
+    box.innerHTML = rows.join(''); box.style.display = '';
+    box.querySelectorAll('.suggrow').forEach(function(r){
+      r.addEventListener('pointerdown', function(e){ e.preventDefault();
+        var lg = r.getAttribute('data-lender');
+        location.href = lg ? NAMEBASE + 'lender/' + lg + '.html' : NAMEBASE + '#/name/' + r.getAttribute('data-sym'); });
+    });
+  }
+  inp.addEventListener('input', render);
+  inp.addEventListener('focus', render);
+  inp.addEventListener('blur', function(){ setTimeout(function(){ if(box) box.style.display='none'; }, 150); });
+  inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); headGo(); } });
+})();
+function fmtDate(iso){
+  var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var p = String(iso).split('-'); if(p.length !== 3) return iso;
+  return parseInt(p[2],10) + ' ' + m[parseInt(p[1],10)-1] + ' ' + p[0];
+}
+function copyLink(btn, url){
+  function done(){ if(btn) btn.textContent = 'Link copied'; }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, done); return; }
+  var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done();
+}
+/* the record, filterable — company text, outcome and score band narrow
+   the 267 live; the first 30 show until asked for more (Dec 9 redesign) */
+(function(){
+  var q = document.getElementById('rec-q'); if(!q) return;
+  var out = document.getElementById('rec-out'), band = document.getElementById('rec-band'),
+      sortSel = document.getElementById('rec-sort'),
+      count = document.getElementById('rec-count'), more = document.getElementById('rec-more'),
+      table = document.getElementById('rectable'),
+      rows = Array.prototype.slice.call(document.querySelectorAll('#rectable tr[data-q]')),
+      CAP = 30, expanded = false;
+  function sortRows(){
+    var dir = sortSel && sortSel.value === 'asc' ? 1 : -1;
+    rows.sort(function(a, b){
+      var da = a.getAttribute('data-date'), db = b.getAttribute('data-date');
+      return da < db ? -dir : (da > db ? dir : 0);
+    });
+    rows.forEach(function(r){ table.appendChild(r); });
+  }
+  function apply(){
+    var qv = q.value.trim().toLowerCase(), ov = out.value, bv = band.value;
+    var filtering = !!(qv || ov !== 'all' || bv !== 'all');
+    var matched = 0;
+    rows.forEach(function(r){
+      var ok = (!qv || r.getAttribute('data-q').indexOf(qv) >= 0)
+        && (ov === 'all' || r.getAttribute('data-out') === ov)
+        && (bv === 'all' || r.getAttribute('data-band') === bv);
+      var vis = ok && (filtering || expanded || matched < CAP);
+      if(ok) matched++;
+      r.style.display = vis ? '' : 'none';
+    });
+    if(count) count.textContent = filtering
+      ? ('Showing ' + matched + ' of ' + rows.length + ' grades')
+      : (expanded ? ('Showing all ' + rows.length + ' grades') : ('Showing the first ' + CAP + ' of ' + rows.length + ' grades'));
+    if(more) more.style.display = filtering ? 'none' : '';
+  }
+  q.addEventListener('input', apply);
+  out.addEventListener('change', apply);
+  band.addEventListener('change', apply);
+  if(sortSel) sortSel.addEventListener('change', function(){ sortRows(); apply(); });
+  sortRows();
+  if(more) more.addEventListener('click', function(){
+    expanded = !expanded;
+    more.textContent = expanded ? 'Show the first ' + CAP : 'Show all ' + rows.length + ' grades';
+    apply();
+  });
+  apply();
+})();
+/* theme — black first (street-card continuity), light one tap away,
+   the visitor's choice persists (approved Dec 10, 2026) */
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  try{ localStorage.setItem('sabi_theme', t); }catch(e){}
+  var b = document.getElementById('tBlack'), l = document.getElementById('tLight');
+  if(b) b.classList.toggle('on', t === 'black');
+  if(l) l.classList.toggle('on', t === 'light');
+  drawCharts();
+}
+(function(){
+  var t = document.documentElement.dataset.theme || 'black';
+  var b = document.getElementById('tBlack'), l = document.getElementById('tLight');
+  if(b) b.classList.toggle('on', t === 'black');
+  if(l) l.classList.toggle('on', t === 'light');
+})();
+/* price chart — real closes from canonical history, embedded per name;
+   ranges slice the same series, colours read from the live theme.
+   Hover/scrub: dashed crosshair + dot, tooltip with close / % since range
+   start / date, and the big price at the top scrubs with the pointer. */
+function ngnFmt(v){ return '₦' + Number(v).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function drawChart(cv, hoverIdx){
+  if(!cv) return;
+  var series;
+  try{ series = JSON.parse(cv.getAttribute('data-series') || '[]'); }catch(e){ series = []; }
+  if(series.length < 2) return;
+  var range = cv.getAttribute('data-range') || '1Y';
+  var n = {'1W':5,'1M':21,'6M':126,'1Y':9999}[range] || 9999;
+  var pts = series.slice(-n);
+  var wrap = cv.closest ? cv.closest('.chartwrap') : null;
+  var rp = wrap ? wrap.querySelector('.rangepct') : null;
+  if(rp && pts.length > 1){
+    var rch = (pts[pts.length-1][1]/pts[0][1] - 1) * 100;
+    var span = pts.length >= n ? 'in ' + range : 'since ' + fmtDate(pts[0][0]);
+    rp.innerHTML = '<span class="' + (rch >= 0 ? 'up' : 'down') + '">'
+      + (rch >= 0 ? '+' : '') + rch.toFixed(1) + '%</span> '
+      + '<span style="color:var(--dim);font-weight:400">' + span + '</span>';
+  }
+  var dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = 220;
+  if(!W) return;
+  cv.width = W*dpr; cv.height = H*dpr; cv.style.height = H + 'px';
+  var ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  var vals = pts.map(function(p){ return p[1]; });
+  var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+  var pad = (mx-mn)*0.08 || 1; mn -= pad; mx += pad;
+  var X = function(i){ return pts.length > 1 ? 4 + i/(pts.length-1)*(W-8) : W/2; };
+  var Y = function(v){ return 10 + (1-(v-mn)/(mx-mn))*(H-30); };
+  var cs = getComputedStyle(document.documentElement);
+  ctx.beginPath();
+  pts.forEach(function(p,i){ i ? ctx.lineTo(X(i),Y(p[1])) : ctx.moveTo(X(i),Y(p[1])); });
+  ctx.strokeStyle = cs.getPropertyValue('--chart').trim(); ctx.lineWidth = 1.8; ctx.stroke();
+  ctx.lineTo(X(pts.length-1), H-20); ctx.lineTo(X(0), H-20); ctx.closePath();
+  ctx.globalAlpha = 0.13; ctx.fillStyle = cs.getPropertyValue('--accent').trim(); ctx.fill();
+  ctx.globalAlpha = 1;
+  var meta = cv.parentElement ? cv.parentElement.querySelector('.chartmeta') : null;
+  if(meta){
+    meta.innerHTML = '<span>' + fmtDate(pts[0][0]) + '</span><span>Low ' + ngnFmt(Math.min.apply(null,vals))
+      + ' · High ' + ngnFmt(Math.max.apply(null,vals)) + '</span><span>' + fmtDate(pts[pts.length-1][0]) + '</span>';
+  }
+  cv._pts = pts; cv._W = W; cv._X = X; cv._Y = Y;
+  if(hoverIdx != null && pts[hoverIdx]){
+    var hx = X(hoverIdx), hy = Y(pts[hoverIdx][1]);
+    ctx.beginPath(); ctx.moveTo(hx, 6); ctx.lineTo(hx, H-20);
+    ctx.strokeStyle = cs.getPropertyValue('--faint').trim(); ctx.lineWidth = 1;
+    ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(hx, hy, 5, 0, 7);
+    ctx.fillStyle = cs.getPropertyValue('--accent').trim(); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = cs.getPropertyValue('--bg').trim(); ctx.stroke();
+  }
+}
+function chartScrub(cv, clientX){
+  if(!cv._pts || !cv._W) drawChart(cv);
+  var pts = cv._pts; if(!pts || pts.length < 2) return;
+  var r = cv.getBoundingClientRect(), x = clientX - r.left;
+  var i = Math.round((x - 4) / (cv._W - 8) * (pts.length - 1));
+  i = Math.max(0, Math.min(pts.length - 1, i));
+  drawChart(cv, i);
+  var d = pts[i], chg = (d[1]/pts[0][1] - 1) * 100;
+  var tip = cv.parentElement ? cv.parentElement.querySelector('.tip') : null;
+  if(tip){
+    tip.innerHTML = '<b>' + ngnFmt(d[1]) + '</b> &nbsp;<span class="' + (chg >= 0 ? 'up' : 'down') + '">'
+      + (chg >= 0 ? '+' : '') + chg.toFixed(1) + '%</span><br>'
+      + '<span style="color:var(--dim)">' + fmtDate(d[0]) + '</span>';
+    tip.style.display = 'block';
+    var tx = cv._X(i) + 14; if(tx + 150 > cv._W) tx = cv._X(i) - 164;
+    tip.style.left = Math.max(0, tx) + 'px'; tip.style.top = '10px';
+  }
+  var main = cv.closest ? cv.closest('.co-main') : null;
+  var cp = main ? main.querySelector('.co-price') : null;
+  var cc = main ? main.querySelector('.co-chg') : null;
+  if(cp){ if(cp.dataset.orig == null) cp.dataset.orig = cp.innerHTML; cp.textContent = ngnFmt(d[1]); }
+  if(cc){
+    if(cc.dataset.orig == null) cc.dataset.orig = cc.innerHTML;
+    cc.innerHTML = '<span class="' + (chg >= 0 ? 'up' : 'down') + '">'
+      + (chg >= 0 ? '+' : '') + chg.toFixed(2) + '%</span> '
+      + '<span style="color:var(--dim);font-weight:400">since ' + fmtDate(pts[0][0]) + '</span>';
+  }
+}
+function chartLeave(cv){
+  var tip = cv.parentElement ? cv.parentElement.querySelector('.tip') : null;
+  if(tip) tip.style.display = 'none';
+  drawChart(cv);
+  var main = cv.closest ? cv.closest('.co-main') : null;
+  var cp = main ? main.querySelector('.co-price') : null;
+  var cc = main ? main.querySelector('.co-chg') : null;
+  if(cp && cp.dataset.orig != null) cp.innerHTML = cp.dataset.orig;
+  if(cc && cc.dataset.orig != null) cc.innerHTML = cc.dataset.orig;
+}
+document.addEventListener('pointermove', function(e){
+  var cv = e.target.closest ? e.target.closest('canvas.pxchart') : null;
+  if(cv) chartScrub(cv, e.clientX);
+});
+document.addEventListener('pointerdown', function(e){
+  var cv = e.target.closest ? e.target.closest('canvas.pxchart') : null;
+  if(cv) chartScrub(cv, e.clientX);
+});
+document.addEventListener('pointerup', function(e){
+  if(e.pointerType === 'touch'){
+    document.querySelectorAll('canvas.pxchart').forEach(function(cv){
+      if(cv._pts) chartLeave(cv);
+    });
+  }
+});
+document.addEventListener('pointerout', function(e){
+  var cv = e.target.closest ? e.target.closest('canvas.pxchart') : null;
+  if(cv && (!e.relatedTarget || !cv.contains(e.relatedTarget))) chartLeave(cv);
+});
+function drawCharts(){ document.querySelectorAll('canvas.pxchart').forEach(drawChart); }
+document.addEventListener('click', function(e){
+  var chip = e.target.closest ? e.target.closest('[data-wlsym]') : null;
+  if(chip){ location.href = NAMEBASE + '#/name/' + chip.getAttribute('data-wlsym'); return; }
+  var b = e.target.closest ? e.target.closest('[data-rangebtn]') : null;
+  if(b){
+    var wrap = b.closest('.chartwrap');
+    if(wrap){
+      wrap.querySelectorAll('[data-rangebtn]').forEach(function(x){ x.classList.toggle('on', x === b); });
+      var cv = wrap.querySelector('canvas.pxchart');
+      if(cv){ cv.setAttribute('data-range', b.getAttribute('data-rangebtn')); drawChart(cv); }
+    }
+    return;
+  }
+  var tb = e.target.closest ? e.target.closest('[data-tabbtn]') : null;
+  if(tb){
+    var key = tb.getAttribute('data-tabbtn');
+    document.querySelectorAll('[data-tabbtn]').forEach(function(x){ x.classList.toggle('on', x === tb); });
+    document.querySelectorAll('[data-tabpanel]').forEach(function(pn){
+      pn.style.display = pn.getAttribute('data-tabpanel') === key ? '' : 'none';
+    });
+  }
+});
+window.addEventListener('resize', drawCharts);
+</script>
+
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var ref = q.get('ref') || localStorage.getItem('sabi_ref') || 'direct';
+    if(q.get('ref')) localStorage.setItem('sabi_ref', ref);
+    window.SABI_REF = ref;
+    var page = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace('.html','');
+    var key = encodeURIComponent(page + '--' + ref);
+    /* once per browser session per page+ref:
+       reloads must not inflate the count */
+    var guard = 'sabi_counted_' + key;
+    if(!sessionStorage.getItem(guard)){
+      sessionStorage.setItem(guard, '1');
+      fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key).catch(function(){});
+    }
+    /* request counting lives in the form handler itself (Dec 10): it
+       counts only names not already on the board */
+  }catch(e){}
+})();
+</script>
+</body></html>
