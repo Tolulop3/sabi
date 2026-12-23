@@ -323,7 +323,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <p id="nomatch-head" style="display:none;margin:10px 0 0;font-size:15px;color:var(--accent)">Not covered yet — Sabi tracks 147 companies and 26 loan apps, and this name has been noted. Check the spelling, or tap The board above.</p></div>
 <div style="padding:16px 0">
 <p class="search-note">Search ignores capital letters. Type it how you say it.</p>
-<div class="mstrip" aria-label="Market today"><div><span>Market today</span><b>12 up · 13 down · 122 unchanged</b></div><div><span>Top score</span><b>AIRTELAFRI 58.6/100</b></div><div><span>Names scored</span><b>109 of 147</b></div><div><span>Graded record</span><b>267 graded · 127 up · 140 did not</b></div><div><span>Last checked</span><b>23 Dec 2026</b></div></div>
+<div class="mstrip" aria-label="Market today"><div><span>Market today</span><b>12 up · 13 down · 122 unchanged</b></div><div><span>Top score, graded names</span><b>OANDO 56.7/100</b></div><div><span>Names scored</span><b>109 of 147</b></div><div><span>Graded record</span><b>267 graded · 127 up · 140 did not</b></div><div><span>Last checked</span><b>23 Dec 2026</b></div></div>
 <h1 style="font-size:38px;margin:18px 0 0">Golden Guinea Breweries (GOLDBREW)</h1>
 <div class="ans-price">₦7.10</div>
 <p class="dim" style="margin-top:6px">Latest close · Data as of 23 Dec 2026</p>
@@ -350,6 +350,12 @@ document.querySelectorAll('img[data-src]').forEach(function(im){
   if(slow){im.alt+=' (image skipped on this connection)';return;}
   im.src=im.dataset.src;});})();
 var NAMEBASE = "../index.html";
+/* SITEBASE: root-relative prefix for real pages (lender/, ledger.html).
+   NAMEBASE points at the board document itself ("index.html" on root
+   pages, "../index.html" in subfolders, "" on the board) so hash name
+   links work; gluing "lender/..." onto it made broken lender URLs
+   (404s) on every non-board page (checker catch, Dec 23). */
+var SITEBASE = NAMEBASE.replace(/index[.]html$/, '');
 function hovHTML(s){
   var n = HOVER[s]; if(!n) return '';
   var mv = n.move==null ? '<span class="hmove dim">no change recorded</span>'
@@ -364,7 +370,7 @@ function hovHTML(s){
   }
   return '<span class="htick">'+n.sym+'</span><div class="hname"><a href="'+NAMEBASE+'#/name/'+s+'">'+n.name+'</a></div>'
     + '<div class="hprice">'+n.price+' '+mv+'</div>' + mid
-    + '<div class="hfoot">Scores and method only · <a href="ledger.html">Full record</a></div>';
+    + '<div class="hfoot">Scores and method only · <a href="'+SITEBASE+'ledger.html">Full record</a></div>';
 }
 var hovEl = document.getElementById('hover'), hovPinned = null;
 function showHover(el){
@@ -607,7 +613,7 @@ function headGo(){
   var ql = normQ(inp.value);
   for(var i=0;i<LENDERS_JS.length;i++){
     if(normQ(LENDERS_JS[i].name).indexOf(ql)>=0 || normQ(LENDERS_JS[i].company||'').indexOf(ql)>=0){
-      location.href = NAMEBASE + 'lender/' + LENDERS_JS[i].slug + '.html'; return; } }
+      location.href = SITEBASE + 'lender/' + LENDERS_JS[i].slug + '.html'; return; } }
   /* a failed search is data, not a dead end: the name is logged on the
      same free counter the page tallies use, so uncovered names people
      actually ask for become the C2 read (Strategist, Dec 9) */
@@ -642,7 +648,7 @@ function headGo(){
     box.querySelectorAll('.suggrow').forEach(function(r){
       r.addEventListener('pointerdown', function(e){ e.preventDefault();
         var lg = r.getAttribute('data-lender');
-        location.href = lg ? NAMEBASE + 'lender/' + lg + '.html' : NAMEBASE + '#/name/' + r.getAttribute('data-sym'); });
+        location.href = lg ? SITEBASE + 'lender/' + lg + '.html' : NAMEBASE + '#/name/' + r.getAttribute('data-sym'); });
     });
   }
   inp.addEventListener('input', render);
