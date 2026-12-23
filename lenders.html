@@ -83,6 +83,18 @@ cursor:pointer;border-top:1px solid var(--line);font-size:15px}
 .strip{display:flex;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:14px;padding:14px 0;
 border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:22px}
 .strip b{color:var(--ink);font-weight:600}
+.mstrip{display:flex;gap:22px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:22px;background:var(--surface);font-size:14px}
+.mstrip div{min-width:118px}.mstrip span{display:block;color:var(--dim);font-size:12.5px;font-weight:600}
+.mstrip b{display:block;color:var(--ink);font-size:17px;margin-top:3px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{font-weight:700;font-size:16px;cursor:pointer;min-height:24px}
+.faq p{color:var(--dim);line-height:1.6;margin:8px 0 0;font-size:15px}
+.wl-card{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px;background:var(--surface)}
+.wl-card .lbl{margin-top:0}
+.wl-star{border:1px solid var(--accent);color:var(--accent);background:none;border-radius:11px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer}
+.wl-star.on{background:var(--accent);color:var(--accent-ink)}
+.wl-note{color:var(--dim);font-size:13.5px;line-height:1.55;margin:10px 0 12px}
 .tabs{display:flex;gap:22px;margin-top:8px}
 .tabs button{background:none;border:0;color:var(--dim);font:600 15px var(--font);padding:12px 2px;cursor:pointer;
 border-bottom:2px solid transparent;min-height:46px}
@@ -537,7 +549,10 @@ function wlRender(){
   var a = wlGet();
   document.querySelectorAll('.star').forEach(function(b){
     var on = wlFind(a, b.getAttribute('data-sym')) >= 0;
-    b.classList.toggle('on', on); b.textContent = on ? '\u2605' : '\u2606';
+    b.classList.toggle('on', on);
+    var lbl = b.getAttribute('data-wl-label');
+    b.textContent = lbl ? ((on ? '\u2605 ' : '\u2606 ') + lbl) : (on ? '\u2605' : '\u2606');
+    b.setAttribute('aria-pressed', String(on));
     b.title = on ? 'On your watchlist' : 'Add to your watchlist';
   });
   document.querySelectorAll('.wl-list').forEach(function(box){
@@ -909,6 +924,7 @@ document.addEventListener('click', function(e){
   }
 });
 window.addEventListener('resize', drawCharts);
+wlRender();
 </script>
 
 <script>
