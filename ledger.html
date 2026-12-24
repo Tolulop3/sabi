@@ -43,34 +43,48 @@ grid-template-areas:"main rail" "rest rail"}
 .wl-rail{display:none}
 .co-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;align-items:start}
 .co-main,.co-side{min-width:0}
-body[data-view="board"] .searchwrap{width:calc(100% - 436px)}
 .wl-main{display:none}.wl-rail{display:block}
-body[data-view="name"] .searchwrap{width:calc((100% - 56px)*0.615)}
-body[data-view="ledger"] .searchwrap,body[data-view="rules"] .searchwrap{max-width:880px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}}
 a{color:inherit}
-header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 0 6px}
-.logo{font-weight:700;font-size:24px;letter-spacing:-.02em}
+/* Slim header (Design header_slim, Dec 24 2026): logo left, nav
+   centre, search right growing on focus, theme far right. Tagline +
+   data line sit below the bar on the board only (.boardline). */
+header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:18px;
+padding:12px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;flex:none;text-decoration:none;color:var(--ink)}
 .logo span{color:var(--accent)}
-.descriptor{color:var(--dim);font-size:13.5px;margin-top:2px;white-space:nowrap}
-nav.main{margin-top:8px;display:flex;gap:16px;flex-wrap:nowrap;white-space:nowrap}
-nav.main a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px}
+nav.main{margin:0 auto;display:flex;gap:18px;flex-wrap:nowrap;white-space:nowrap;flex:none}
+nav.main a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 0}
 nav.main a:hover{color:var(--ink)}
-.headright{text-align:right}
+.boardline{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;padding:12px 0 2px}
+.descriptor{color:var(--dim);font-size:13.5px;white-space:nowrap}
+.pagesub{color:var(--faint);font-size:13px;text-align:right}
+@media(max-width:1023px) and (min-width:641px){header.top{gap:12px}
+nav.main{gap:12px}nav.main a{font-size:13.5px}
+.searchwrap{flex-basis:210px;min-width:150px}.searchwrap:focus-within{flex-basis:320px}}
 .toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .toggle button{background:none;border:0;color:var(--dim);font:600 13px var(--font);padding:9px 16px;cursor:pointer;min-height:40px}
 .toggle button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.themebtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:44px;height:44px;min-height:44px;padding:0;font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.themebtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:44px;height:44px;min-height:44px;padding:0;font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+/* theme icon shows the current theme, in its colour: amber sun in
+   light, blue moon in black (Dec 24: obvious at a glance) */
+.themebtn .ico-sun{color:#f5a623}
+html[data-theme="light"] .themebtn .ico-sun{color:#c77400}
+.themebtn .ico-moon{color:#7fb2ff}
+html[data-theme="light"] .themebtn .ico-moon{color:#2f6fed}
 .bandlbl{font-weight:700}.bandlbl.weak{color:var(--down)}.bandlbl.mixed{color:var(--accent)}.bandlbl.strong{color:var(--up)}
-.pagesub{color:var(--faint);font-size:13px;margin-top:8px}
 .pagepill{display:none}
-.searchwrap{position:sticky;top:0;background:var(--bg);padding:12px 0 10px;z-index:30}
+.searchwrap{position:relative;flex:0 1 350px;min-width:190px;max-width:520px;transition:flex .25s ease}
+.searchwrap:focus-within{flex:1 1 470px}
 .searchrow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
-border-radius:12px;padding:0 8px 0 16px;height:52px}
+border-radius:999px;padding:0 8px 0 16px;height:46px}
+.nomatch{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:50;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--accent);margin:0}
 .searchrow input[type=text]{flex:1;background:none;border:0;outline:0;color:var(--ink);font:400 16px/1.5 var(--font);line-height:1.5;height:44px;box-sizing:border-box;min-width:0;padding:8px 0;width:auto}
 .searchrow input::placeholder{color:var(--faint)}
 .searchbtn{background:none;border:0;color:var(--accent);font:600 13px var(--font);letter-spacing:.04em;cursor:pointer;padding:10px 12px;min-height:44px}
-.sugg{border:1px solid var(--line);border-radius:12px;margin-top:8px;overflow:hidden;background:var(--surface)}
+.sugg{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:50;border:1px solid var(--line);
+border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:0 16px 34px rgba(0,0,0,.35)}
 .suggrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;min-height:50px;
 cursor:pointer;border-top:1px solid var(--line);font-size:15px}
 .suggrow:first-child{border-top:0}
@@ -191,6 +205,12 @@ border:0;color:var(--ink);padding:6px 0;cursor:pointer;text-align:left;font-fami
 .tk{font-weight:600;border-bottom:2px solid var(--accent);cursor:pointer;white-space:nowrap}
 #hover{position:absolute;display:none;z-index:60;width:360px;max-width:calc(100vw - 24px);background:var(--surface);
 border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+/* invisible bridge across the 10px gap so the mouse can travel from the
+   name into the card (and click Full record) without the card vanishing */
+#hover::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+#hover.above::before{top:auto;bottom:-14px}
+#hover .hfoot a{display:inline-block;padding:8px 4px;margin:-8px -4px}
+.tk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 #hover .hname{font-weight:600;font-size:17px}
 #hover .hname a{color:inherit;text-decoration:none}
 #hover .htick{font-size:13px;color:var(--faint);float:right}
@@ -307,13 +327,16 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 .footbrand{font-weight:700;color:var(--ink);font-size:16px}
 .footline{color:var(--faint)}
 @media(max-width:640px){
- header.top{display:grid;grid-template-columns:1fr auto;align-items:start}
- header.top>div:first-child{display:contents}
+ header.top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:10px 0 12px}
  .logo{grid-row:1;grid-column:1}
- .headright{grid-row:1;grid-column:2}
- .descriptor{grid-row:2;grid-column:1/3}
- nav.main{grid-row:3;grid-column:1/3}
- .pagesub{display:none}
+ .themebtn{grid-row:1;grid-column:2}
+ nav.main{grid-row:2;grid-column:1/3;margin:0;gap:16px;overflow-x:auto;scrollbar-width:none}
+ nav.main::-webkit-scrollbar{display:none}
+ nav.main a{padding:8px 0}
+ .searchwrap{grid-row:3;grid-column:1/3;flex:none;width:100%;min-width:0}
+ .boardline{flex-direction:column;gap:2px}
+ .descriptor{white-space:normal}
+ .pagesub{text-align:left}
  .facts{grid-template-columns:1fr}
  .gradecards{grid-template-columns:1fr}
  .statnum{font-size:32px}
@@ -325,15 +348,16 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 }
 </style></head><body data-view="ledger"><div class="wrap">
 <header class="top">
-<div><div class="logo">Sabi<span>.</span></div><div class="descriptor">Nigeria stock and credit scores, graded in public</div><nav class="main"><a href="index.html">The board</a><a href="credit.html">Credit</a><a href="ledger.html">Our record</a><a href="rules.html">Grading rules</a></nav></div>
-<div class="headright"><button type="button" class="themebtn" id="themeBtn" onclick="toggleTheme()" aria-label="Switch to light theme" title="Switch to light theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-<div class="pagesub">Every score, checked</div></div>
-</header>
+<a class="logo" href="index.html">Sabi<span>.</span></a>
+<nav class="main"><a href="index.html">The board</a><a href="credit.html">Credit</a><a href="ledger.html">Our record</a><a href="rules.html">Grading rules</a></nav>
 <div class="searchwrap"><div class="searchrow"><span class="faint" style="font-size:18px">⌕</span>
-<input type="text" id="lk-head" placeholder="Search a stock or loan app" autocomplete="off">
+<input type="text" id="lk-head" placeholder="Search a stock or loan app" aria-label="Search a stock or loan app" autocomplete="off">
 <button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
 <div class="sugg" id="sugg-head" style="display:none"></div>
-<p id="nomatch-head" style="display:none;margin:10px 0 0;font-size:15px;color:var(--accent)">Not covered yet — Sabi tracks 147 companies and 26 loan apps, and this name has been noted. Check the spelling, or tap The board above.</p></div>
+<p class="nomatch" id="nomatch-head" style="display:none">Not covered yet — Sabi tracks 147 companies and 26 loan apps, and this name has been noted. Check the spelling, or tap The board above.</p></div>
+<button type="button" class="themebtn" id="themeBtn" onclick="toggleTheme()" aria-label="Switch to light theme" title="Switch to light theme"><svg class="ico-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+</header>
+
 
 <h1>Our record</h1>
 <p class="dim" style="font-size:16px;margin:0">Every score we ever gave, checked fourteen days later. The ones that did not go up stay here.</p>
@@ -423,24 +447,91 @@ function hovHTML(s){
     + '<div class="hprice">'+n.price+' '+mv+'</div>' + mid
     + '<div class="hfoot">Scores and method only · <a href="'+SITEBASE+'ledger.html">Full record</a></div>';
 }
-var hovEl = document.getElementById('hover'), hovPinned = null;
+var hovEl = document.getElementById('hover'), hovPinned = null, hovTrigger = null, hovTimer = null, hovNoFocus = null;
+function hovCancelHide(){ if(hovTimer){ clearTimeout(hovTimer); hovTimer = null; } }
+function hovScheduleHide(){
+  hovCancelHide();
+  if(hovPinned) return;
+  /* grace period: crossing the gap, or a slightly diagonal mouse path,
+     must not kill the card before Full record can be clicked */
+  hovTimer = setTimeout(function(){ hovTimer = null; hideHover(); }, 450);
+}
 function showHover(el){
   var s = el.getAttribute('data-sym'); if(!HOVER[s]) return;
+  hovCancelHide();
+  if(hovTrigger && hovTrigger !== el) hovTrigger.setAttribute('aria-expanded','false');
+  hovTrigger = el; el.setAttribute('aria-expanded','true');
   hovEl.innerHTML = hovHTML(s); hovEl.style.display = 'block';
   var r = el.getBoundingClientRect();
-  var x = window.scrollX + r.left, y = window.scrollY + r.bottom + 10;
-  var w = hovEl.offsetWidth;
+  var x = window.scrollX + r.left, w = hovEl.offsetWidth, h = hovEl.offsetHeight;
   if(x + w > window.scrollX + window.innerWidth - 12) x = window.scrollX + window.innerWidth - w - 12;
   if(x < window.scrollX + 8) x = window.scrollX + 8;
-  hovEl.style.left = x + 'px'; hovEl.style.top = y + 'px';
+  var below = r.bottom + 10 + h <= window.innerHeight - 8;
+  var above = !below && r.top - 10 - h >= 8;
+  hovEl.classList.toggle('above', above);
+  hovEl.style.left = x + 'px';
+  hovEl.style.top = (window.scrollY + (above ? r.top - h - 10 : r.bottom + 10)) + 'px';
 }
-function hideHover(){ if(!hovPinned){ hovEl.style.display = 'none'; } }
-document.addEventListener('mouseover', function(e){ var t = e.target.closest ? e.target.closest('.tk') : null; if(t) showHover(t); });
-document.addEventListener('mouseout', function(e){ var t = e.target.closest ? e.target.closest('.tk') : null; if(t) hideHover(); });
-document.addEventListener('click', function(e){
+function hideHover(){
+  hovCancelHide(); hovPinned = null;
+  if(hovTrigger) hovTrigger.setAttribute('aria-expanded','false');
+  hovTrigger = null; hovEl.style.display = 'none';
+}
+function hovEnhance(root){
+  (root || document).querySelectorAll('.tk[data-sym]').forEach(function(el){
+    if(el.getAttribute('tabindex') === null) el.setAttribute('tabindex','0');
+    el.setAttribute('role','button'); el.setAttribute('aria-haspopup','true');
+    if(el.getAttribute('aria-expanded') === null) el.setAttribute('aria-expanded','false');
+    el.setAttribute('aria-label', el.textContent.trim() + ' score card');
+  });
+}
+hovEnhance(document);
+if(window.MutationObserver){
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){ m.addedNodes.forEach(function(n){
+      if(n.nodeType === 1){ if(n.classList && n.classList.contains('tk')) hovEnhance(n.parentNode || document); else hovEnhance(n); }
+    }); });
+  }).observe(document.body, {childList:true, subtree:true});
+}
+document.addEventListener('mouseover', function(e){
+  if(e.target.closest && e.target.closest('#hover')){ hovCancelHide(); return; }
   var t = e.target.closest ? e.target.closest('.tk') : null;
-  if(t){ if(hovPinned === t){ hovPinned = null; hovEl.style.display = 'none'; } else { hovPinned = t; showHover(t); } }
-  else if(hovPinned){ hovPinned = null; hovEl.style.display = 'none'; }
+  if(t) showHover(t);
+});
+document.addEventListener('mouseout', function(e){
+  var to = e.relatedTarget;
+  if(to && to.closest && (to.closest('#hover') || to.closest('.tk'))) return;
+  var from = e.target.closest ? (e.target.closest('#hover') || e.target.closest('.tk')) : null;
+  if(from) hovScheduleHide();
+});
+document.addEventListener('focusin', function(e){
+  if(hovNoFocus && e.target === hovNoFocus){ hovNoFocus = null; return; }
+  if(e.target.closest && e.target.closest('#hover')){ hovCancelHide(); return; }
+  var t = e.target.closest ? e.target.closest('.tk') : null;
+  if(t) showHover(t);
+});
+document.addEventListener('focusout', function(e){
+  var to = e.relatedTarget;
+  if(to && to.closest && (to.closest('#hover') || to.closest('.tk'))) return;
+  if(e.target.closest && (e.target.closest('#hover') || e.target.closest('.tk'))) hovScheduleHide();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && hovEl.style.display !== 'none'){
+    var back = hovTrigger; hideHover(); if(back){ hovNoFocus = back; back.focus(); } return;
+  }
+  var t = e.target.closest ? e.target.closest('.tk') : null;
+  if(t && (e.key === 'Enter' || e.key === ' ')){
+    e.preventDefault();
+    if(hovPinned === t) hideHover(); else { hovPinned = t; showHover(t); }
+  }
+});
+document.addEventListener('click', function(e){
+  /* clicks inside the card (Full record, company name) navigate normally;
+     a tap elsewhere in the card keeps it open */
+  if(e.target.closest && e.target.closest('#hover')){ hovPinned = hovTrigger; hovCancelHide(); return; }
+  var t = e.target.closest ? e.target.closest('.tk') : null;
+  if(t){ if(hovPinned === t) hideHover(); else { hovPinned = t; showHover(t); } }
+  else if(hovEl.style.display !== 'none') hideHover();
 });
 function highlightTickers(root){
   if(!root) return;
@@ -809,12 +900,13 @@ window.__sabiStaleInfo = sabiStaleInfo;
 })();
 /* theme — black first (street-card continuity), light one tap away,
    the visitor's choice persists (approved Dec 10, 2026) */
-var THEME_SUN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-var THEME_MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
+var THEME_SUN = '<svg class="ico-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+var THEME_MOON = '<svg class="ico-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
 function syncThemeBtn(t){
   var tb = document.getElementById('themeBtn'); if(!tb) return;
-  /* sun = tap for light, moon = tap for dark; label says the action */
-  tb.innerHTML = t === 'light' ? THEME_MOON : THEME_SUN;
+  /* icon shows the current theme in its colour (amber sun in light,
+     blue moon in black); the label says the tap action */
+  tb.innerHTML = t === 'light' ? THEME_SUN : THEME_MOON;
   var lbl = t === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
   tb.setAttribute('aria-label', lbl); tb.title = lbl;
 }
