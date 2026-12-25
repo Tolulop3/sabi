@@ -864,12 +864,25 @@ function copyLink(btn, url){
    trading day are due after the 16:43 Nigeria-time run; before that the
    previous trading day is the expected latest. Fixed NGX holidays
    skipped; movable feasts are not guessed. */
-var NGX_FIXED_HOLIDAYS = {'01-01':1,'05-01':1,'06-12':1,'10-01':1,'12-25':1,'12-26':1};
+var NGX_FIXED_HOLIDAYS = ['01-01','05-01','06-12','10-01','12-25','12-26'];
+function sabiHolidaySet(year){
+  /* Fixed holidays falling on a weekend are observed the next
+     weekday (e.g. Boxing Day Sat 26 Dec 2026 -> Mon 28 Dec, NGX
+     closed); consecutive weekend holidays take consecutive days. */
+  var set = {};
+  NGX_FIXED_HOLIDAYS.forEach(function(md){
+    var p = md.split('-');
+    var d = new Date(Date.UTC(year, +p[0]-1, +p[1]));
+    while(d.getUTCDay() === 0 || d.getUTCDay() === 6 || set[d.toISOString().slice(0,10)])
+      d.setUTCDate(d.getUTCDate() + 1);
+    set[d.toISOString().slice(0,10)] = 1;
+  });
+  return set;
+}
 function sabiIsTradingDay(d){
   var dow = d.getUTCDay();
   if(dow === 0 || dow === 6) return false;
-  var md = ('0'+(d.getUTCMonth()+1)).slice(-2) + '-' + ('0'+d.getUTCDate()).slice(-2);
-  return !NGX_FIXED_HOLIDAYS[md];
+  return !sabiHolidaySet(d.getUTCFullYear())[d.toISOString().slice(0,10)];
 }
 function sabiExpectedFeedDate(nowNg){
   var d = new Date(Date.UTC(nowNg.getUTCFullYear(), nowNg.getUTCMonth(), nowNg.getUTCDate()));
