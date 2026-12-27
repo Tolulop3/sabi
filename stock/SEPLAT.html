@@ -864,8 +864,8 @@ function sabiStaleInfo(feedIso, now){
   var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function fmt(x){ return days[x.getUTCDay()] + ', ' + x.getUTCDate() + ' ' + months[x.getUTCMonth()] + ' ' + x.getUTCFullYear(); }
   return {expected: expected.toISOString().slice(0,10),
-          text: days[expected.getUTCDay()] + "'s prices are not yet published. "
-              + 'Showing ' + fmt(feed) + ' until the next update lands.'};
+          text: "Our update for " + fmt(expected) + " hasn't landed yet. "
+              + 'Showing ' + fmt(feed) + ' until it does.'};
 }
 window.__sabiStaleInfo = sabiStaleInfo;
 (function(){
