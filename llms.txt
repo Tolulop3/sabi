@@ -6,6 +6,7 @@ Sabi scores Nigerian Exchange (NGX) companies 0-100 daily on conditions around t
 - Board: https://tolulop3.github.io/sabi/
 - Record: https://tolulop3.github.io/sabi/ledger.html
 - Rules: https://tolulop3.github.io/sabi/rules.html
+- Watchlist (browser-local, no account): https://tolulop3.github.io/sabi/watchlist.html
 - Credit: https://tolulop3.github.io/sabi/credit.html
 - Lender scorecard: https://tolulop3.github.io/sabi/lenders.html
 - Report decoder (browser-only): https://tolulop3.github.io/sabi/decoder.html
