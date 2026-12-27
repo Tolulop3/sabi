@@ -423,6 +423,31 @@ a.cr-card{display:block;text-decoration:none;color:var(--ink)}
 </div>
 <div class="lbl">Lender scorecard: real register read, 22 Dec 2026</div>
 <p class="cr-meta">26 lenders tracked. 10 sit on the FCCPC watch list, 7 sit on the approved, watch and delisted lists at the same time, and true cost is published for 11 of 26. Every list is shown on every card. Nothing is collapsed into one badge.</p>
+
+<div class="lbl">Loan cost calculator</div>
+<div class="cr-card" id="loanCalc">
+<p class="cr-meta">Enter an amount to estimate total repayment from published charges we have verified. This is an estimate, not an offer. The app decides the rate and amount.</p>
+<label>Amount (₦) <input id="calcAmt" type="number" min="1000" step="1000" value="500000" inputmode="numeric"></label>
+<div id="calcOut" style="margin-top:14px"></div>
+<p class="cr-src">Only 11 apps have verified published charges in our data. Cost unknown for 15 apps (Umba, Sycamore, Specta, Migo, KiaKia / Kiya, Soko Loan, Cashlawn, Ultra Cash, Ultra Naira, TopChance, NCredit, Galaxy Credit, Vidus Loan, Mint Bag / Mintbag, GetLoan): we do not guess their charges.</p>
+</div>
+<script>
+(function(){
+ var rows=[{"app": "FairMoney", "days": 61, "lo": 0.025, "hi": 0.3, "fee": 0, "terms": "2.5%-30% monthly; min tenor 61d"}, {"app": "Carbon", "days": 61, "lo": 0.045, "hi": 0.3, "fee": 0, "terms": "4.5%-30% monthly; 61d-12mo"}, {"app": "Branch", "days": 62, "lo": 0.03, "hi": 0.23, "fee": 0, "terms": "3%-23% monthly (listing also says 3%-19%); 62d-12mo"}, {"app": "Renmoney", "days": 91, "lo": 0.0212, "hi": 0.0265, "fee": 0.01, "terms": "2.12%-2.65% monthly +1% management fee; 91d-12mo"}, {"app": "Palmcredit", "days": 91, "lo": 0.02, "hi": 0.03, "fee": 0, "terms": "APR 24%-36% (~2%-3%/mo); 91-365d"}, {"app": "OKash", "days": 91, "lo": 0.03, "hi": 0.15, "fee": 0, "terms": "3%-15% monthly; 91-365d"}, {"app": "EaseMoni", "days": 91, "lo": 0.05, "hi": 0.1, "fee": 0, "terms": "5%-10% monthly; 91-365d"}, {"app": "QuickCheck", "days": 91, "lo": 0.02, "hi": 0.3, "fee": 0, "terms": "2%-30% monthly; 91d-1yr"}, {"app": "Aella", "days": 61, "lo": 0.015, "hi": 0.22, "fee": 0, "terms": "1.5%-22% monthly; 61-365d"}, {"app": "PalmPay (Flexi credit)", "days": 61, "lo": null, "hi": 0.03, "fee": 0, "terms": "APR up to 36%; 61d-6mo; low end not published in source"}, {"app": "Newcredit", "days": 91, "lo": 0.02, "hi": 0.03, "fee": 0, "terms": "APR 24%-36%; 91-365d"}];
+ var amt=document.getElementById('calcAmt'),out=document.getElementById('calcOut');
+ function money(n){return '₦'+Math.round(n).toLocaleString('en-NG');}
+ function render(){
+  var a=parseFloat(amt.value)||0;
+  if(a<=0){out.innerHTML='<p class="cr-meta">Enter an amount above zero.</p>';return;}
+  out.innerHTML=rows.map(function(r){
+   var m=r.days/30, hi=a*(1+r.hi*m+r.fee), lo=r.lo===null?null:a*(1+r.lo*m+r.fee);
+   var total=lo===null?('up to '+money(hi)):(money(lo)+'–'+money(hi));
+   return '<div class="cr-factor"><span>'+r.app+' · '+r.days+' days</span><b>'+total+'</b></div><p class="cr-src">Borrow '+money(a)+', estimated cost '+(lo===null?('up to '+money(hi-a)):(money(lo-a)+'–'+money(hi-a)))+'. Published terms: '+r.terms+'</p>';
+  }).join('');
+ }
+ amt.addEventListener('input',render);render();
+})();
+</script>
 <a class="cr-card lender-card" href="lender/renmoney.html" data-statuses="approved" data-search="renmoney renmoney microfinance bank renmoney lending company limited"><div class="cr-row"><div><div class="cr-name">Renmoney</div><div class="cr-op">Renmoney Microfinance Bank / Renmoney Lending Company Limited</div></div><span class="cr-badges"><span class="cr-status st-approved">On FCCPC approved list</span></span></div><div class="cr-cost">₦53,715–54,519</div><p class="cr-cost-note">Total repayment on ₦50,000 over 91 days, the shortest tenor this app offers.</p><div class="cr-bar"><div class="p" style="width:92%"></div><div class="c" style="width:8%"></div></div><p class="cr-src">₦50,000 borrowed, the rest is cost. Published terms: 2.12%-2.65% monthly +1% management fee; 91d-12mo</p><div class="cr-call">Our call: <span class="clean">CLEAN</span> · made 22 Dec 2026 · graded only on register changes after that date, at 90 days</div><p class="cr-src">Source: FCCPC register · checked 22 Dec 2026 · listing is a register fact, not a safety promise</p></a><a class="cr-card lender-card" href="lender/ultra-cash.html" data-statuses="approved watch delisted" data-search="ultra cash piska technology nigeria limited"><div class="cr-row"><div><div class="cr-name">Ultra Cash</div><div class="cr-op">Piska Technology Nigeria Limited</div></div><span class="cr-badges"><span class="cr-status st-approved">On FCCPC approved list</span><span class="cr-status st-watch">On FCCPC watch list</span><span class="cr-status st-delisted">On FCCPC delisted list</span></span></div><div class="cr-strict strict-delisted">On FCCPC delisted list (also appears on approved and watch lists — the register is inconsistent).</div><div class="cr-cost">No published terms</div><p class="cr-cost-note">No total repayment on ₦50,000 can be shown at the shortest tenor.</p><p class="cr-src">True cost not shown: No published terms found. The app does not publish terms we can read, so no true cost is shown.</p><div class="cr-call">No call on this lender: it already sits on the FCCPC delisted list in the register read we hold, so there is nothing to predict. Its status is shown above and stays dated.</div><p class="cr-src">Source: FCCPC register · checked 22 Dec 2026 · listing is a register fact, not a safety promise</p></a>
 <p style="margin-top:18px"><a class="door" href="lenders.html">Every lender we track ›</a></p>
 <div class="lbl">Decode your report</div>
@@ -936,8 +961,8 @@ function sabiStaleInfo(feedIso, now){
   var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function fmt(x){ return days[x.getUTCDay()] + ', ' + x.getUTCDate() + ' ' + months[x.getUTCMonth()] + ' ' + x.getUTCFullYear(); }
   return {expected: expected.toISOString().slice(0,10),
-          text: days[expected.getUTCDay()] + "'s prices are not yet published. "
-              + 'Showing ' + fmt(feed) + ' until the next update lands.'};
+          text: "Our update for " + fmt(expected) + " hasn't landed yet. "
+              + 'Showing ' + fmt(feed) + ' until it does.'};
 }
 window.__sabiStaleInfo = sabiStaleInfo;
 (function(){
