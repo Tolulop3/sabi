@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="black"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Lender licence status and true cost for 26 Nigerian loan apps, checked against the FCCPC register 22 Dec 2026, plus a browser-only credit report decoder. Nigeria stock and credit scores, graded in public.">
+<meta name="description" content="Lender licence status and true cost for 26 Nigerian loan apps, checked against the FCCPC register 22 Dec 2026, plus a browser-only credit report decoder. Nigeria stock, credit and tax, graded in public.">
 <meta property="og:title" content="Credit — Sabi, Nigeria's public scorekeeper">
-<meta property="og:description" content="Lender licence status and true cost for 26 Nigerian loan apps, checked against the FCCPC register 22 Dec 2026, plus a browser-only credit report decoder. Nigeria stock and credit scores, graded in public.">
+<meta property="og:description" content="Lender licence status and true cost for 26 Nigerian loan apps, checked against the FCCPC register 22 Dec 2026, plus a browser-only credit report decoder. Nigeria stock, credit and tax, graded in public.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tolulop3.github.io/sabi/credit.html">
 <link rel="canonical" href="https://tolulop3.github.io/sabi/credit.html">
@@ -339,8 +339,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
  header.top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:10px 0 12px}
  .logo{grid-row:1;grid-column:1}
  .themebtn{grid-row:1;grid-column:2}
- nav.main{grid-row:2;grid-column:1/3;margin:0;gap:8px;overflow-x:auto;scrollbar-width:none}
- nav.main a{font-size:12.5px}
+ nav.main{grid-row:2;grid-column:1/3;margin:0;gap:6px;overflow-x:auto;scrollbar-width:none}
+ nav.main a{font-size:11.5px}
  nav.main::-webkit-scrollbar{display:none}
  nav.main a{padding:8px 0}
  .searchwrap{grid-row:3;grid-column:1/3;flex:none;width:100%;min-width:0}
@@ -359,7 +359,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </style></head><body data-view="credit"><div class="wrap">
 <header class="top">
 <a class="logo" href="index.html">Sabi<span>.</span></a>
-<nav class="main"><a href="index.html">The board</a><a href="credit.html">Credit</a><a href="ledger.html">Our record</a><a href="watchlist.html">Watchlist</a><a href="rules.html">Grading rules</a></nav>
+<nav class="main"><a href="index.html">The board</a><a href="credit.html">Credit</a><a href="tax.html">Tax</a><a href="ledger.html">Our record</a><a href="watchlist.html">Watchlist</a><a href="rules.html">Grading rules</a></nav>
 <div class="searchwrap"><div class="searchrow"><span class="faint" style="font-size:18px">⌕</span>
 <input type="text" id="lk-head" placeholder="Search a stock or loan app" aria-label="Search a stock or loan app" autocomplete="off">
 <button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
@@ -434,28 +434,55 @@ a.cr-card{display:block;text-decoration:none;color:var(--ink)}
 <div class="lbl">Lender scorecard: real register read, 22 Dec 2026</div>
 <p class="cr-meta">26 lenders tracked. 10 sit on the FCCPC watch list, 7 sit on the approved, watch and delisted lists at the same time, and true cost is published for 11 of 26. Every list is shown on every card. Nothing is collapsed into one badge.</p>
 
-<div class="lbl">Loan cost calculator</div>
-<div class="cr-card" id="loanCalc">
-<p class="cr-meta">Enter an amount to estimate total repayment from published charges we have verified. This is an estimate, not an offer. The app decides the rate and amount.</p>
-<label>Amount (₦) <input id="calcAmt" type="number" min="1000" step="1000" value="500000" inputmode="numeric"></label>
-<div id="calcOut" style="margin-top:14px"></div>
-<p class="cr-src">Only 11 apps have verified published charges in our data. Cost unknown for 15 apps (Umba, Sycamore, Specta, Migo, KiaKia / Kiya, Soko Loan, Cashlawn, Ultra Cash, Ultra Naira, TopChance, NCredit, Galaxy Credit, Vidus Loan, Mint Bag / Mintbag, GetLoan): we do not guess their charges.</p>
+<div class="lbl">What would this loan cost?</div>
+<div class="cr-card calcv2" id="loanCalc">
+<style>
+.calcv2 .calc-amtrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.calcv2 .calc-naira{font-size:34px;font-weight:800}
+.calcv2 #calcAmt{font-size:34px;font-weight:800;width:220px;max-width:70vw;background:none;border:0;border-bottom:2px solid var(--line);color:var(--ink);padding:2px 0;font-variant-numeric:tabular-nums}
+.calcv2 #calcAmt:focus{outline:none;border-bottom-color:var(--accent)}
+.calc-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.calc-chip{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14.5px;cursor:pointer;background:none;color:var(--ink);min-height:40px}
+.calc-chip.on{background:var(--accent);color:var(--accent-ink);font-weight:800;border-color:var(--accent)}
+.calc-rank{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.calc-rank:last-child{border-bottom:0}
+.calc-n{color:var(--faint);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.calc-repay{font-size:19px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.calc-best{color:var(--up);font-size:13px;font-weight:700;text-align:right}
+.calc-unk{color:var(--dim)}
+</style>
+<p class="cr-meta">Type any amount, or tap a shortcut. The estimate uses the lender's stated charges where we have verified them, at the shortest tenor that app offers, and says plainly where we have not. Estimate only, not an offer: the app decides the rate and amount.</p>
+<div class="calc-n" style="margin-top:16px">Amount you want</div>
+<div class="calc-amtrow"><span class="calc-naira">₦</span><input id="calcAmt" type="text" inputmode="numeric" autocomplete="off" value="500,000" aria-label="Amount in naira, type any amount"></div>
+<div class="calc-chips"><button type="button" class="calc-chip" data-amt="10000">₦10k</button><button type="button" class="calc-chip" data-amt="50000">₦50k</button><button type="button" class="calc-chip" data-amt="100000">₦100k</button><button type="button" class="calc-chip" data-amt="250000">₦250k</button><button type="button" class="calc-chip" data-amt="500000">₦500k</button></div>
+<div id="calcOut" style="margin-top:10px"></div>
+<div class="calc-rank"><div><b>15 other apps</b><div class="cr-src">Umba, Sycamore, Specta, Migo, KiaKia / Kiya, Soko Loan, Cashlawn, Ultra Cash, Ultra Naira, TopChance, NCredit, Galaxy Credit, Vidus Loan, Mint Bag / Mintbag, GetLoan</div></div><div class="calc-unk">true cost unknown</div></div>
+<p class="cr-src">Only 11 apps have verified published charges in our data, checked 22 Dec 2026. We do not guess the rest. Nothing you type leaves this browser.</p>
 </div>
 <script>
 (function(){
- var rows=[{"app": "FairMoney", "days": 61, "lo": 0.025, "hi": 0.3, "fee": 0, "terms": "2.5%-30% monthly; min tenor 61d"}, {"app": "Carbon", "days": 61, "lo": 0.045, "hi": 0.3, "fee": 0, "terms": "4.5%-30% monthly; 61d-12mo"}, {"app": "Branch", "days": 62, "lo": 0.03, "hi": 0.23, "fee": 0, "terms": "3%-23% monthly (listing also says 3%-19%); 62d-12mo"}, {"app": "Renmoney", "days": 91, "lo": 0.0212, "hi": 0.0265, "fee": 0.01, "terms": "2.12%-2.65% monthly +1% management fee; 91d-12mo"}, {"app": "Palmcredit", "days": 91, "lo": 0.02, "hi": 0.03, "fee": 0, "terms": "APR 24%-36% (~2%-3%/mo); 91-365d"}, {"app": "OKash", "days": 91, "lo": 0.03, "hi": 0.15, "fee": 0, "terms": "3%-15% monthly; 91-365d"}, {"app": "EaseMoni", "days": 91, "lo": 0.05, "hi": 0.1, "fee": 0, "terms": "5%-10% monthly; 91-365d"}, {"app": "QuickCheck", "days": 91, "lo": 0.02, "hi": 0.3, "fee": 0, "terms": "2%-30% monthly; 91d-1yr"}, {"app": "Aella", "days": 61, "lo": 0.015, "hi": 0.22, "fee": 0, "terms": "1.5%-22% monthly; 61-365d"}, {"app": "PalmPay (Flexi credit)", "days": 61, "lo": null, "hi": 0.03, "fee": 0, "terms": "APR up to 36%; 61d-6mo; low end not published in source"}, {"app": "Newcredit", "days": 91, "lo": 0.02, "hi": 0.03, "fee": 0, "terms": "APR 24%-36%; 91-365d"}];
+ var rows=[{"app": "PalmPay (Flexi credit)", "days": 61, "lo": null, "hi": 0.03, "fee": 0, "terms": "APR up to 36%; 61d-6mo; low end not published in source"}, {"app": "Renmoney", "days": 91, "lo": 0.0212, "hi": 0.0265, "fee": 0.01, "terms": "2.12%-2.65% monthly +1% management fee; 91d-12mo"}, {"app": "Palmcredit", "days": 91, "lo": 0.02, "hi": 0.03, "fee": 0, "terms": "APR 24%-36% (~2%-3%/mo); 91-365d"}, {"app": "Newcredit", "days": 91, "lo": 0.02, "hi": 0.03, "fee": 0, "terms": "APR 24%-36%; 91-365d"}, {"app": "EaseMoni", "days": 91, "lo": 0.05, "hi": 0.1, "fee": 0, "terms": "5%-10% monthly; 91-365d"}, {"app": "Aella", "days": 61, "lo": 0.015, "hi": 0.22, "fee": 0, "terms": "1.5%-22% monthly; 61-365d"}, {"app": "OKash", "days": 91, "lo": 0.03, "hi": 0.15, "fee": 0, "terms": "3%-15% monthly; 91-365d"}, {"app": "Branch", "days": 62, "lo": 0.03, "hi": 0.23, "fee": 0, "terms": "3%-23% monthly (listing also says 3%-19%); 62d-12mo"}, {"app": "FairMoney", "days": 61, "lo": 0.025, "hi": 0.3, "fee": 0, "terms": "2.5%-30% monthly; min tenor 61d"}, {"app": "Carbon", "days": 61, "lo": 0.045, "hi": 0.3, "fee": 0, "terms": "4.5%-30% monthly; 61d-12mo"}, {"app": "QuickCheck", "days": 91, "lo": 0.02, "hi": 0.3, "fee": 0, "terms": "2%-30% monthly; 91d-1yr"}];
  var amt=document.getElementById('calcAmt'),out=document.getElementById('calcOut');
+ var chips=[].slice.call(document.querySelectorAll('.calc-chip'));
  function money(n){return '₦'+Math.round(n).toLocaleString('en-NG');}
+ function val(){return parseFloat(String(amt.value).replace(/[^0-9.]/g,''))||0;}
  function render(){
-  var a=parseFloat(amt.value)||0;
-  if(a<=0){out.innerHTML='<p class="cr-meta">Enter an amount above zero.</p>';return;}
-  out.innerHTML=rows.map(function(r){
+  var a=val();
+  chips.forEach(function(c){c.classList.toggle('on',parseFloat(c.dataset.amt)===a);});
+  if(a<=0){out.innerHTML='<p class="cr-meta">Type an amount above zero, any amount.</p>';return;}
+  out.innerHTML=rows.map(function(r,i){
    var m=r.days/30, hi=a*(1+r.hi*m+r.fee), lo=r.lo===null?null:a*(1+r.lo*m+r.fee);
    var total=lo===null?('up to '+money(hi)):(money(lo)+'–'+money(hi));
-   return '<div class="cr-factor"><span>'+r.app+' · '+r.days+' days</span><b>'+total+'</b></div><p class="cr-src">Borrow '+money(a)+', estimated cost '+(lo===null?('up to '+money(hi-a)):(money(lo-a)+'–'+money(hi-a)))+'. Published terms: '+r.terms+'</p>';
+   var cost=lo===null?('up to '+money(hi-a)):(money(lo-a)+'–'+money(hi-a));
+   return '<div class="calc-rank"><div><div class="calc-n">'+(i+1)+(i===0?' · cheapest verified':'')+'</div><b>'+r.app+'</b>'
+     +'<div class="cr-src">'+r.days+' days · cost '+cost+' · '+r.terms+'</div></div>'
+     +'<div><div class="calc-repay">'+total+'</div><div class="calc-best">repay total</div></div></div>';
   }).join('');
  }
- amt.addEventListener('input',render);render();
+ chips.forEach(function(c){c.addEventListener('click',function(){amt.value=Number(c.dataset.amt).toLocaleString('en-NG');render();});});
+ amt.addEventListener('input',render);
+ amt.addEventListener('blur',function(){var a=val();if(a>0)amt.value=Math.round(a).toLocaleString('en-NG');});
+ render();
 })();
 </script>
 <a class="cr-card lender-card" href="lender/renmoney.html" data-statuses="approved" data-search="renmoney renmoney microfinance bank renmoney lending company limited"><div class="cr-row"><div><div class="cr-name">Renmoney</div><div class="cr-op">Renmoney Microfinance Bank / Renmoney Lending Company Limited</div></div><span class="cr-badges"><span class="cr-status st-approved">On FCCPC approved list</span></span></div><div class="cr-cost">₦53,715–54,519</div><p class="cr-cost-note">Total repayment on ₦50,000 over 91 days, the shortest tenor this app offers.</p><div class="cr-bar"><div class="p" style="width:92%"></div><div class="c" style="width:8%"></div></div><p class="cr-src">₦50,000 borrowed, the rest is cost. Published terms: 2.12%-2.65% monthly +1% management fee; 91d-12mo</p><div class="cr-call">Our call: <span class="clean">CLEAN</span> · made 22 Dec 2026 · graded only on register changes after that date, at 90 days</div><p class="cr-src">Source: FCCPC register · checked 22 Dec 2026 · listing is a register fact, not a safety promise</p></a><a class="cr-card lender-card" href="lender/ultra-cash.html" data-statuses="approved watch delisted" data-search="ultra cash piska technology nigeria limited"><div class="cr-row"><div><div class="cr-name">Ultra Cash</div><div class="cr-op">Piska Technology Nigeria Limited</div></div><span class="cr-badges"><span class="cr-status st-approved">On FCCPC approved list</span><span class="cr-status st-watch">On FCCPC watch list</span><span class="cr-status st-delisted">On FCCPC delisted list</span></span></div><div class="cr-strict strict-delisted">On FCCPC delisted list (also appears on approved and watch lists — the register is inconsistent).</div><div class="cr-cost">No published terms</div><p class="cr-cost-note">No total repayment on ₦50,000 can be shown at the shortest tenor.</p><p class="cr-src">True cost not shown: No published terms found. The app does not publish terms we can read, so no true cost is shown.</p><div class="cr-call">No call on this lender: it already sits on the FCCPC delisted list in the register read we hold, so there is nothing to predict. Its status is shown above and stays dated.</div><p class="cr-src">Source: FCCPC register · checked 22 Dec 2026 · listing is a register fact, not a safety promise</p></a>
@@ -481,7 +508,7 @@ a.cr-card{display:block;text-decoration:none;color:var(--ink)}
 <div class="faq"><div class="lbl">QUESTIONS PEOPLE ASK</div><details open><summary>What does FCCPC status mean?</summary><p>It is a register fact, checked on the date shown. Approved, watchlist and delisted are the regulator&#x27;s lists, not our promise about any lender.</p></details><details><summary>What is the true cost?</summary><p>The total you repay on the stated amount over the stated days, from terms the app publishes. Where terms cannot be read, we show that plainly instead of guessing.</p></details><details><summary>What is your call, and how is it graded?</summary><p>CLEAN or WATCH, made on the date shown and graded only on register changes after that date, at 90 days. Hits and misses stay public.</p></details><details><summary>Is this advice?</summary><p>No. Explain only: this page shows licence facts and published cost, with no recommendation either way.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does FCCPC status mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is a register fact, checked on the date shown. Approved, watchlist and delisted are the regulator's lists, not our promise about any lender."}}, {"@type": "Question", "name": "What is the true cost?", "acceptedAnswer": {"@type": "Answer", "text": "The total you repay on the stated amount over the stated days, from terms the app publishes. Where terms cannot be read, we show that plainly instead of guessing."}}, {"@type": "Question", "name": "What is your call, and how is it graded?", "acceptedAnswer": {"@type": "Answer", "text": "CLEAN or WATCH, made on the date shown and graded only on register changes after that date, at 90 days. Hits and misses stay public."}}, {"@type": "Question", "name": "Is this advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Explain only: this page shows licence facts and published cost, with no recommendation either way."}}]}</script>
 </div>
 <footer><div class="footin">
-<span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock and credit scores, graded in public · Scores and method only. Not advice.</span>
+<span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock, credit and tax, graded in public · Scores and method only. Not advice.</span>
 <p class="dim" style="font-size:13.5px;margin:8px 0 0">Scores and method only — never advice. Prices from the official NGX price list and public market feeds, dated on every page.</p>
 </div></footer>
 <div id="hover" role="tooltip"></div>
@@ -977,9 +1004,11 @@ function copyLink(btn, url){
 /* stale-data banner: feed date baked in, verdict computed at view
    time (Nigeria time) so a missed publish shows itself without a
    rebuild, and the next current publish clears it. Prices for a
-   trading day are due after the 16:43 Nigeria-time run; before that the
-   previous trading day is the expected latest. Fixed NGX holidays
-   skipped; movable feasts are not guessed. */
+   trading day are due by the evening, 19:45 Nigeria time (after the
+   primary run and the evening retry); before that the previous
+   trading day is the expected latest and no warning shows, so a
+   normal late feed never trains visitors to ignore the banner.
+   Fixed NGX holidays skipped; movable feasts are not guessed. */
 var NGX_FIXED_HOLIDAYS = ['01-01','05-01','06-12','10-01','12-25','12-26'];
 function sabiHolidaySet(year){
   /* Fixed holidays falling on a weekend are observed the next
@@ -1002,7 +1031,7 @@ function sabiIsTradingDay(d){
 }
 function sabiExpectedFeedDate(nowNg){
   var d = new Date(Date.UTC(nowNg.getUTCFullYear(), nowNg.getUTCMonth(), nowNg.getUTCDate()));
-  var dueToday = (nowNg.getUTCHours() * 60 + nowNg.getUTCMinutes()) >= (16 * 60 + 43);
+  var dueToday = (nowNg.getUTCHours() * 60 + nowNg.getUTCMinutes()) >= (19 * 60 + 45);
   if(!dueToday) d.setUTCDate(d.getUTCDate() - 1);
   while(!sabiIsTradingDay(d)) d.setUTCDate(d.getUTCDate() - 1);
   return d;
