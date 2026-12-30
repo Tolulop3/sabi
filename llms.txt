@@ -1,12 +1,13 @@
-# Sabi — Nigeria stock and credit scores, graded in public
+# Sabi — Nigeria stock, credit and tax, graded in public
 
-Sabi scores Nigerian Exchange (NGX) companies 0-100 daily on conditions around the share (sector, oil, FX stress, market regime, own price behaviour). Scores are not predictions or advice. Every qualifying score is graded fourteen days later in public; losers are kept. Record: 267 graded, 127 went up, 140 did not. Highest scores have not done best yet. Credit: lender licence facts and true cost for 26 loan apps against the FCCPC register, checked 22 Dec 2026, every list shown; report decoder runs in the browser only, nothing stored.
+Sabi scores Nigerian Exchange (NGX) companies 0-100 daily on conditions around the share (sector, oil, FX stress, market regime, own price behaviour). Scores are not predictions or advice. Every qualifying score is graded fourteen days later in public; losers are kept. Record: 267 graded, 127 went up, 140 did not. Highest scores have not done best yet. Tax: browser-only pay-as-you-earn, investor and small-business estimators, estimate not advice, disputed thresholds shown both ways. Credit: lender licence facts and true cost for {len(LENDERS)} loan apps against the FCCPC register, checked {LENDER_CHECKED_LBL}, every list shown; report decoder runs in the browser only, nothing stored.
 
 ## Pages
 - Board: https://tolulop3.github.io/sabi/
 - Record: https://tolulop3.github.io/sabi/ledger.html
 - Rules: https://tolulop3.github.io/sabi/rules.html
 - Watchlist (browser-local, no account): https://tolulop3.github.io/sabi/watchlist.html
+- Tax (browser-only estimators, estimate not advice): https://tolulop3.github.io/sabi/tax.html
 - Credit: https://tolulop3.github.io/sabi/credit.html
 - Lender scorecard: https://tolulop3.github.io/sabi/lenders.html
 - Report decoder (browser-only): https://tolulop3.github.io/sabi/decoder.html
