@@ -339,8 +339,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
  header.top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:10px 0 12px}
  .logo{grid-row:1;grid-column:1}
  .themebtn{grid-row:1;grid-column:2}
- nav.main{grid-row:2;grid-column:1/3;margin:0;gap:8px;overflow-x:auto;scrollbar-width:none}
- nav.main a{font-size:12.5px}
+ nav.main{grid-row:2;grid-column:1/3;margin:0;gap:6px;overflow-x:auto;scrollbar-width:none}
+ nav.main a{font-size:11.5px}
  nav.main::-webkit-scrollbar{display:none}
  nav.main a{padding:8px 0}
  .searchwrap{grid-row:3;grid-column:1/3;flex:none;width:100%;min-width:0}
@@ -359,7 +359,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </style></head><body data-view="watchlist"><div class="wrap">
 <header class="top">
 <a class="logo" href="index.html">Sabi<span>.</span></a>
-<nav class="main"><a href="index.html">The board</a><a href="credit.html">Credit</a><a href="ledger.html">Our record</a><a href="watchlist.html">Watchlist</a><a href="rules.html">Grading rules</a></nav>
+<nav class="main"><a href="index.html">The board</a><a href="credit.html">Credit</a><a href="tax.html">Tax</a><a href="ledger.html">Our record</a><a href="watchlist.html">Watchlist</a><a href="rules.html">Grading rules</a></nav>
 <div class="searchwrap"><div class="searchrow"><span class="faint" style="font-size:18px">⌕</span>
 <input type="text" id="lk-head" placeholder="Search a stock or loan app" aria-label="Search a stock or loan app" autocomplete="off">
 <button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
@@ -378,7 +378,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
 </div>
 <footer><div class="footin">
-<span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock and credit scores, graded in public · Scores and method only. Not advice.</span>
+<span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock, credit and tax, graded in public · Scores and method only. Not advice.</span>
 <p class="dim" style="font-size:13.5px;margin:8px 0 0">Scores and method only — never advice. Prices from the official NGX price list and public market feeds, dated on every page.</p>
 </div></footer>
 <div id="hover" role="tooltip"></div>
@@ -874,9 +874,11 @@ function copyLink(btn, url){
 /* stale-data banner: feed date baked in, verdict computed at view
    time (Nigeria time) so a missed publish shows itself without a
    rebuild, and the next current publish clears it. Prices for a
-   trading day are due after the 16:43 Nigeria-time run; before that the
-   previous trading day is the expected latest. Fixed NGX holidays
-   skipped; movable feasts are not guessed. */
+   trading day are due by the evening, 19:45 Nigeria time (after the
+   primary run and the evening retry); before that the previous
+   trading day is the expected latest and no warning shows, so a
+   normal late feed never trains visitors to ignore the banner.
+   Fixed NGX holidays skipped; movable feasts are not guessed. */
 var NGX_FIXED_HOLIDAYS = ['01-01','05-01','06-12','10-01','12-25','12-26'];
 function sabiHolidaySet(year){
   /* Fixed holidays falling on a weekend are observed the next
@@ -899,7 +901,7 @@ function sabiIsTradingDay(d){
 }
 function sabiExpectedFeedDate(nowNg){
   var d = new Date(Date.UTC(nowNg.getUTCFullYear(), nowNg.getUTCMonth(), nowNg.getUTCDate()));
-  var dueToday = (nowNg.getUTCHours() * 60 + nowNg.getUTCMinutes()) >= (16 * 60 + 43);
+  var dueToday = (nowNg.getUTCHours() * 60 + nowNg.getUTCMinutes()) >= (19 * 60 + 45);
   if(!dueToday) d.setUTCDate(d.getUTCDate() - 1);
   while(!sabiIsTradingDay(d)) d.setUTCDate(d.getUTCDate() - 1);
   return d;
