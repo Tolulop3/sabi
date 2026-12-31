@@ -445,6 +445,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <li>The price-frozen check runs before publishing — a score whose exit price equals its entry price is excluded, with the reason printed.</li>
 <li>A day with no verified price list is a day with no grades, and the ledger says so. A stated gap beats a guessed price.</li>
 </ul></div>
+<div style="padding:18px 0;border-bottom:1px solid var(--line)"><div class="lbl" style="margin-top:0">COUNTING, IN PLAIN WORDS</div>
+<p style="margin-bottom:0">We count page visits and unmatched searches, with no cookies and no account. The count runs on a free outside counter, so that service sees the page name and, for a search that found nothing, the words searched — but only when they look like a company name: letters only, short, a few words. Anything else you type is not sent. Names asked for in the request box are counted the same way. Tax, credit-calculator and report-decoder inputs are never sent anywhere; those pages work in your browser only.</p></div>
 <div style="padding:18px 0;border-bottom:1px solid var(--line)"><div class="lbl" style="margin-top:0">RULES FIXED 20 DECEMBER 2026</div>
 <p style="margin-bottom:0">Rules fixed 20 December 2026. Signal dates fall on weekdays only. One price source serves the picks, the benchmark and the ledger. A minimum-trading rule decides which names enter the graded set. Window one's 267 grades stand as published, including 18 weekend signals and a price-source mismatch between picks and benchmark; both are corrected from window two, and neither is rewritten after the fact.</p>
 <p style="margin-bottom:0">Threshold set 21 December 2026, before any window-two grade: the minimum-trading floor is 20% — price changed on at least 20% of the trailing 60 sessions. The window-two report on the record page shows excess with and without the biggest single name from the first report, and prints the weekend-signal and price-mismatch counts, which must stay at zero.</p>
@@ -883,12 +885,19 @@ function headGo(){
   for(var i=0;i<LENDERS_JS.length;i++){
     if(normQ(LENDERS_JS[i].name).indexOf(ql)>=0 || normQ(LENDERS_JS[i].company||'').indexOf(ql)>=0){
       location.href = SITEBASE + 'lender/' + LENDERS_JS[i].slug + '.html'; return; } }
-  /* a failed search is data, not a dead end: the name is logged on the
+  /* a failed search is data, not a dead end: the name is counted on the
      same free counter the page tallies use, so uncovered names people
-     actually ask for become the C2 read (Strategist, Dec 9) */
+     actually ask for become the C2 read (Strategist, Dec 9). Privacy
+     guard (checker Dec 31): only text that looks like a company name is
+     sent - letters, short, few words. Anything else (numbers, an email,
+     a sentence) never leaves the page. House checks never count. */
   try{
-    var slug = inp.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
-    if(slug){ new Image().src = 'https://abacus.jasoncameron.dev/hit/sabi-search-miss/' + slug; }
+    var raw = inp.value.trim();
+    if(/^[A-Za-z][A-Za-z .&'-]{1,29}$/.test(raw) && raw.split(/\s+/).length <= 4
+       && (window.SABI_REF || '') !== 'house-check'){
+      var slug = raw.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-+|-+$/g, '');
+      if(slug){ new Image().src = 'https://abacus.jasoncameron.dev/hit/sabi-search-miss/' + slug; }
+    }
   }catch(e){}
   var el = document.getElementById('nomatch-head'); if(el) el.style.display = '';
 }
@@ -1207,6 +1216,7 @@ wlRender();
   try{
     var q = new URLSearchParams(location.search);
     var ref = q.get('ref') || localStorage.getItem('sabi_ref') || 'direct';
+    if(!/^[a-z0-9][a-z0-9-]{0,39}$/.test(ref)) ref = 'direct'; /* ref is sent to the counter: slug shape only */
     if(q.get('ref')) localStorage.setItem('sabi_ref', ref);
     window.SABI_REF = ref;
     var page = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace('.html','');
