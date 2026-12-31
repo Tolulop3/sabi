@@ -454,12 +454,22 @@ select.tx-in{font-size:16px}
 .tx-check li:last-child{border-bottom:0}
 .tx-check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .tx-check input{width:18px;height:18px;margin-top:2px;flex:0 0 auto;accent-color:var(--leg,var(--accent))}
+/* tax collapse (Design tax_page.html, Dec 31): REVERT = restore
+   build/backups/tax-collapse-2026-12-31/build_siteB.py + smoke_test.py,
+   rebuild, republish. Sections are native details; PAYE open, rest closed;
+   anchor links open their section (script at end of tax_body). */
+.tx-sec{margin:26px 0 0}
+.tx-sec>summary{cursor:pointer;list-style:none;color:var(--ink);font-size:19px;font-weight:750;letter-spacing:-.01em;padding:14px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tx-sec>summary::-webkit-details-marker{display:none}
+.tx-sec>summary::after{content:"▸";color:var(--leg,var(--accent));font-size:16px;flex:0 0 auto}
+.tx-sec[open]>summary::after{content:"▾"}
+.tx-sec>summary:focus-visible{outline:2px solid var(--leg,var(--accent));outline-offset:2px}
 </style>
 <h1 class="cr-h1">Tax, with the <span>maths</span> shown.</h1>
 <p class="cr-lede">Nigeria's new tax rules in plain words: what you would pay, what is exempt, and when it is due. Free, estimate only, checked 31 Dec 2026.</p>
 <div class="cr-promise"><b>Nothing you type leaves this browser.</b> Nothing is stored, nothing is sent, no document is uploaded here, and no BVN or Tax ID is asked for. This page explains and estimates; it does not file anything and it is not tax advice.</div>
 
-<div class="lbl" id="paye">Pay as you earn: estimate</div>
+<details class="tx-sec" id="paye" open><summary>Pay as you earn: estimate</summary>
 <div class="cr-card">
 <p class="cr-meta">The first ₦800,000 of chargeable income in a year is taxed at 0%, then 15%, 18%, 21%, 23% and 25% as income rises (Nigeria Tax Act 2025, section 58 and Fourth Schedule). Chargeable income is not gross salary: pension, other eligible deductions and rent relief (20% of rent actually paid, capped at ₦500,000 a year, only where the rent is accurately declared and the relief claimed in writing with proof if asked) come off first. Employment income at or below the national minimum wage (₦70,000 a month) is exempt. That exemption is a cliff, not a slice: at ₦840,000 a year the tax is ₦0, but at ₦840,001 the exemption falls away and the bands apply to chargeable income, so with no deductions the tax is about ₦6,000. That jump follows the rule as written; it is not a calculator error.</p>
 <div class="tx-grid">
@@ -473,7 +483,8 @@ select.tx-in{font-size:16px}
 <p class="cr-src">Rules: Nigeria Tax Act 2025 sections 30, 31, 32, 58 and 162(1)(i) and Fourth Schedule, checked 31 Dec 2026. Other eligible deductions include National Housing Fund and health insurance contributions, interest on a loan for an owner-occupied home, and life assurance premiums paid in the preceding year. Confirm with your state tax office or an accredited tax agent.</p>
 </div>
 
-<div class="lbl" id="shares">Shares and dividends: decoder</div>
+</details>
+<details class="tx-sec" id="shares"><summary>Shares and dividends: decoder</summary>
 <div class="cr-card">
 <p class="cr-meta">For an <b>individual</b>, there is no flat capital-gains rate from 1 Jan 2026: a chargeable share gain is added to other chargeable income and taxed through the personal bands above (0% to 25%). The 30% rate in some reports is the company rate, not a flat individual rate. Dividends from a Nigerian company: 10% is withheld at source, and a dividend received after that deduction is franked investment income, not charged to further tax. Enter the gross declared amount: if your warrant already shows the amount after withholding, divide it by 0.9 first. Exact source: Nigeria Tax Administration Act 2025, section 51(1) (deduction at the rate in the deduction-at-source regulations) and section 51(3) (franked investment income, no further tax); the 10% rate is in the First Schedule to the Deduction of Tax at Source (Withholding) Regulations 2024, checked 31 Dec 2026.</p>
 <p class="cr-meta">Nigerian-company share gains are exempt only when <b>both</b> tests pass in any 12 consecutive months: aggregate sale proceeds are <b>under ₦150 million</b> and the chargeable gain is <b>₦10 million or less</b>. It is not a tax-free first ₦10 million: fail either test and the exemption does not apply. Test your numbers:</p>
@@ -491,7 +502,8 @@ select.tx-in{font-size:16px}
 <p class="cr-src">Keep contract notes, original cost records, 31 Dec 2025 values and dividend warrants. Reinvestment relief is in section 34: proceeds reinvested in Nigerian-company shares within the same year of assessment can be exempt, with tax accruing proportionately on the part not reinvested; this decoder does not estimate that relief. Rules checked 31 Dec 2026 against Nigeria Tax Act 2025 section 34 and NRS guidance. Estimate, not tax advice.</p>
 </div>
 
-<div class="lbl" id="business">Small business: checker</div>
+</details>
+<details class="tx-sec" id="business"><summary>Small business: checker</summary>
 <div class="cr-card">
 <p class="cr-meta">Small companies pay 0% company tax; others pay 30% on total profits plus a 4% development levy on assessable profits. Those are different bases, so it is not a flat 34% of the same profit, and non-resident companies do not pay the levy. The turnover line is disputed in published readings, so both are shown and neither is picked for you.</p>
 <div class="tx-grid">
@@ -503,7 +515,8 @@ select.tx-in{font-size:16px}
 <p class="cr-src">VAT is 7.5% (Nigeria Tax Act 2025 section 148). The small-business VAT exemption (Nigeria Tax Administration Act 2025 sections 22 and 147) needs all three: turnover at or under ₦100 million, fixed assets at or under ₦250 million, and not professional services. Even at 0% company tax, a return is still filed. Checked 30 Dec 2026.</p>
 </div>
 
-<div class="lbl" id="deadlines">Deadlines: who are you?</div>
+</details>
+<details class="tx-sec" id="deadlines"><summary>Deadlines: who are you?</summary>
 <div class="cr-card">
 <label>Show dates for<select class="tx-in" id="txWho">
 <option value="employee">Employee</option>
@@ -515,7 +528,8 @@ select.tx-in{font-size:16px}
 <p class="cr-src">Dates from Nigeria Revenue Service filing guidance, checked 31 Dec 2026. Personal tax is filed with the state tax office where you live; company tax and VAT with the Nigeria Revenue Service.</p>
 </div>
 
-<div class="lbl" id="documents">Documents checklist: keep, do not upload</div>
+</details>
+<details class="tx-sec" id="documents"><summary>Documents checklist: keep, do not upload</summary>
 <div class="cr-card">
 <p class="cr-meta"><b>No uploads here.</b> Sabi has no upload button for tax documents and will never ask you to send payslips, contract notes, bank statements, BVN or Tax ID. Use this list to gather papers for yourself, your state tax office, the Nigeria Revenue Service, or an accredited tax agent you choose. Ticking a box stays on this page only; it is not stored or sent.</p>
 <p class="cr-meta"><b>Employee / pay as you earn</b></p>
@@ -542,13 +556,26 @@ select.tx-in{font-size:16px}
 <p class="cr-src">This is a gathering checklist, not a filing requirement list for every person: your tax office or accredited agent may ask for more, or less. Keep originals; share copies only through the official filing channel or with an agent whose licence you have verified.</p>
 </div>
 
-<div class="lbl">Plain answers</div>
+</details>
+<details class="tx-sec"><summary>Plain answers</summary>
 <div class="cr-card">
 <p class="cr-meta"><b>Why would a payslip change?</b> The new bands start with ₦800,000 at 0% and rent relief replaced the old consolidated relief, so the same salary can produce a different deduction. The estimator above shows the band-by-band maths.</p>
 <p class="cr-meta"><b>₦800,000 tax-free means what exactly?</b> It is the first slice of chargeable income, not the first ₦800,000 of salary. Pension and rent relief reduce chargeable income before the bands apply.</p>
 <p class="cr-meta"><b>Do I still file if I owe nothing?</b> Small companies still file at 0%. Individuals follow their state filing rule. A nil bill and no filing duty are different things; the deadline card above separates them.</p>
 </div>
+</details>
 <p class="cr-src" style="margin-top:18px">Estimate and education only, not tax advice. Sources checked 31 Dec 2026: Nigeria Revenue Service (nrs.gov.ng) tax reform and filing deadline pages; Nigeria Tax Act 2025 bands, rent relief and share-gain exemption; dividend withholding: Nigeria Tax Administration Act 2025 section 51(1) and 51(3), rate in the First Schedule to the Deduction of Tax at Source (Withholding) Regulations 2024. Disputed small-company threshold shown both ways. If guidance changes, this page is re-dated or taken down, not left stale.</p>
+<script>
+(function(){
+ function openHash(){
+   var id=location.hash?location.hash.slice(1):'';
+   var el=id&&document.getElementById(id);
+   if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView();}
+ }
+ window.addEventListener('hashchange',openHash);
+ openHash();
+})();
+</script>
 <script>
 (function(){
  function num(id,label){
