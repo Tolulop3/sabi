@@ -868,12 +868,19 @@ function headGo(){
   for(var i=0;i<LENDERS_JS.length;i++){
     if(normQ(LENDERS_JS[i].name).indexOf(ql)>=0 || normQ(LENDERS_JS[i].company||'').indexOf(ql)>=0){
       location.href = SITEBASE + 'lender/' + LENDERS_JS[i].slug + '.html'; return; } }
-  /* a failed search is data, not a dead end: the name is logged on the
+  /* a failed search is data, not a dead end: the name is counted on the
      same free counter the page tallies use, so uncovered names people
-     actually ask for become the C2 read (Strategist, Dec 9) */
+     actually ask for become the C2 read (Strategist, Dec 9). Privacy
+     guard (checker Dec 31): only text that looks like a company name is
+     sent - letters, short, few words. Anything else (numbers, an email,
+     a sentence) never leaves the page. House checks never count. */
   try{
-    var slug = inp.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
-    if(slug){ new Image().src = 'https://abacus.jasoncameron.dev/hit/sabi-search-miss/' + slug; }
+    var raw = inp.value.trim();
+    if(/^[A-Za-z][A-Za-z .&'-]{1,29}$/.test(raw) && raw.split(/\s+/).length <= 4
+       && (window.SABI_REF || '') !== 'house-check'){
+      var slug = raw.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-+|-+$/g, '');
+      if(slug){ new Image().src = 'https://abacus.jasoncameron.dev/hit/sabi-search-miss/' + slug; }
+    }
   }catch(e){}
   var el = document.getElementById('nomatch-head'); if(el) el.style.display = '';
 }
@@ -1192,6 +1199,7 @@ wlRender();
   try{
     var q = new URLSearchParams(location.search);
     var ref = q.get('ref') || localStorage.getItem('sabi_ref') || 'direct';
+    if(!/^[a-z0-9][a-z0-9-]{0,39}$/.test(ref)) ref = 'direct'; /* ref is sent to the counter: slug shape only */
     if(q.get('ref')) localStorage.setItem('sabi_ref', ref);
     window.SABI_REF = ref;
     var page = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace('.html','');
