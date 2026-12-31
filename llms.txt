@@ -1,4 +1,4 @@
-# Sabi — Nigeria stock, credit and tax, graded in public
+# Sabi — Nigeria stock and credit scores, graded in public, plus tax maths shown
 
 Sabi scores Nigerian Exchange (NGX) companies 0-100 daily on conditions around the share (sector, oil, FX stress, market regime, own price behaviour). Scores are not predictions or advice. Every qualifying score is graded fourteen days later in public; losers are kept. Record: 267 graded, 127 went up, 140 did not. Highest scores have not done best yet. Tax: browser-only pay-as-you-earn, investor and small-business estimators, estimate not advice, disputed thresholds shown both ways. Credit: lender licence facts and true cost for {len(LENDERS)} loan apps against the FCCPC register, checked {LENDER_CHECKED_LBL}, every list shown; report decoder runs in the browser only, nothing stored.
 
