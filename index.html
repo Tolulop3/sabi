@@ -530,10 +530,15 @@ function goLookup2(){
   if(nm) nm.style.display = v.trim() ? '' : 'none';
 }
 function askFor(s){
-  location.hash = '';
+  /* replaceState clears #/board without firing hashchange. Setting
+     location.hash re-ran route() -> showBoard() -> scrollTo(0,0) AFTER
+     the scroll to the form, so the redraw won and phone users landed
+     at the top with the request seemingly vanished (checker Dec 31).
+     Scroll on the next frame, after showBoard's redraw. */
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
   showBoard();
   document.getElementById('req_ticker').value = s;
-  document.getElementById('request').scrollIntoView();
+  requestAnimationFrame(function(){ document.getElementById('request').scrollIntoView(); });
 }
 function filterBoard(){
   var q = normQ(document.getElementById('lookup2').value);
