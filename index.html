@@ -436,7 +436,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <div><div class="story"><a class="hl" href="https://ngxgroup.com/dangote-refinery-listing-boosts-ngx-capitalisation-by-%e2%82%a665-87-trillion/" target="_blank" rel="noopener">Dangote Refinery Listing Boosts NGX Capitalisation by ₦65.87 Trillion</a><div class="storymeta">NGX · 02 Dec 2026 <span class="evtag">Listed on the NGX</span></div></div><div class="story"><a class="hl" href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxNYXphQkluemgxQkZHM1Z5Tk1kVXJsb0otQmZ3MUQ0R00zVXp3UTdJSGd4cUFSZ0hfbHVqazF5N0I4XzlIY2x5YVBDTVlORy1tOU5RS3J5eU9hZVNNbmEzUXFpSTg2Y05Dank1NjUyQzVwb0xXbG1iUzBzNGE2c0lrU1dKbDZCa3RoLUVsY3FIeGlBOFJBRlBPRUVGS3VsN3JNdFBIaGhxZFJXZThIdnE5Q3JZQTRHdThXdDdNbHR0STNOWVhXZTB5ZHFWeHExdkwycUNF?oc=5" target="_blank" rel="noopener">Dangote Refinery runs at 107% capacity as petrol receipts rise 14% – NMDPRA</a><div class="storymeta">Premium Times Nigeria · 16 Dec 2026 <span class="evtag">Capacity / project development reported</span></div></div><div class="story"><a class="hl" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1LZUxJaEMxQVlGN0QxMmRrblJsRlhBdEZKOFZmbm0yeXlkaktIakZtcjA4UHB3YlRCa3ZLbFM0Q2thYTRKazVCN2NmVjNwalVxZVdkUXFGNlVGWVhsY08xTS1YUWc4dzZTSDBXSWh1VmpEWTFpdmY5WmxtQl9fOWs?oc=5" target="_blank" rel="noopener">Otedola Acquires Fresh N12.63bn First HoldCo Shares</a><div class="storymeta">LEADERSHIP Newspapers · 31 Dec 2026 <span class="evtag">Acquisition / stake transaction announced</span></div></div><div class="story"><a class="hl" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdDVpYWpCc24zMVJPY1FsR0Ytd2d5cGZadDRiWGlYdGRJdnN2T3dKV2tjWGljTG81Y0pfbEVGdlJ1V2VuWktONmwwUEd1TUpmcVdEemN0WElHMTZPeFJTOHdvaG5VTUhxRFJWaUZtUGdXbjd5VTY0bTg4Q0VIdGNKaHd5M3h4NjVCRWNDWnQwQnFiRzBHS2hKRWVyN2cyWkt3NEdVeUNxQ2NtZG1lOEJuZ1dvTWJWUmxKQ0VxdTBLMGNLRWM?oc=5" target="_blank" rel="noopener">First HoldCo 9M 2026 Profit After Tax Rises 65.11% as Fees Jump and Net Interest Income Falls</a><div class="storymeta">Proshare · 27 Dec 2026 <span class="evtag">Nine-month results published</span></div></div></div>
 <div class="lbl">How grading works</div><div class="rulenums" style="display:flex;gap:14px;margin-top:10px"><span style="font-weight:700;color:var(--accent)">1</span><p style="margin:0;font-size:15px">A score is today&#x27;s conditions — not a prediction.</p></div><div class="rulenums" style="display:flex;gap:14px;margin-top:10px"><span style="font-weight:700;color:var(--accent)">2</span><p style="margin:0;font-size:15px">Fourteen days later, the price is checked in public.</p></div><div class="rulenums" style="display:flex;gap:14px;margin-top:10px"><span style="font-weight:700;color:var(--accent)">3</span><p style="margin:0;font-size:15px">Up or not up, the grade cannot be edited.</p></div><div class="rulenums" style="display:flex;gap:14px;margin-top:10px"><span style="font-weight:700;color:var(--accent)">4</span><p style="margin:0;font-size:15px">Scores and method only — never buy, sell or hold.</p></div>
 <p class="small dim" style="margin:22px 0 0">Scores are from the latest full run, on prices of 31 Dec 2026 — the last trading day. A score is out of 100. It reads the conditions around the share today — its sector, oil, the naira, the wider market, and the share&#x27;s own price path. Higher means conditions are stronger. It is not a grade of the company, and it is not a prediction.</p>
-<div id="request" style="margin-top:8px">
+<div id="request" style="margin-top:8px;scroll-margin-top:84px">
 <div class="lbl">Can't find a company? Ask for it</div>
 <p class="dim" style="font-size:14.5px;line-height:1.55">Every company the feed carries is on the board above. If a name is missing, ask here — requests are counted, and the names people ask for most are first in line when the board grows. Nothing else is collected. Asking is not a score and not a grade.</p>
 <form id="reqform">
@@ -538,7 +538,13 @@ function askFor(s){
   try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
   showBoard();
   document.getElementById('req_ticker').value = s;
-  requestAnimationFrame(function(){ document.getElementById('request').scrollIntoView(); });
+  /* Do not rely on rAF alone: desktop live QA landed at the top when
+     the frame callback was throttled. The board redraw is synchronous,
+     so scroll now, then repeat after layout settles. */
+  var goRequest = function(){ document.getElementById('request').scrollIntoView({block:'start'}); };
+  goRequest();
+  requestAnimationFrame(goRequest);
+  setTimeout(goRequest, 120);
 }
 function filterBoard(){
   var q = normQ(document.getElementById('lookup2').value);
