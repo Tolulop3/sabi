@@ -543,6 +543,11 @@ select.tx-in{font-size:16px}
  function paye(){
    var gross=num('txGross','gross pay'),pension=num('txPension','pension'),rent=num('txRent','rent paid');
    if(badInput('txPayeOut',[gross,pension,rent]))return;
+   if(pension>gross){
+     document.getElementById('txPension').setAttribute('aria-invalid','true');
+     document.getElementById('txPayeOut').innerHTML='<p class="cr-meta" role="alert"><b>Pension cannot be more than gross pay.</b> Check both numbers: pension comes out of gross pay, so it cannot pass it. No estimate is shown until it is fixed.</p>';
+     return;
+   }
    var relief=Math.min(rent*0.20,500000);
    var chargeable=Math.max(0,gross-pension-relief);
    var r=pit(chargeable);
