@@ -128,10 +128,10 @@ function goSearch(){
 })();
 </script>
 <h1>Decode your credit report</h1>
-<p class="lede">Type the numbers from your free annual bureau report. This page explains what they mean, in plain words.</p>
+<p class="lede">Type the numbers from your free annual bureau report. This page explains what they mean, in plain words. Each bureau scores differently: CRC and FirstCentral publish a 300 to 850 scale, and CreditRegistry uses its own ranges, so read your number beside the band name printed on your own report.</p>
 <div class="promise">Nothing you type leaves this browser. Nothing is stored, nothing is sent, and no BVN is asked for.</div>
-<p class="meta">No report yet? Every Nigerian can get one free each year from a licensed credit bureau. Ask your bank for the bureau it reports to, or search for the CRC Credit Bureau free report.</p>
-</div><div><label>Your score <span>The headline number on the report, usually 300 to 900.</span></label>
+<p class="meta">No report yet? By law you can get one free credit report once a year from a credit bureau (Credit Reporting Act 2017, section 9). Ask your bank for the bureau it reports to, or search for the CRC Credit Bureau free report.</p>
+</div><div><label>Your score <span>The headline number on the report, on that bureau's own scale.</span></label>
 <input type="number" id="score" inputmode="numeric" placeholder="e.g. 742">
 <div class="err" id="scoreErr"></div>
 <label>Open accounts <span>Loans and cards the report shows as open.</span></label>
@@ -148,50 +148,44 @@ function goSearch(){
 <div class="err" id="oldestErr"></div>
 <button class="cta" id="go" type="button">Explain my numbers</button></div>
 <div id="out"></div>
-<p class="src">Explain only. This page reads the numbers you type from your own report and explains them in plain words. It does not pull your report, and nothing you type is stored or sent. The bands are a plain-words reading of the 300 to 900 scale; each bureau prints its own band names, so read this beside your report.</p></div>
+<p class="src">Explain only. This page reads the numbers you type from your own report and explains them in plain words. It does not pull your report, and nothing you type is stored or sent. There is no single Nigerian score scale: CRC and FirstCentral publish 300 to 850 and CreditRegistry uses its own ranges, and no bureau publishes the cut-offs behind its band names, so this page does not invent a band for your number. Read it beside the band printed on your report. Sources checked 31 Dec 2026: Credit Reporting Act 2017 sections 5, 9 and 13; CRC, FirstCentral and CreditRegistry product pages.</p></div>
 <div class="tail"><div class="faq"><div class="lbl">QUESTIONS PEOPLE ASK</div><details open><summary>What numbers do I type?</summary><p>The numbers from your free annual bureau report: your score, open accounts, defaults, enquiries in the last 12 months, and how long your oldest account has existed.</p></details><details><summary>Does anything I type leave this browser?</summary><p>Nothing you type leaves this browser. Nothing is stored, nothing is sent, and no BVN is asked for.</p></details><details><summary>No report yet?</summary><p>Every Nigerian can get one free each year from a licensed credit bureau. Ask your bank for the bureau it reports to, or search for the CRC Credit Bureau free report.</p></details><details><summary>Is this advice?</summary><p>No. Explain only: this page shows licence facts and published cost, with no recommendation either way.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What numbers do I type?", "acceptedAnswer": {"@type": "Answer", "text": "The numbers from your free annual bureau report: your score, open accounts, defaults, enquiries in the last 12 months, and how long your oldest account has existed."}}, {"@type": "Question", "name": "Does anything I type leave this browser?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing you type leaves this browser. Nothing is stored, nothing is sent, and no BVN is asked for."}}, {"@type": "Question", "name": "No report yet?", "acceptedAnswer": {"@type": "Answer", "text": "Every Nigerian can get one free each year from a licensed credit bureau. Ask your bank for the bureau it reports to, or search for the CRC Credit Bureau free report."}}, {"@type": "Question", "name": "Is this advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Explain only: this page shows licence facts and published cost, with no recommendation either way."}}]}</script><footer style="border-top:1px solid var(--line,#2a2a34);margin-top:40px;padding-top:22px;color:var(--faint,#6f6f7a);font-size:13px;line-height:1.6"><b style="color:var(--ink,#f4f2ea);font-size:16px">Sabi.</b> Nigeria stock and credit scores, graded in public, plus tax maths shown · Scores and method only. Not advice.<p style="margin:8px 0 0">Scores and method only — never advice. Prices from the official NGX price list and public market feeds, dated on every page.</p></footer></div><script>
 var $=function(id){return document.getElementById(id)};
-function band(s){return s>=725?['Good','Lenders reading this band see a borrower who has repaid reliably.']:
- s>=660?['Fair','Lenders see some risk here; terms offered in this band are usually tighter.']:
- s>=560?['Poor','Lenders see real risk in this band; approvals are harder and cost more.']:
- ['Very poor','Lenders see high risk in this band; the record below explains why.'];}
-function factor(name,value,pct,colour){
- return '<div class="factor"><span>'+name+'</span><b>'+value+'</b></div>'
-  +'<div class="fbar"><div style="width:'+pct+'%;background:'+colour+'"></div></div>';}
+function factor(name,value){
+ return '<div class="factor"><span>'+name+'</span><b>'+value+'</b></div>';}
 function decode(){
  var s=parseInt($('score').value,10),a=parseInt($('accounts').value,10),
  d=parseInt($('defaults').value,10),e=parseInt($('enquiries').value,10),
  o=parseInt($('oldest').value,10);
  ['score','accounts','defaults','enquiries','oldest'].forEach(function(k){$(k+'Err').textContent='';});
  var bad=false;
- if(isNaN(s)||s<300||s>900){$('scoreErr').textContent='A bureau score is 300-900, check your report.';bad=true;}
+ if(isNaN(s)||s<0||s>999||String($('score').value).indexOf('.')>=0){$('scoreErr').textContent='Enter the whole score number printed on your report, on that bureau scale.';bad=true;}
  [['accounts',a,'Open accounts'],['defaults',d,'Defaults'],['enquiries',e,'Enquiries'],['oldest',o,'Oldest account years']].forEach(function(x){
-  if(!isNaN(x[1])&&x[1]<0){$(x[0]+'Err').textContent=x[2]+' cannot be below zero, check your report.';bad=true;}});
+  if(!isNaN(x[1])&&(x[1]<0||String($(x[0]).value).indexOf('.')>=0)){$(x[0]+'Err').textContent=x[2]+' must be a whole number, zero or more, check your report.';bad=true;}});
+ [['accounts',a,100,'Open accounts'],['defaults',d,100,'Defaults'],['enquiries',e,200,'Enquiries'],['oldest',o,80,'Oldest account years']].forEach(function(x){
+  if(!isNaN(x[1])&&x[1]>x[2]){$(x[0]+'Err').textContent=x[3]+' looks too high, check your report.';bad=true;}});
  if(bad){$('out').innerHTML='';return;}
- var b=band(s);
  var line=function(t,x){return '<div class="card"><b>'+t+'</b><p class="meta">'+x+'</p></div>';};
  $('out').innerHTML='<div class="lbl">YOUR NUMBERS, EXPLAINED</div>'
   +'<button class="cta" id="reveal" type="button">Tap to reveal your explained numbers</button>'
   +'<div id="explained" class="blurred">'
-  +'<div class="card"><div class="gauge"><b>'+s+'</b> <span>/ 900 · '+b[0]+' band</span></div>'
-  +'<div class="bandbar"><div style="background:#f0645a"></div><div style="background:#e08a3c"></div>'
-  +'<div style="background:#fdbf68"></div><div style="background:#34c77b;flex:1.6"></div></div>'
-  +factor('Defaults',isNaN(d)?'Not entered':(d===0?'None':d),isNaN(d)?10:(d===0?100:25),isNaN(d)?'#a3a3ad':(d===0?'#34c77b':'#f0645a'))
-  +factor('Open accounts',isNaN(a)?'Not entered':a,isNaN(a)?10:Math.max(10,100-a*10),'#fdbf68')
-  +factor('Enquiries, 12 months',isNaN(e)?'Not entered':e,isNaN(e)?10:Math.max(10,100-e*10),'#34c77b')
-  +factor('Oldest account',isNaN(o)?'Not entered':o+' years',isNaN(o)?10:Math.min(100,o*10),'#fdbf68')
-  +'<p class="meta">'+b[1]+'</p></div>'
+  +'<div class="card"><div class="gauge"><b>'+s+'</b> <span>on your bureau scale</span></div>'
+  +factor('Defaults',isNaN(d)?'Not entered':(d===0?'None':d))
+  +factor('Open accounts',isNaN(a)?'Not entered':a)
+  +factor('Enquiries, 12 months',isNaN(e)?'Not entered':e)
+  +factor('Oldest account',isNaN(o)?'Not entered':o+' years')
+  +'<p class="meta">Bureaus score on different scales and do not publish the cut-offs behind their band names, so no band is invented here. The band printed on your report is the one lenders reading that bureau will see.</p></div>'
   +line('Open accounts',isNaN(a)?'Not entered. This count shows lenders how much you already owe across loans and cards.':
     a+' open. Lenders read this beside your income: many open accounts can look stretched even when payments are on time.')
   +line('Defaults',isNaN(d)?'Not entered. A default is the single heaviest mark most lenders weigh.':
     d===0?'None. No defaulted account is the strongest line a report can carry.':
-    d+' on record. Lenders weigh defaults heavily; each one stays visible for years from its date.')
+    d+' on record. Lenders weigh defaults heavily. Bureaus must keep credit information for at least 6 years, then archive it for 10 more, so paying a default off does not erase it and no fall-off date is promised.')
   +line('Enquiries',isNaN(e)?'Not entered. Each enquiry is a lender checking you before a decision.':
     e+' in 12 months. A cluster of enquiries in a short window reads as credit-hungry; spaced-out checks read as normal.')
   +line('Oldest account',isNaN(o)?'Not entered. Longer history gives lenders more evidence to read.':
     o+' years. Longer history usually reads as more evidence of repayment behaviour.')
-  +line('If a line is wrong','You can dispute any entry with the bureau that printed it. The bureau must investigate within 10 working days of your dispute. Keep the report copy you typed from; it is your evidence.')
-  +line('Your next free report','One free report every 12 months by law. If this report is dated today, the next free one opens 12 months from its date; extra reports in between carry a bureau fee.')
+  +line('If a line is wrong','Contest it in writing with the bureau or the lender that supplied it, within 15 working days of receiving the report. They must investigate and tell you the outcome within 10 working days, and the record is marked under dispute meanwhile. If it is not resolved, it goes to the Central Bank. Keep the report copy you typed from; it is your evidence.')
+  +line('Your next free report','By law, one free credit report once a year from a credit bureau. Extra reports in between carry a bureau fee.')
   +'</div>';
  $('reveal').onclick=function(){
   $('explained').classList.remove('blurred');
