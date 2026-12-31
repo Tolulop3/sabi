@@ -454,14 +454,19 @@ select.tx-in{font-size:16px}
 
 <div class="lbl">Shares and dividends: decoder</div>
 <div class="cr-card">
-<p class="cr-meta">Dividends: 10% is withheld at source for most resident individuals, and that is normally the final tax on them. Share gains: exempt when sale proceeds are under ₦150 million <b>and</b> gains are ₦10 million or less in 12 months. Test your numbers:</p>
+<p class="cr-meta">For an <b>individual</b>, there is no flat capital-gains rate from 1 Jan 2026: a chargeable share gain is added to other chargeable income and taxed through the personal bands above (0% to 25%). The 30% rate in some reports is the company rate, not a flat individual rate. Dividends: 10% is withheld at source for most resident individuals, and that is normally the final tax on them.</p>
+<p class="cr-meta">Nigerian-company share gains are exempt only when <b>both</b> tests pass in any 12 consecutive months: aggregate sale proceeds are <b>under ₦150 million</b> and the chargeable gain is <b>₦10 million or less</b>. It is not a tax-free first ₦10 million: fail either test and the exemption does not apply. Test your numbers:</p>
 <div class="tx-grid">
 <label>Dividends received (₦)<input class="tx-in" id="txDiv" type="text" inputmode="numeric" value="100,000"></label>
-<label>Share sale proceeds, 12 months (₦)<input class="tx-in" id="txProceeds" type="text" inputmode="numeric" value="2,000,000"></label>
-<label>Gain on those sales (₦)<input class="tx-in" id="txGain" type="text" inputmode="numeric" value="400,000"></label>
+<label>Aggregate share sale proceeds, 12 consecutive months (₦)<input class="tx-in" id="txProceeds" type="text" inputmode="numeric" value="2,000,000"></label>
+<label>Chargeable gain on those sales (₦)<input class="tx-in" id="txGain" type="text" inputmode="numeric" value="400,000"></label>
+<label>Other chargeable income in the year (₦)<input class="tx-in" id="txOtherIncome" type="text" inputmode="numeric" value="0"></label>
 </div>
 <div class="tx-out" id="txInvOut"></div>
-<p class="cr-src">Keep contract notes and dividend warrants as records. Reinvestment relief exists in the Act; its detail is still unsettled in guidance we can read, so this page does not estimate it. Checked 30 Dec 2026.</p>
+<p class="cr-meta"><b>Worked examples, estimate only.</b> Below both tests: proceeds ₦20 million and gain ₦2 million in 12 consecutive months is exempt. Above the proceeds test: proceeds ₦160 million and gain ₦12 million is not exempt; with no other chargeable income, the bands give ₦0 on the first ₦800,000, ₦330,000 at 15%, and ₦1,620,000 at 18%, an estimated ₦1,950,000. With other income, this decoder estimates only the extra band tax from adding the gain.</p>
+<p class="cr-meta"><b>Shares held before 2026: reset announced, not settled here.</b> Policy reports say the cost base would reset to the higher of actual acquisition cost or market value at 31 Dec 2025. Example: bought for ₦1 million, worth ₦4 million at 31 Dec 2025, later sold for ₦5 million; on that announced reset the gain would be ₦1 million, not ₦4 million. The reset wording was not found in the Act text or NRS guidance checked for this page, so keep both the original cost record and the 31 Dec 2025 value and do not treat the reset as settled. Our price history has a 31 Dec 2025 close for only some names, so it cannot supply that value for every stock.</p>
+<p class="cr-meta"><b>Losses and matching method: unsettled detail.</b> Reports say capital losses can be offset, and the Act allows a loss on disposal of a chargeable asset in the individual computation, but exactly how a share loss offsets a share gain, and whether it changes the ₦10 million exemption test, is not spelt out in the guidance checked. Example only: a ₦12 million gain and a ₦3 million loss would be ₦9 million net if offset applies that way; this page does not use that net figure to declare an exemption. Whether fungible shares are matched first-in, first-out or by another recognised method is also unsettled in the guidance checked.</p>
+<p class="cr-src">Keep contract notes, original cost records, 31 Dec 2025 values and dividend warrants. Reinvestment relief is in section 34: proceeds reinvested in Nigerian-company shares within the same year of assessment can be exempt, with tax accruing proportionately on the part not reinvested; this decoder does not estimate that relief. Rules checked 30 Dec 2026 against Nigeria Tax Act 2025 section 34 and NRS guidance. Estimate, not tax advice.</p>
 </div>
 
 <div class="lbl">Small business: checker</div>
@@ -526,15 +531,17 @@ select.tx-in{font-size:16px}
      +'<p class="cr-meta">Effective rate on gross pay: '+(gross>0?(r.tax/gross*100).toFixed(1):'0.0')+'%. Estimate only.</p>';
  }
  function investor(){
-   var div=num('txDiv'),proc=num('txProceeds'),gain=num('txGain');
+   var div=num('txDiv'),proc=num('txProceeds'),gain=num('txGain'),other=num('txOtherIncome');
    var exempt=(proc<150000000 && gain<=10000000);
+   var extra=Math.max(0,pit(other+gain).tax-pit(other).tax);
    document.getElementById('txInvOut').innerHTML=
      '<div class="tx-row"><span>Dividend withholding at 10%</span><b>'+money(div*0.10)+'</b></div>'
      +'<div class="tx-row"><span>Dividend after withholding</span><b>'+money(div*0.90)+'</b></div>'
      +'<p class="cr-meta">'+(exempt
-       ?'Share gains: <b>exempt on these numbers</b>, because proceeds are under ₦150 million and gains are ₦10 million or less in 12 months.'
-       :'Share gains: <b>not exempt on these numbers</b>. '+(proc>=150000000?'Proceeds reach ₦150 million. ':'')+(gain>10000000?'Gains pass ₦10 million in 12 months. ':'')+'The personal bands can then apply to the gain; get the exact position confirmed before filing.')
-     +'</p>';
+       ?'Share gains: <b>exempt on these numbers</b>, because aggregate proceeds are under ₦150 million and the chargeable gain is ₦10 million or less in 12 consecutive months.'
+       :'Share gains: <b>not exempt on these numbers</b>. '+(proc>=150000000?'Aggregate proceeds reach ₦150 million. ':'')+(gain>10000000?'The chargeable gain passes ₦10 million. ':'')+'For an individual, the gain is added to other chargeable income and taxed through the personal bands, not at a flat rate.')
+     +'</p>'
+     +(exempt?'':'<div class="tx-row"><span>Estimated extra tax from adding this gain to other chargeable income</span><b>'+money(extra)+'</b></div><p class="cr-meta">Estimate only, before any reinvestment relief, loss treatment or other relief. Confirm before filing.</p>');
  }
  function biz(){
    var turn=num('txTurn'),assets=num('txAssets'),prof=document.getElementById('txProf').value==='yes';
@@ -559,7 +566,7 @@ select.tx-in{font-size:16px}
    }).join('');
  }
  ['txGross','txPension','txRent'].forEach(function(id){document.getElementById(id).addEventListener('input',paye);});
- ['txDiv','txProceeds','txGain'].forEach(function(id){document.getElementById(id).addEventListener('input',investor);});
+ ['txDiv','txProceeds','txGain','txOtherIncome'].forEach(function(id){document.getElementById(id).addEventListener('input',investor);});
  ['txTurn','txAssets','txProf'].forEach(function(id){document.getElementById(id).addEventListener('input',biz);document.getElementById(id).addEventListener('change',biz);});
  document.getElementById('txWho').addEventListener('change',showDates);
  paye();investor();biz();showDates();
