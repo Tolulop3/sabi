@@ -23,9 +23,9 @@
    existing component re-themes from one place. */
 :root{--font:'Inter',-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
 html[data-theme="black"]{--bg:#0b0b0e;--surface:#141419;--ink:#f4f2ea;--dim:#a3a3ad;--faint:#6e6e78;
---line:#26262e;--up:#34c77b;--down:#f0645a;--accent:#fdbf68;--accent-ink:#14100a;--chart:#e8e4d8}
+--line:#26262e;--up:#34c77b;--down:#f0645a;--accent:#fdbf68;--accent-ink:#14100a;--chart:#e8e4d8;--leg-stocks:#57c785;--leg-credit:#fdbf68;--leg-tax:#7fb2ff;--leg-record:#f4f2ea}
 html[data-theme="light"]{--bg:#faf8f3;--surface:#ffffff;--ink:#17171c;--dim:#5c5c66;--faint:#8a8a94;
---line:#e6e2d8;--up:#12805c;--down:#d92d20;--accent:#b07414;--accent-ink:#ffffff;--chart:#26262e}
+--line:#e6e2d8;--up:#12805c;--down:#d92d20;--accent:#b07414;--accent-ink:#ffffff;--chart:#26262e;--leg-stocks:#12805c;--leg-credit:#b07414;--leg-tax:#2f6fed;--leg-record:#17171c}
 :root{--ground:var(--bg);--panel:var(--surface);--panel2:var(--surface);--hair:var(--line);
 --cream:var(--ink);--mint:var(--ink);--amber:var(--accent);--rose:var(--down);--green:var(--up);
 --upbg:transparent;--downbg:transparent;--amberbg:transparent;--flatbg:transparent}
@@ -56,6 +56,19 @@ padding:12px 0;border-bottom:1px solid var(--line);background:var(--bg)}
 nav.main{margin:0 auto;display:flex;gap:18px;flex-wrap:nowrap;white-space:nowrap;flex:none}
 nav.main a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 0}
 nav.main a:hover{color:var(--ink)}
+/* Leg nav (Dec 30): Stocks/Credit/Tax/Record, one
+   colour per leg on one black system; watchlist/rules live inside legs */
+body[data-leg=stocks]{--leg:var(--leg-stocks)}body[data-leg=credit]{--leg:var(--leg-credit)}
+body[data-leg=tax]{--leg:var(--leg-tax)}body[data-leg=record]{--leg:var(--leg-record)}
+.legdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.legdot.stocks{background:var(--leg-stocks)}.legdot.credit{background:var(--leg-credit)}.legdot.tax{background:var(--leg-tax)}
+nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--leg,var(--accent))}
+.legsub{display:flex;gap:18px;flex-wrap:wrap;padding:10px 0 0;font-size:13.5px}
+.legsub a{color:var(--dim);text-decoration:none;font-weight:600;padding:4px 0}
+.legsub a:hover{color:var(--ink)}
+.legsub a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--leg,var(--accent))}
+.footlinks{margin-top:10px;font-size:13.5px}.footlinks a{color:var(--dim);text-decoration:none;font-weight:600;margin-right:16px}
+.footlinks a:hover{color:var(--ink)}
 .boardline{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;padding:12px 0 2px}
 .descriptor{color:var(--dim);font-size:13.5px;white-space:nowrap}
 .pagesub{color:var(--faint);font-size:13px;text-align:right}
@@ -339,8 +352,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
  header.top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:10px 0 12px}
  .logo{grid-row:1;grid-column:1}
  .themebtn{grid-row:1;grid-column:2}
- nav.main{grid-row:2;grid-column:1/3;margin:0;gap:6px;overflow-x:auto;scrollbar-width:none}
- nav.main a{font-size:11.5px}
+ nav.main{grid-row:2;grid-column:1/3;margin:0;gap:16px;overflow-x:auto;scrollbar-width:none}
+ nav.main a{font-size:13.5px}
  nav.main::-webkit-scrollbar{display:none}
  nav.main a{padding:8px 0}
  .searchwrap{grid-row:3;grid-column:1/3;flex:none;width:100%;min-width:0}
@@ -356,22 +369,23 @@ footer{border-top:1px solid var(--line);margin-top:40px}
  .whatstrip{flex-direction:column;gap:4px}
  .step{flex-wrap:wrap}.step .t{min-width:0}
 }
-</style></head><body data-view="tax"><div class="wrap">
+</style></head><body data-view="tax" data-leg="tax"><div class="wrap">
 <header class="top">
 <a class="logo" href="index.html">Sabi<span>.</span></a>
-<nav class="main"><a href="index.html">The board</a><a href="credit.html">Credit</a><a href="tax.html">Tax</a><a href="ledger.html">Our record</a><a href="watchlist.html">Watchlist</a><a href="rules.html">Grading rules</a></nav>
+<nav class="main"><a href="index.html"><span class="legdot stocks"></span>Stocks</a><a href="credit.html"><span class="legdot credit"></span>Credit</a><a href="tax.html" class="on" aria-current="page"><span class="legdot tax"></span>Tax</a><a href="ledger.html">Record</a></nav>
 <div class="searchwrap"><div class="searchrow"><span class="faint" style="font-size:18px">⌕</span>
 <input type="text" id="lk-head" placeholder="Search a stock or loan app" aria-label="Search a stock or loan app" autocomplete="off">
 <button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
 <div class="sugg" id="sugg-head" style="display:none"></div>
-<p class="nomatch" id="nomatch-head" style="display:none">Not covered yet — Sabi tracks 147 companies and 26 loan apps, and this name has been noted. Check the spelling, or tap The board above.</p></div>
+<p class="nomatch" id="nomatch-head" style="display:none">Not covered yet — Sabi tracks 147 companies and 26 loan apps, and this name has been noted. Check the spelling, or tap Stocks above.</p></div>
 <button type="button" class="themebtn" id="themeBtn" onclick="toggleTheme()" aria-label="Switch to light theme" title="Switch to light theme"><svg class="ico-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
 </header>
+<nav class="legsub" aria-label="In this section"><a href="tax.html#paye">Pay as you earn</a><a href="tax.html#shares">Shares and dividends</a><a href="tax.html#business">Small business</a><a href="tax.html#deadlines">Deadlines</a></nav>
 
 
 <style>
 .cr-h1{font-size:38px;letter-spacing:-.02em;line-height:1.12;margin:26px 0 8px}
-.cr-h1 span{color:var(--accent)}
+.cr-h1 span{color:var(--leg,var(--accent))}
 .cr-lede{color:var(--dim);font-size:16px;line-height:1.55;margin:0}
 .cr-doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 @media(max-width:560px){.cr-doors{grid-template-columns:1fr}}
@@ -427,7 +441,7 @@ a.cr-card{display:block;text-decoration:none;color:var(--ink)}
 
 <style>
 .tx-in{width:100%;box-sizing:border-box;font-size:20px;font-weight:700;background:none;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;margin-top:6px;font-variant-numeric:tabular-nums}
-.tx-in:focus{outline:none;border-color:var(--accent)}
+.tx-in:focus{outline:none;border-color:var(--leg,var(--accent))}
 .tx-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.tx-grid{grid-template-columns:1fr}}
 .tx-out{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:15px;line-height:1.65}
@@ -440,7 +454,7 @@ select.tx-in{font-size:16px}
 <p class="cr-lede">Nigeria's new tax rules in plain words: what you would pay, what is exempt, and when it is due. Free, estimate only, checked 30 Dec 2026.</p>
 <div class="cr-promise"><b>Nothing you type leaves this browser.</b> Nothing is stored, nothing is sent, and no BVN or Tax ID is asked for. This page explains and estimates; it does not file anything and it is not tax advice.</div>
 
-<div class="lbl">Pay as you earn: estimate</div>
+<div class="lbl" id="paye">Pay as you earn: estimate</div>
 <div class="cr-card">
 <p class="cr-meta">The first ₦800,000 of chargeable income in a year is taxed at 0%, then 15%, 18%, 21%, 23% and 25% as income rises. Chargeable income is not gross salary: pension and rent relief (20% of rent paid, capped at ₦500,000 a year) come off first.</p>
 <div class="tx-grid">
@@ -452,7 +466,7 @@ select.tx-in{font-size:16px}
 <p class="cr-src">Rules: Nigeria Tax Act 2025, personal bands and rent relief, checked 30 Dec 2026. Other deductions can apply. Confirm with your state tax office or an accredited tax agent.</p>
 </div>
 
-<div class="lbl">Shares and dividends: decoder</div>
+<div class="lbl" id="shares">Shares and dividends: decoder</div>
 <div class="cr-card">
 <p class="cr-meta">For an <b>individual</b>, there is no flat capital-gains rate from 1 Jan 2026: a chargeable share gain is added to other chargeable income and taxed through the personal bands above (0% to 25%). The 30% rate in some reports is the company rate, not a flat individual rate. Dividends: 10% is withheld at source for most resident individuals, and that is normally the final tax on them.</p>
 <p class="cr-meta">Nigerian-company share gains are exempt only when <b>both</b> tests pass in any 12 consecutive months: aggregate sale proceeds are <b>under ₦150 million</b> and the chargeable gain is <b>₦10 million or less</b>. It is not a tax-free first ₦10 million: fail either test and the exemption does not apply. Test your numbers:</p>
@@ -469,7 +483,7 @@ select.tx-in{font-size:16px}
 <p class="cr-src">Keep contract notes, original cost records, 31 Dec 2025 values and dividend warrants. Reinvestment relief is in section 34: proceeds reinvested in Nigerian-company shares within the same year of assessment can be exempt, with tax accruing proportionately on the part not reinvested; this decoder does not estimate that relief. Rules checked 30 Dec 2026 against Nigeria Tax Act 2025 section 34 and NRS guidance. Estimate, not tax advice.</p>
 </div>
 
-<div class="lbl">Small business: checker</div>
+<div class="lbl" id="business">Small business: checker</div>
 <div class="cr-card">
 <p class="cr-meta">Small companies pay 0% company tax; others pay 30% plus a 4% development levy. The turnover line is disputed in published readings, so both are shown and neither is picked for you.</p>
 <div class="tx-grid">
@@ -481,7 +495,7 @@ select.tx-in{font-size:16px}
 <p class="cr-src">VAT is 7.5%. Small businesses at or under ₦100 million turnover are exempt from charging and filing VAT in the readings checked. Even at 0% company tax, a return is still filed. Checked 30 Dec 2026.</p>
 </div>
 
-<div class="lbl">Deadlines: who are you?</div>
+<div class="lbl" id="deadlines">Deadlines: who are you?</div>
 <div class="cr-card">
 <label>Show dates for<select class="tx-in" id="txWho">
 <option value="employee">Employee</option>
@@ -576,6 +590,7 @@ select.tx-in{font-size:16px}
 </div>
 <footer><div class="footin">
 <span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock, credit and tax, graded in public · Scores and method only. Not advice.</span>
+<p class="footlinks"><a href="index.html">Stocks</a><a href="credit.html">Credit</a><a href="tax.html">Tax</a><a href="ledger.html">Record</a><a href="watchlist.html">Watchlist</a><a href="rules.html">Grading rules</a></p>
 <p class="dim" style="font-size:13.5px;margin:8px 0 0">Scores and method only — never advice. Prices from the official NGX price list and public market feeds, dated on every page.</p>
 </div></footer>
 <div id="hover" role="tooltip"></div>
