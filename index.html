@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="black">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sabi — check before you put money down</title>
@@ -8,7 +8,7 @@
 <meta property="og:description" content="Stock scores, loan-app checks and tax maths for Nigeria. Every number dated, every call checked in public.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tolulop3.github.io/sabi/">
-<meta property="og:image" content="https://tolulop3.github.io/sabi/og.png">
+<meta property="og:image" content="https://tolulop3.github.io/sabi/og/home.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tolulop3.github.io/sabi/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -21,16 +21,17 @@ try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')documen
 @font-face{font-family:'Inter';src:url('fonts/Inter-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'Fraunces';src:url('fonts/Fraunces-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
 
-/* ---- Theme: Sabi premium (ink navy + gold). Light by default; dark when the visitor picks it. ---- */
+/* ---- Theme: dark by default, same palette as Stocks/Credit/Tax
+   (black + amber); light when the visitor picks it. ---- */
 :root{--font:'Inter',-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--serif:'Fraunces',Georgia,'Times New Roman',serif}
 :root,[data-theme="light"]{--bg:#F7F4EE;--surface:#FFFFFF;--ink:#14171C;--dim:#5A606B;--faint:#767C87;--line:#E7E1D6;
 --up:#15803D;--down:#B42318;--gold:#C9A24B;--accent:#7A5B17;--navy:#0E1A2B;
 --btn:#0E1A2B;--btn-ink:#F5F1E8;--feature:#0E1A2B;--feature-ink:#F5F1E8;--feature-dim:rgba(245,241,232,.78);--feature-line:transparent;
 --chip:#F2EEE6;--leg-stocks:#12805c;--leg-credit:#b07414;--leg-tax:#2f6fed;--map:rgba(14,26,43,.035);--map-line:rgba(14,26,43,.18);--shadow:rgba(14,26,43,.08);--pop-up:#86EFAC;--pop-down:#FCA5A5}
-[data-theme="black"]{--bg:#0A111D;--surface:#111B2C;--ink:#F3EFE6;--dim:#A6ADBA;--faint:#8A93A3;--line:#22314A;
---up:#4ADE80;--down:#F87171;--gold:#C9A24B;--accent:#C9A24B;--navy:#16253D;
---btn:#C9A24B;--btn-ink:#14171C;--feature:#16253D;--feature-ink:#F5F1E8;--feature-dim:rgba(245,241,232,.78);--feature-line:rgba(255,255,255,.08);
---chip:rgba(255,255,255,.06);--leg-stocks:#57c785;--leg-credit:#fdbf68;--leg-tax:#7fb2ff;--map:rgba(201,162,75,.05);--map-line:rgba(201,162,75,.28);--shadow:rgba(0,0,0,.35);--pop-up:#86EFAC;--pop-down:#FCA5A5}
+[data-theme="black"]{--bg:#0b0b0e;--surface:#141419;--ink:#f4f2ea;--dim:#a3a3ad;--faint:#6e6e78;--line:#26262e;
+--up:#34c77b;--down:#f0645a;--gold:#fdbf68;--accent:#fdbf68;--navy:#141419;
+--btn:#fdbf68;--btn-ink:#14100a;--feature:#141419;--feature-ink:#f4f2ea;--feature-dim:rgba(244,242,234,.78);--feature-line:#26262e;
+--chip:rgba(255,255,255,.06);--leg-stocks:#57c785;--leg-credit:#fdbf68;--leg-tax:#7fb2ff;--map:rgba(253,191,104,.05);--map-line:rgba(253,191,104,.28);--shadow:rgba(0,0,0,.35);--pop-up:#86EFAC;--pop-down:#FCA5A5}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;transition:background .25s,color .25s}
@@ -159,7 +160,11 @@ nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .trust b{font-size:16px;font-weight:600}
 .trust p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--dim)}
 footer{margin:48px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
-footer a{color:var(--dim)}
+footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4px}
+.herolinks a{min-height:44px;display:inline-flex;align-items:center}
+.recordcard a{display:inline-flex;align-items:center;min-height:44px}
+.quizscore{margin:10px 0 0;font-size:13.5px;color:var(--dim)}
+.mstatus{margin:10px 0 0;font-size:13px;color:var(--faint)}
 
 /* ---- Motion: quiet, once, and off for Reduce Motion ---- */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
@@ -188,7 +193,7 @@ footer a{color:var(--dim)}
  .trust{grid-template-columns:1fr;gap:20px}
 }
 </style>
-</head>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0e"></head>
 <body>
 <div class="wrap">
 
@@ -209,6 +214,7 @@ footer a{color:var(--dim)}
 <button type="button" class="searchbtn" id="searchGo">Search</button></div>
 <div class="sugg" id="sugg-head" style="display:none" role="listbox"></div>
 <p class="nomatch" id="nomatch-head" style="display:none">Not covered yet — Sabi tracks 147 companies and 26 loan apps, and this name has been noted. Check the spelling, or tap Stocks above.</p></div>
+    <p class="mstatus" data-f="mstatus" data-feed-date="2026-12-31">Data as of 31 Dec 2026 · Market closed 1 Jan 2027 (holiday) · Next update after the next trading day.</p>
     <p class="herolinks"><a href="board.html">See today’s board</a> · <a href="rules.html">How it works</a></p>
   </div>
 
@@ -226,8 +232,8 @@ footer a{color:var(--dim)}
       </svg>
       <a class="doorcard feature rise" href="board.html" style="top:18px;animation-delay:.5s">
         <span class="k"><span class="legdot stocks"></span>Stocks</span>
-        <p class="t"><span data-f="scored">109</span> NGX names scored today</p>
-        <p class="s"><b class="up" data-f="up">38</b> up · <b class="down" data-f="down">22</b> down · <span data-f="flat">87</span> unchanged</p>
+        <p class="t"><span data-f="scored">109</span> of <span data-f="tracked">147</span> scored today</p>
+        <p class="s">All <span data-f="tracked">147</span>: <b class="up" data-f="up">38</b> up · <b class="down" data-f="down">22</b> down · <span data-f="flat">87</span> flat</p>
       </a>
       <a class="doorcard rise" href="credit.html" style="top:186px;animation-delay:.7s">
         <span class="k"><span class="legdot credit"></span>Credit</span>
@@ -243,7 +249,7 @@ footer a{color:var(--dim)}
   </div>
 
   <div class="doors" style="width:100%">
-    <a class="doorcard feature" href="board.html"><span class="k"><span class="legdot stocks"></span>Stocks</span><p class="t"><span data-f="scored">109</span> NGX names scored today</p><p class="s"><b class="up" data-f="up">38</b> up · <b class="down" data-f="down">22</b> down · <span data-f="flat">87</span> unchanged</p></a>
+    <a class="doorcard feature" href="board.html"><span class="k"><span class="legdot stocks"></span>Stocks</span><p class="t"><span data-f="scored">109</span> of <span data-f="tracked">147</span> scored today</p><p class="s">All <span data-f="tracked">147</span>: <b class="up" data-f="up">38</b> up · <b class="down" data-f="down">22</b> down · <span data-f="flat">87</span> flat</p></a>
     <a class="doorcard" href="credit.html"><span class="k"><span class="legdot credit"></span>Credit</span><p class="t">Is that loan app licensed, and what will it really cost?</p><p class="s">26 apps against the FCCPC register · loan cost calculator · credit report decoder</p></a>
     <a class="doorcard" href="tax.html"><span class="k"><span class="legdot tax"></span>Tax</span><p class="t">Work out your tax under the 2025 Act</p><p class="s">Salary (PAYE) · shares &amp; dividends · small business · deadlines. Nothing you type leaves your device.</p></a>
   </div>
@@ -252,16 +258,17 @@ footer a{color:var(--dim)}
 <section class="lesson rise" aria-labelledby="lessonTitle">
   <div class="lesson-top">
     <p class="eyebrow">Today’s lesson</p>
-    <span class="ltag"><span class="legdot stocks"></span>Stocks · 1 min · from today’s filings</span>
+    <span class="ltag"><span class="legdot credit"></span>Credit · 1 min · register checked 31 Dec 2026</span>
   </div>
-  <h2 class="serif" id="lessonTitle"><a href="lessons.html#oando-rights-who-gets-new-shares" style="text-decoration:none">Oando’s rights issue: who actually gets the new shares?</a></h2>
-  <p class="body">Oando is offering new shares at ₦50 each, one for every two you hold. Only holders on the register at the qualification date (13 Feb 2026) are entitled. Acceptance closes 15 Jan 2027, and the rights trade on their own as OAON until 12 Jan.</p>
-  <div class="quiz" id="quiz" data-answer="no">
-    <p>Quick check: if you buy Oando shares today, do you get the rights?</p>
+  <h2 class="serif" id="lessonTitle"><a href="lessons.html#conditional-is-not-full-approval" style="text-decoration:none">“Conditional” is not full approval</a></h2>
+  <p class="body">On the FCCPC register, conditional means a loan app is registered on conditions. It is not the same as full approval, and it can be withdrawn. Two of the 26 apps Sabi tracks sat on the conditional list when the register was checked on 31 Dec 2026.</p>
+  
+  <div class="quiz" id="quiz" data-answer="no" data-slug="conditional-is-not-full-approval">
+    <p>Quick check: if a loan app is on the conditional list, is it fully approved?</p>
     <button type="button" data-v="no" aria-pressed="false">No</button><button type="button" data-v="yes" aria-pressed="false">Yes</button>
     <p class="verdict" id="verdict" role="status" style="display:none"></p>
   </div>
-  <div class="lesson-foot"><span>Source: Oando rights issue circular · <a href="lessons.html#oando-rights-who-gets-new-shares">Read the lesson</a></span><span class="ltopics">New lesson every day on <a href="lessons.html#stocks"><span class="legdot stocks"></span>stocks</a> <a href="lessons.html#credit"><span class="legdot credit"></span>credit</a> <a href="lessons.html#tax"><span class="legdot tax"></span>tax</a> · <a href="lessons.html">All lessons</a></span></div>
+  <div class="lesson-foot"><span>Source: FCCPC register, checked 31 Dec 2026 · <a href="lessons.html#conditional-is-not-full-approval">Read the lesson</a></span><span class="ltopics">New lesson every day on <a href="lessons.html#stocks"><span class="legdot stocks"></span>stocks</a> <a href="lessons.html#credit"><span class="legdot credit"></span>credit</a> <a href="lessons.html#tax"><span class="legdot tax"></span>tax</a> · <a href="lessons.html">All lessons</a></span></div>
 </section>
 
 <section class="split">
@@ -284,6 +291,7 @@ footer a{color:var(--dim)}
       <div class="rbar" aria-hidden="true"><span id="rUp" style="width:47.6%"></span><span id="rDown" style="width:52.4%"></span></div>
       <div class="lbls"><span><span data-f="rup">127</span> went up</span><span><span data-f="rnot">140</span> did not</span></div>
       <p>Highest scores have not done best yet. We show it anyway. <a href="ledger.html">See every call</a></p>
+      <p>How to read this: only scores of 75 or more for 3 straight recorded days enter grading, checked 14 days later, window Jul–Sep 2026, no new main-record grades since 24 Sep 2026 because the bar has not been cleared since. <a href="rules.html">Grading rules</a></p>
     </section>
   </aside>
 </section>
@@ -294,7 +302,7 @@ footer a{color:var(--dim)}
   <div><div class="bar"></div><b>Nothing to sell you</b><p>No ads, no account, no data sold. Scores and method only, not advice.</p></div>
 </section>
 
-<footer>Free, no ads, no account. Scores and method only, not advice. Prices cross-checked across two sources. <span data-f="asof">Data as of 31 Dec 2026.</span> · <a href="rules.html">Rules</a></footer>
+<footer>Free, no ads, no account. Prices cross-checked across two sources. <span data-f="asof">Data as of 31 Dec 2026.</span> · <a href="rules.html">Rules</a></footer>
 </div>
 
 <script>
@@ -321,18 +329,56 @@ $('#themeBtn').addEventListener('click',function(){
   document.documentElement.dataset.theme=t; try{localStorage.setItem('sabi_theme',t);}catch(e){}
 });
 
+/* ---- Market status: certain closures named, movable holidays never guessed ---- */
+(function(){
+  var FIXED=['01-01','05-01','06-12','10-01','12-25','12-26'];
+  /* Certain only: fixed holiday on a weekday. Observed shift of a
+     weekend holiday is declared by government, not certain in
+     advance, so shifted days read "update not in yet", never
+     guessed closed. Same for movable holidays. */
+  function holidaySet(year){var set={};FIXED.forEach(function(md){var p=md.split('-');
+    var d=new Date(Date.UTC(year,+p[0]-1,+p[1]));
+    if(d.getUTCDay()!==0&&d.getUTCDay()!==6)set[d.toISOString().slice(0,10)]=1;});return set;}
+  function trading(d){var w=d.getUTCDay();return w!==0&&w!==6&&!holidaySet(d.getUTCFullYear())[d.toISOString().slice(0,10)];}
+  function status(feedIso,now){
+    var ng=new Date(now.toLocaleString('en-US',{timeZone:'Africa/Lag'+'os'}));
+    var today=new Date(Date.UTC(ng.getFullYear(),ng.getMonth(),ng.getDate()));
+    var feed=new Date(feedIso+'T00:00:00Z');
+    var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var base='Data as of '+feed.getUTCDate()+' '+months[feed.getUTCMonth()]+' '+feed.getUTCFullYear();
+    if(feed>=today)return base+'.';
+    var dow=today.getUTCDay(),fixed=!!holidaySet(today.getUTCFullYear())[today.toISOString().slice(0,10)];
+    var closed=(dow===0||dow===6||fixed),due=(ng.getHours()*60+ng.getMinutes())>=(19*60+45);
+    var expected=new Date(today);
+    if(closed||!due){do{expected.setUTCDate(expected.getUTCDate()-1);}while(!trading(expected));}
+    if(feed<expected)return base+" \u00b7 today's update not in yet.";
+    if(closed)return base+' \u00b7 Market closed today ('+(fixed?'holiday':'weekend')+') \u00b7 Next update after the next trading day.';
+    return base+" \u00b7 today's update not in yet.";
+  }
+  window.__sabiMarketStatus=status;
+  $$('.mstatus[data-feed-date]').forEach(function(el){
+    el.textContent=status(el.getAttribute('data-feed-date'),new Date());});
+})();
+
 /* ---- Live numbers ---- */
 fetch('extension-data.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   DATA=d; var c=d.companies,up=0,dn=0,fl=0,sc=0;
   c.forEach(function(x){if(x.score!=null)sc++; if(x.changePct>0)up++; else if(x.changePct<0)dn++; else fl++;});
-  setF('scored',sc);setF('up',up);setF('down',dn);setF('flat',fl);
+  setF('scored',sc);setF('tracked',c.length);setF('up',up);setF('down',dn);setF('flat',fl);
   if(d.record){setF('given',d.record.givenOut);setF('rup',d.record.up);setF('rnot',d.record.notUp);
     var p=d.record.givenOut?d.record.up/d.record.givenOut*100:50; $('#rUp').style.width=p+'%'; $('#rDown').style.width=(100-p)+'%';}
   setF('asof','Data as of '+fmtDate(d.pricesAsOf||d.feedDate)+'.');
 }).catch(function(){});
 
 /* ---- Score popup on news names ---- */
-function closePop(){$$('.pop').forEach(function(p){var b=p.previousBtn;if(b)b.setAttribute('aria-expanded','false');p.remove();});}
+var popCloseTimer=null;
+function cancelPopClose(){if(popCloseTimer){clearTimeout(popCloseTimer);popCloseTimer=null;}}
+function closePop(){cancelPopClose();$$('.pop').forEach(function(p){var b=p.previousBtn;if(b)b.setAttribute('aria-expanded','false');p.remove();});}
+/* Hover-opened card leaves on its own when the pointer leaves both
+   the name and the card (short grace so the pointer can travel into
+   the card to reach its link). No click needed to dismiss. */
+function schedulePopClose(){cancelPopClose();popCloseTimer=setTimeout(closePop,500);}
+function hoverCapable(){return matchMedia('(hover:hover) and (pointer:fine)').matches;}
 function openPop(btn){
   if(btn.getAttribute('aria-expanded')==='true')return; closePop();
   var t=btn.getAttribute('data-t'),c=company(t); if(!c)return;
@@ -346,23 +392,53 @@ function openPop(btn){
     '<p>Scores and method only. Not advice. <a href="'+BOARD+'#/name/'+t+'">Full record</a></p>';
   p.querySelector('.row1 span').textContent=c.name;
   p.querySelector('.x').addEventListener('click',closePop);
+  p.addEventListener('mouseenter',cancelPopClose);
+  p.addEventListener('mouseleave',function(){if(hoverCapable())schedulePopClose();});
+  p.addEventListener('focusin',cancelPopClose);
+  p.addEventListener('focusout',function(e){if(!p.contains(e.relatedTarget))schedulePopClose();});
   p.previousBtn=btn; btn.setAttribute('aria-expanded','true');
   btn.closest('article').appendChild(p);
 }
 $$('.mk').forEach(function(b){
   b.setAttribute('aria-expanded','false');
-  b.addEventListener('click',function(){openPop(b);});
-  b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)openPop(b);});
+  /* Phone/touch (no hover): tap toggles the card open and shut.
+     Desktop hover: card opens on hover and leaves by itself when
+     hover ends; a click there does not pin it open. */
+  b.addEventListener('click',function(){
+    if(hoverCapable()){openPop(b);return;}
+    if(b.getAttribute('aria-expanded')==='true')closePop();else openPop(b);
+  });
+  b.addEventListener('mouseenter',function(){if(hoverCapable()){cancelPopClose();openPop(b);}});
+  b.addEventListener('mouseleave',function(){if(hoverCapable())schedulePopClose();});
+  b.addEventListener('focus',function(){cancelPopClose();openPop(b);});
+  b.addEventListener('blur',function(e){
+    var p=document.querySelector('.pop');
+    if(!(p&&p.contains(e.relatedTarget)))schedulePopClose();
+  });
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePop();});
 document.addEventListener('click',function(e){if(!e.target.closest('.pop')&&!e.target.closest('.mk'))closePop();});
 
 /* ---- Lesson quick check ---- */
 var quiz=$('#quiz');
+function quizScore(slug,right){
+  try{
+    var key='sabi_quiz_score',s=JSON.parse(localStorage.getItem(key)||'{"right":{},"seen":{}}');
+    if(slug&&!s.seen[slug]){s.seen[slug]=1;if(right)s.right[slug]=1;localStorage.setItem(key,JSON.stringify(s));}
+    var y=Object.keys(s.seen).length,x=Object.keys(s.right).length;
+    return y?('Your quick checks: '+x+' of '+y+' on market rules. Stored on this device only.'):'';
+  }catch(e){return '';}
+}
+function showQuizScore(slug,right){
+  var el=$('#quizScore');if(!el){el=document.createElement('p');el.id='quizScore';el.className='quizscore';quiz.appendChild(el);}
+  el.textContent=quizScore(slug,right);
+}
+showQuizScore(null,false);
 $$('button',quiz).forEach(function(b){b.addEventListener('click',function(){
   $$('button',quiz).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
   var right=b.getAttribute('data-v')===quiz.getAttribute('data-answer'),v=$('#verdict');
-  v.innerHTML='<b class="'+(right?'up':'down')+'">'+(right?'Right.':'Not quite.')+'</b> No. The entitlement was fixed by the 13 Feb 2026 qualification date. Buying the shares now does not add the rights.';
+  showQuizScore(quiz.getAttribute('data-slug'),right);
+  v.innerHTML='<b class="'+(right?'up':'down')+'">'+(right?'Right.':'Not quite.')+'</b> Conditional registration comes with conditions attached. Full approval is a different list.';
   v.style.display='';
 });});
 

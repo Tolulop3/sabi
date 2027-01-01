@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://tolulop3.github.io/sabi/ledger.html">
 <link rel="canonical" href="https://tolulop3.github.io/sabi/ledger.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta property="og:image" content="https://tolulop3.github.io/sabi/og.png">
+<meta property="og:image" content="https://tolulop3.github.io/sabi/og/record.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>Our record — Sabi</title>
 <script>try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -374,7 +374,33 @@ footer{border-top:1px solid var(--line);margin-top:40px}
  .whatstrip{flex-direction:column;gap:4px}
  .step{flex-wrap:wrap}.step .t{min-width:0}
 }
-</style></head><body data-view="ledger" data-leg="record"><div class="wrap">
+
+/* PREVIEW 1 Jan 2027: sticky swipeable legsub, anchor landing, 44px taps,
+   long-name wrap, search examples, share/quiz/register helpers */
+:root{--hdrh:71px}
+html{scroll-padding-top:calc(var(--hdrh) + 56px)}
+.legsub{position:sticky;top:var(--hdrh);z-index:39;background:var(--bg);
+flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 0;
+border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.legsub::-webkit-scrollbar{display:none}
+.legsub a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.doorlink,.door,.back,.wl-open,.footlinks a{display:inline-flex;align-items:center;min-height:44px}
+.footlinks a{padding:0 4px}
+.topnote summary,.faq summary{min-height:44px;display:flex;align-items:center}
+.sharerow .sharebtn{min-height:44px;display:inline-flex;align-items:center}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:13.5px;color:var(--faint)}
+.examples a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent);font-weight:600;text-decoration:none}
+.mstatus{color:var(--faint);font-size:13px;margin:8px 0 0}
+/* scroll-padding-top alone sets the landing offset; adding scroll-margin too doubles it */
+@media(max-width:640px){
+ header.top{position:static}
+ .legsub{top:0}
+ :root{--hdrh:0px}
+ html{scroll-padding-top:56px}
+ .row .nm .a,.nc-name,.mv-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35}
+ nav.main a{min-height:44px;display:inline-flex;align-items:center}
+}
+</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0e"></head><body data-view="ledger" data-leg="record"><div class="wrap">
 <header class="top">
 <a class="logo" href="index.html">Sabi<span>.</span></a>
 <nav class="main"><a href="index.html">Home</a><a href="board.html"><span class="legdot stocks"></span>Stocks</a><a href="credit.html"><span class="legdot credit"></span>Credit</a><a href="tax.html"><span class="legdot tax"></span>Tax</a><a href="ledger.html" class="on" aria-current="page">Record</a></nav>
@@ -393,13 +419,14 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
 <div style="margin-top:10px">
 <div style="font-weight:700;font-size:17px">Our record — 267 graded</div><div style="margin-top:12px;font-size:16px"><b>127 went up</b> <span style="color:var(--up);font-weight:700">+6.5% on average</span></div><div class="pairbar up" style="width:91%"></div><div style="font-size:16px"><b>140 did not go up</b> <span style="color:var(--down);font-weight:700">-3.8% on average</span></div><div class="pairbar down" style="width:100%"></div><div class="dim" style="font-size:15px">Bars drawn to count. Losers kept, every one.</div>
+<div class="dim" style="font-size:14px;line-height:1.55;margin-top:8px">How to read this record: only scores of 75 or more for 3 straight recorded days enter grading, checked 14 days later, window Jul–Sep 2026 (20 Jul 2026 to 24 Sep 2026), no new main-record grades since 24 Sep 2026 because the bar has not been cleared since, and the highest scores have not done best yet. <a href="rules.html">Grading rules</a></div>
 <div class="lbl" style="margin-top:22px">What the score has been worth so far</div><p style="font-size:16px;line-height:1.55;margin:0 0 10px">Highest scores have not done best yet.</p><p class="dim" style="font-size:15px;line-height:1.55;margin:0 0 10px">No new main-record grades since 24 Sep 2026: only a score of 75 or more for 3 straight recorded days enters grading, and no main-record name has cleared that bar since. The board still scores every trading day; the record grows only when the bar is cleared.</p><div class="facts"><div class="fact"><span class="k">Scored 65–74</span><span class="v">107 graded · 48.6% went up · <span class="up">+1.23% average</span></span></div><div class="fact"><span class="k">Scored 75–79</span><span class="v">104 graded · 53.8% went up · <span class="up">+2.01% average</span></span></div><div class="fact"><span class="k">Scored 80–89</span><span class="v">55 graded · 34.5% went up · <span class="down">-0.83% average</span></span></div><div class="fact"><span class="k">Scored 90 and above</span><span class="v">1 graded · 0.0% went up · <span class="down">-1.44% average</span></span></div></div><details class="faq"><summary>How grading works ›</summary><p class="dim" style="font-size:15px;line-height:1.55;margin:0 0 10px">Every grade on this page, grouped by the score on the day it was given. In this first window the highest scores did not do best — the 80–89 group went up less often than the 75–79 group. Most grades come from five banks, and scores given on the same day move together, so this is closer to a dozen shared bets than 267 separate ones. The average move was +1.10%; the middle grade moved -0.33% — a few large rises carry the average. One window proves neither the score nor its opposite; the next window is already being recorded the same way, in public.</p><p class="dim" style="font-size:15px;line-height:1.55;margin:12px 0 0">Against the same companies over the same 14 days, our graded picks beat an equal-weight basket by about 1 point after costs in the first window. Most of that came from one company, First HoldCo, during its 2026 rally; without it, the picks matched the basket. The highest scores did not do best. This is not proof of an edge. <a href="edge_per_grade_prices.csv">Per-grade data (CSV)</a></p></details><div class="lbl" style="margin-top:22px">Window two — rules fixed before the grades</div><p class="dim" style="font-size:15px;line-height:1.55;margin:0 0 10px">The graded set fell from 100 to 61 on 21 December 2026 when the 20% minimum-trading floor took effect; that is the record getting stricter, not smaller, and excluded names keep their scores with the reason they are not graded shown beside them.</p><p class="dim" style="font-size:15px;line-height:1.55;margin:0 0 10px">From 21 Dec 2026, new grades run under the fixed rules: weekday signal dates only, one price source, and a minimum-trading floor — a name is graded only when its price changed on at least 20% of the trailing 60 sessions. No window-two grade has landed yet. When grades land, this section reports the excess against an equal-weight basket of the same companies after costs, with and without the biggest single name, from the first report. Weekend signals so far: 0. Prices that disagree with the one price source: 0 entry, 0 exit. Both counts must stay at zero.</p>
 <div class="lbl" style="margin-top:22px">Oil, graded separately</div>
 <p class="dim" style="font-size:15px;line-height:1.55;margin:8px 0 0">From 11 Dec 2026, new oil grades go here instead of the main record. The 28 oil grades from Jul–Sep 2026 stay in the main record above — losers kept. Why the split: in an August 2026 test set of 16 oil signals outside the main record, none went up, so oil was blocked from new grades until it proves itself here, graded the same way, in the open. The bar for oil joining the main record is set in advance: at 20 oil grades, the ones that went up must have gained more than the ones that did not go up lost, after costs, and at least 4 in 10 must have gone up. If it fails that test, the block stays — and you will see that here too.</p>
 <p style="font-size:15px;line-height:1.55;margin:8px 0 0">No oil grades yet. This record started 11 Dec 2026; the first grade lands fourteen days after the first oil name scores high enough to be graded.</p>
 <p class="dim" style="font-size:15px;line-height:1.55;margin:10px 0 0">Nothing is hidden. Each one that did not go up stays on this record — with its reason, and how fast it came back. For every ₦1 the fallers lost, the risers gained ₦1.43 after trading costs.</p>
 </div>
-<div class="sharerow"><span class="dim" style="font-size:16px">Share this page</span><a class="sharebtn" href="https://wa.me/?text=Sabi%3A%20Nigeria%20stock%20and%20credit%20scores%2C%20graded%20in%20public%2C%20plus%20tax%20maths%20shown.%20Our%20record%3A%20267%20scores%20given%20out%3B%20the%20price%20went%20up%20after%20127%20and%20did%20not%20go%20up%20after%20140.%20Every%20grade%20in%20public%3A%20https%3A%2F%2Ftolulop3.github.io%2Fsabi%2Fledger.html" target="_blank" rel="noopener">WhatsApp</a><a class="sharebtn" href="https://twitter.com/intent/tweet?text=Sabi%3A%20Nigeria%20stock%20and%20credit%20scores%2C%20graded%20in%20public%2C%20plus%20tax%20maths%20shown.%20Our%20record%3A%20267%20scores%20given%20out%3B%20the%20price%20went%20up%20after%20127%20and%20did%20not%20go%20up%20after%20140.%20Every%20grade%20in%20public%3A&url=https%3A%2F%2Ftolulop3.github.io%2Fsabi%2Fledger.html" target="_blank" rel="noopener">Post on X</a><button type="button" class="sharebtn" onclick="copyLink(this, 'https://tolulop3.github.io/sabi/ledger.html')">Copy link</button></div>
+<div class="sharerow"><span class="dim" style="font-size:16px">Share this</span><button type="button" class="sharebtn" onclick="sabiShare(this, &quot;Sabi: Nigeria stock and credit scores, graded in public, plus tax maths shown. Our record: 267 scores given out; the price went up after 127 and did not go up after 140. Every grade in public:&quot;, &quot;https://tolulop3.github.io/sabi/ledger.html&quot;)">Share</button><a class="sharebtn" href="https://wa.me/?text=Sabi%3A%20Nigeria%20stock%20and%20credit%20scores%2C%20graded%20in%20public%2C%20plus%20tax%20maths%20shown.%20Our%20record%3A%20267%20scores%20given%20out%3B%20the%20price%20went%20up%20after%20127%20and%20did%20not%20go%20up%20after%20140.%20Every%20grade%20in%20public%3A%20https%3A%2F%2Ftolulop3.github.io%2Fsabi%2Fledger.html" target="_blank" rel="noopener">WhatsApp</a><a class="sharebtn" href="https://twitter.com/intent/tweet?text=Sabi%3A%20Nigeria%20stock%20and%20credit%20scores%2C%20graded%20in%20public%2C%20plus%20tax%20maths%20shown.%20Our%20record%3A%20267%20scores%20given%20out%3B%20the%20price%20went%20up%20after%20127%20and%20did%20not%20go%20up%20after%20140.%20Every%20grade%20in%20public%3A&url=https%3A%2F%2Ftolulop3.github.io%2Fsabi%2Fledger.html" target="_blank" rel="noopener">Post on X</a><button type="button" class="sharebtn" onclick="copyLink(this, 'https://tolulop3.github.io/sabi/ledger.html')">Copy link</button></div>
 <div style="margin-top:26px"><button type="button" class="secbtn" data-secbtn="lg-grading" aria-expanded="false" onclick="toggleSec('lg-grading', this)"><span class="lbl" style="margin:0">How grading works</span><span class="secstate">Tap to open ▸</span></button></div>
 <div data-sec="lg-grading" style="display:none"><div class="gradecards" style="margin-top:16px"><div><div class="n">1</div><div class="t">A score is today&#x27;s conditions</div><div class="s">Sector, oil, the naira, the market, its own price. Not a prediction.</div></div><div><div class="n">2</div><div class="t">Fourteen days later</div><div class="s">We check the price again, in public — same day for every score.</div></div><div><div class="n">3</div><div class="t">The grade is written here</div><div class="s">Up or not up. It cannot be edited, and it cannot be deleted.</div></div><div><div class="n">4</div><div class="t">Scores and method only</div><div class="s">Never buy, sell or hold — that call is yours.</div></div></div></div>
 <div class="lbl">Our record, name by name</div>
@@ -441,7 +468,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </div><div class="faq"><div class="lbl">QUESTIONS PEOPLE ASK</div><details open><summary>How will I know if the score was right?</summary><p>Every score is checked fourteen days later, in public. The ones that did not rise stay on the record, same as the ones that did.</p></details><details><summary>What does the record show so far?</summary><p>267 scores graded. 127 went up, 140 did not. Highest scores have not done best yet.</p></details><details><summary>Can a grade be edited or removed?</summary><p>No. This record is append-only: a grade, once published, is never edited or removed. Corrections, if any, are added as new dated entries.</p></details><details><summary>Is this advice?</summary><p>No. Scores and method only. Nothing here tells you what to do with your money; the score, the method and the graded record are shown so you can judge for yourself.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How will I know if the score was right?", "acceptedAnswer": {"@type": "Answer", "text": "Every score is checked fourteen days later, in public. The ones that did not rise stay on the record, same as the ones that did."}}, {"@type": "Question", "name": "What does the record show so far?", "acceptedAnswer": {"@type": "Answer", "text": "267 scores graded. 127 went up, 140 did not. Highest scores have not done best yet."}}, {"@type": "Question", "name": "Can a grade be edited or removed?", "acceptedAnswer": {"@type": "Answer", "text": "No. This record is append-only: a grade, once published, is never edited or removed. Corrections, if any, are added as new dated entries."}}, {"@type": "Question", "name": "Is this advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Scores and method only. Nothing here tells you what to do with your money; the score, the method and the graded record are shown so you can judge for yourself."}}]}</script>
 </div>
 <footer><div class="footin">
-<span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock and credit scores, graded in public, plus tax maths shown · Scores and method only. Not advice.</span>
+<span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock and credit scores, graded in public, plus tax maths shown</span>
 <p class="footlinks"><a href="index.html">Home</a><a href="board.html">Stocks</a><a href="credit.html">Credit</a><a href="tax.html">Tax</a><a href="ledger.html">Record</a><a href="watchlist.html">Watchlist</a><a href="rules.html">Grading rules</a></p>
 <p class="dim" style="font-size:13.5px;margin:8px 0 0">Scores and method only — never advice. Prices from the official NGX price list and public market feeds, dated on every page.</p>
 </div></footer>
@@ -994,16 +1021,20 @@ function copyLink(btn, url){
    Fixed NGX holidays skipped; movable feasts are not guessed. */
 var NGX_FIXED_HOLIDAYS = ['01-01','05-01','06-12','10-01','12-25','12-26'];
 function sabiHolidaySet(year){
-  /* Fixed holidays falling on a weekend are observed the next
-     weekday (e.g. Boxing Day Sat 26 Dec 2026 -> Mon 28 Dec, NGX
-     closed); consecutive weekend holidays take consecutive days. */
+  /* Certain closures only: a fixed holiday ON a weekday. A fixed
+     holiday falling on a weekend is often observed the next
+     weekday, but government declares that, not always in advance,
+     so a shifted day is UNCERTAIN until declared: it is not in
+     this set, and the status line says "today's update not in
+     yet" rather than guessing "closed (holiday)". Same rule as
+     movable holidays. A declared observed day can be added here
+     as an explicit dated entry once declared. */
   var set = {};
   NGX_FIXED_HOLIDAYS.forEach(function(md){
     var p = md.split('-');
     var d = new Date(Date.UTC(year, +p[0]-1, +p[1]));
-    while(d.getUTCDay() === 0 || d.getUTCDay() === 6 || set[d.toISOString().slice(0,10)])
-      d.setUTCDate(d.getUTCDate() + 1);
-    set[d.toISOString().slice(0,10)] = 1;
+    if(d.getUTCDay() !== 0 && d.getUTCDay() !== 6)
+      set[d.toISOString().slice(0,10)] = 1;
   });
   return set;
 }
@@ -1034,6 +1065,37 @@ function sabiStaleInfo(feedIso, now){
               + 'Showing ' + fmt(feed) + ' until it does.'};
 }
 window.__sabiStaleInfo = sabiStaleInfo;
+function sabiMarketStatus(feedIso, now){
+  /* Certain closures only: weekends and fixed holidays on a
+     weekday. Observed shifts and movable holidays are never
+     guessed: if the
+     update is late for an unknown reason, say so with no reason. */
+  var ng = new Date(now.toLocaleString('en-US', {timeZone: 'Africa/Lag' + 'os'}));
+  var today = new Date(Date.UTC(ng.getFullYear(), ng.getMonth(), ng.getDate()));
+  var feed = new Date(feedIso + 'T00:00:00Z');
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmt(x){ return x.getUTCDate() + ' ' + months[x.getUTCMonth()] + ' ' + x.getUTCFullYear(); }
+  var base = 'Data as of ' + fmt(feed);
+  if(feed >= today) return base + '.';
+  var dow = today.getUTCDay();
+  var fixed = !!sabiHolidaySet(today.getUTCFullYear())[today.toISOString().slice(0,10)];
+  var closedCertain = (dow === 0 || dow === 6 || fixed);
+  var due = (ng.getHours() * 60 + ng.getMinutes()) >= (19 * 60 + 45);
+  var expected = new Date(today);
+  if(closedCertain || !due){
+    do { expected.setUTCDate(expected.getUTCDate() - 1); }
+    while(!sabiIsTradingDay(expected));
+  }
+  if(feed < expected) return base + " · today's update not in yet.";
+  if(closedCertain)
+    return base + ' · Market closed today (' + (fixed ? 'holiday' : 'weekend')
+      + ') · Next update after the next trading day.';
+  return base + " · today's update not in yet.";
+}
+window.__sabiMarketStatus = sabiMarketStatus;
+document.querySelectorAll('.mstatus[data-feed-date]').forEach(function(el){
+  el.textContent = sabiMarketStatus(el.getAttribute('data-feed-date'), new Date());
+});
 (function(){
   var el = document.getElementById('staleBanner'); if(!el) return;
   var info = sabiStaleInfo(el.getAttribute('data-feed-date'), new Date());
@@ -1197,6 +1259,125 @@ document.addEventListener('click', function(e){
 });
 window.addEventListener('resize', drawCharts);
 wlRender();
+
+/* PREVIEW 1 Jan 2027 helpers */
+function sabiShare(btn, text, url){
+  var full = text + ' ' + url;
+  function copied(){ if(btn) btn.textContent = 'Copied — paste it anywhere'; }
+  function copyFallback(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(full).then(copied, function(){ waFallback(); });
+    } else {
+      var ta=document.createElement('textarea'); ta.value=full;
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); copied(); }catch(e){ waFallback(); }
+      ta.remove();
+    }
+  }
+  function waFallback(){
+    window.open('https://wa.me/?text=' + encodeURIComponent(full), '_blank', 'noopener');
+  }
+  if(navigator.share){
+    navigator.share({text: text, url: url}).catch(function(e){
+      if(e && e.name === 'AbortError') return;
+      waFallback();
+    });
+  } else if(/Android|iPhone|iPad/i.test(navigator.userAgent || '')){
+    waFallback();
+  } else {
+    copyFallback();
+  }
+}
+window.sabiShare = sabiShare;
+(function(){
+  /* --hdrh: real header height so sticky legsub + scroll-padding land
+     headings below both bars; phone header is static, legsub top:0. */
+  function setHdr(){
+    var h = document.querySelector('header.top');
+    var phone = window.matchMedia('(max-width:640px)').matches;
+    document.documentElement.style.setProperty('--hdrh',
+      phone || !h ? '0px' : h.offsetHeight + 'px');
+  }
+  setHdr(); window.addEventListener('resize', setHdr);
+
+  /* Active legsub section follows scroll (tax anchors especially);
+     active item is scrolled fully into view inside the swipeable row. */
+  var links = Array.prototype.slice.call(
+    document.querySelectorAll('.legsub a[href*="#"]'));
+  function markActive(id){
+    links.forEach(function(a){
+      var on = a.getAttribute('href').split('#')[1] === id;
+      a.classList.toggle('on', on);
+      if(on){
+        a.setAttribute('aria-current', 'true');
+        var row=a.parentNode;
+        if(row)row.scrollLeft=a.offsetLeft-row.clientWidth/2+a.clientWidth/2;
+      } else a.removeAttribute('aria-current');
+    });
+  }
+  if(links.length){
+    var secs = links.map(function(a){
+      return document.getElementById(a.getAttribute('href').split('#')[1]);
+    }).filter(Boolean);
+    var ticking = false;
+    function onScroll(){
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        ticking = false;
+        var line = (parseInt(getComputedStyle(document.documentElement)
+          .getPropertyValue('--hdrh')) || 0) + 70;
+        var cur = secs[0];
+        secs.forEach(function(s){
+          if(s.getBoundingClientRect().top <= line) cur = s;
+        });
+        if(cur) markActive(cur.id);
+      });
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  }
+
+  /* Links land exactly: hash opens its details section and the heading
+     lands below the sticky bars (scroll-margin in CSS). */
+  function landHash(){
+    var id = location.hash ? location.hash.slice(1) : '';
+    if(!id || id.indexOf('/') >= 0) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var parent = el.closest ? el.closest('details') : null;
+    if(parent) parent.open = true;
+    requestAnimationFrame(function(){
+      el.scrollIntoView({block:'start'});
+      if(links.length) markActive(id);
+    });
+  }
+  window.addEventListener('hashchange', landHash);
+  landHash();
+
+  /* Search idle: tappable real examples on focus with an empty box;
+     Not covered shows only after an unmatched query (headGo). */
+  var inp = document.getElementById('lk-head');
+  var box = document.getElementById('sugg-head');
+  if(inp && box){
+    inp.addEventListener('focus', function(){
+      if(inp.value.trim()) return;
+      var base = (typeof SITEBASE !== 'undefined') ? SITEBASE : '';
+      var nb = (typeof NAMEBASE !== 'undefined' && NAMEBASE) ? NAMEBASE : 'board.html';
+      box.innerHTML =
+        '<div class="suggrow" data-ex="' + nb + '#/name/GTCO"><b>GTCO</b><span class="faint">example stock</span></div>' +
+        '<div class="suggrow" data-ex="' + nb + '#/name/DANGCEM"><b>Dangote Cement</b><span class="faint">example stock</span></div>' +
+        '<div class="suggrow" data-ex="' + base + 'tax.html#paye"><b>PAYE</b><span class="faint">example tax check</span></div>';
+      box.style.display = '';
+      box.querySelectorAll('[data-ex]').forEach(function(r){
+        r.addEventListener('pointerdown', function(e){
+          e.preventDefault(); location.href = r.getAttribute('data-ex');
+        });
+      });
+    });
+  }
+})();
+
 </script>
 
 <script>
