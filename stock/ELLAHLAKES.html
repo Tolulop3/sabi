@@ -67,7 +67,7 @@ nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--leg,var(--accent)
 .legsub a{color:var(--dim);text-decoration:none;font-weight:600;padding:4px 0}
 .legsub a:hover{color:var(--ink)}
 .legsub a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--leg,var(--accent))}
-.footlinks{margin-top:10px;font-size:13.5px}.footlinks a{color:var(--dim);text-decoration:none;font-weight:600;margin-right:16px}
+.footlinks{margin-top:10px;font-size:13.5px;line-height:2.1}.footlinks a{color:var(--dim);text-decoration:none;font-weight:600;margin-right:16px;display:inline-block}
 .footlinks a:hover{color:var(--ink)}
 .boardline{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;padding:12px 0 2px}
 .descriptor{color:var(--dim);font-size:13.5px;white-space:nowrap}
@@ -357,8 +357,8 @@ footer{border-top:1px solid var(--line);margin-top:40px}
  header.top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:10px 0 12px}
  .logo{grid-row:1;grid-column:1}
  .themebtn{grid-row:1;grid-column:2}
- nav.main{grid-row:2;grid-column:1/3;margin:0;gap:16px;overflow-x:auto;scrollbar-width:none}
- nav.main a{font-size:13.5px}
+ nav.main{grid-row:2;grid-column:1/3;margin:0;gap:11px;overflow-x:auto;scrollbar-width:none}
+ nav.main a{font-size:13px}
  nav.main::-webkit-scrollbar{display:none}
  nav.main a{padding:8px 0}
  .searchwrap{grid-row:3;grid-column:1/3;flex:none;width:100%;min-width:0}
@@ -377,7 +377,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </style></head><body data-view="board" data-leg="stocks"><div class="wrap">
 <header class="top">
 <a class="logo" href="../index.html">Sabi<span>.</span></a>
-<nav class="main"><a href="../index.html" class="on" aria-current="page"><span class="legdot stocks"></span>Stocks</a><a href="../credit.html"><span class="legdot credit"></span>Credit</a><a href="../tax.html"><span class="legdot tax"></span>Tax</a><a href="../ledger.html">Record</a></nav>
+<nav class="main"><a href="../index.html">Home</a><a href="../board.html" class="on" aria-current="page"><span class="legdot stocks"></span>Stocks</a><a href="../credit.html"><span class="legdot credit"></span>Credit</a><a href="../tax.html"><span class="legdot tax"></span>Tax</a><a href="../ledger.html">Record</a></nav>
 <div class="searchwrap"><div class="searchrow"><span class="faint" style="font-size:18px">⌕</span>
 <input type="text" id="lk-head" placeholder="Search a stock or loan app" aria-label="Search a stock or loan app" autocomplete="off">
 <button type="button" class="searchbtn" onclick="headGo()">SEARCH</button></div>
@@ -385,7 +385,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <p class="nomatch" id="nomatch-head" style="display:none">Not covered yet — Sabi tracks 147 companies and 26 loan apps, and this name has been noted. Check the spelling, or tap Stocks above.</p></div>
 <button type="button" class="themebtn" id="themeBtn" onclick="toggleTheme()" aria-label="Switch to light theme" title="Switch to light theme"><svg class="ico-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
 </header>
-<nav class="legsub" aria-label="In this section"><a href="../index.html">Board</a><a href="../watchlist.html">Watchlist</a><a href="../rules.html">Grading rules</a></nav>
+<nav class="legsub" aria-label="In this section"><a href="../board.html">Board</a><a href="../watchlist.html">Watchlist</a><a href="../rules.html">Grading rules</a></nav>
 
 <div style="padding:16px 0">
 <div class="stalebanner" id="staleBanner" data-feed-date="2026-12-31" role="status" style="display:none"></div>
@@ -396,7 +396,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 <div class="ans-grid"><div>
 <div class="ans-card"><div class="lbl">TODAY'S SCORE</div><div class="ans-score" style="color:var(--down)">36.2<span class="of">/100 · Weak conditions</span></div>
 <p class="dim" style="font-size:16px;line-height:1.65;margin-top:12px">Sabi scores Ellah Lakes Plc 36.2/100 today: weak conditions. A score reads the conditions around the share, not the quality of the company. Every score is checked fourteen days later, in public. Losers kept, every one.</p>
-<p style="margin-top:18px"><a class="door" href="../index.html#/name/ELLAHLAKES">Open Ellah Lakes Plc on the board ›</a></p>
+<p style="margin-top:18px"><a class="door" href="../board.html#/name/ELLAHLAKES">Open Ellah Lakes Plc on the board ›</a></p>
 <p class="dim" style="margin-top:14px">Our record: 267 scores graded. 127 went up, 140 did not. Highest scores have not done best yet.</p></div>
 </div><div><div class="wl-card"><div class="lbl">YOUR WATCHLIST</div><button type="button" class="star wl-star" data-sym="ELLAHLAKES" data-wl-label="Star ELLAHLAKES" aria-pressed="false">☆ Star ELLAHLAKES</button><p class="wl-note">Saved in this browser, no account. Grades for your names land here first.</p><div class="wl-list"><p class="wl-empty">Star a company to keep it here — saved in this browser, no account needed, with the day you added it and its score that day.</p></div></div></div></div>
 <div class="faq"><div class="lbl">QUESTIONS PEOPLE ASK</div><details open><summary>What does Ellah Lakes Plc&#x27;s score mean?</summary><p>Ellah Lakes Plc scores 36.2/100 today: weak conditions. A score reads the conditions around the share today, not the quality of the company, and it is not a prediction. Data as of 31 Dec 2026.</p></details><details><summary>How is Ellah Lakes Plc graded?</summary><p>Qualifying scores are checked against the price fourteen days later, in public, and losers are kept. Ellah Lakes Plc is in the graded set, so its scores enter that record. The record so far: 267 scores graded, 127 went up, 140 did not.</p></details><details><summary>Is this advice?</summary><p>No. Scores and method only. Nothing here tells you what to do with your money; the score, the method and the graded record are shown so you can judge for yourself.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Ellah Lakes Plc's score mean?", "acceptedAnswer": {"@type": "Answer", "text": "Ellah Lakes Plc scores 36.2/100 today: weak conditions. A score reads the conditions around the share today, not the quality of the company, and it is not a prediction. Data as of 31 Dec 2026."}}, {"@type": "Question", "name": "How is Ellah Lakes Plc graded?", "acceptedAnswer": {"@type": "Answer", "text": "Qualifying scores are checked against the price fourteen days later, in public, and losers are kept. Ellah Lakes Plc is in the graded set, so its scores enter that record. The record so far: 267 scores graded, 127 went up, 140 did not."}}, {"@type": "Question", "name": "Is this advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Scores and method only. Nothing here tells you what to do with your money; the score, the method and the graded record are shown so you can judge for yourself."}}]}</script>
@@ -404,7 +404,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 </div>
 <footer><div class="footin">
 <span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock and credit scores, graded in public, plus tax maths shown · Scores and method only. Not advice.</span>
-<p class="footlinks"><a href="../index.html">Stocks</a><a href="../credit.html">Credit</a><a href="../tax.html">Tax</a><a href="../ledger.html">Record</a><a href="../watchlist.html">Watchlist</a><a href="../rules.html">Grading rules</a></p>
+<p class="footlinks"><a href="../index.html">Home</a><a href="../board.html">Stocks</a><a href="../credit.html">Credit</a><a href="../tax.html">Tax</a><a href="../ledger.html">Record</a><a href="../watchlist.html">Watchlist</a><a href="../rules.html">Grading rules</a></p>
 <p class="dim" style="font-size:13.5px;margin:8px 0 0">Scores and method only — never advice. Prices from the official NGX price list and public market feeds, dated on every page.</p>
 </div></footer>
 <div id="hover" role="tooltip"></div>
@@ -416,13 +416,13 @@ var LENDERS_JS = [{"name": "FairMoney", "company": "Fair Money Microfinance Bank
 document.querySelectorAll('img[data-src]').forEach(function(im){
   if(slow){im.alt+=' (image skipped on this connection)';return;}
   im.src=im.dataset.src;});})();
-var NAMEBASE = "../index.html";
+var NAMEBASE = "../board.html";
 /* SITEBASE: root-relative prefix for real pages (lender/, ledger.html).
-   NAMEBASE points at the board document itself ("index.html" on root
-   pages, "../index.html" in subfolders, "" on the board) so hash name
+   NAMEBASE points at the board document itself ("board.html" on root
+   pages, "../board.html" in subfolders, "" on the board) so hash name
    links work; gluing "lender/..." onto it made broken lender URLs
    (404s) on every non-board page (checker catch, Dec 23). */
-var SITEBASE = NAMEBASE.replace(/index[.]html$/, '');
+var SITEBASE = NAMEBASE.replace(/board[.]html$/, '');
 function hovHTML(s){
   var n = HOVER[s]; if(!n) return '';
   var mv = n.move==null ? '<span class="hmove dim">no change recorded</span>'
@@ -667,7 +667,7 @@ function wlRender(){
   if(full){
     var cnt = document.getElementById('wl-count');
     if(cnt) cnt.textContent = a.length ? a.length + ' starred · saved in this browser, no account' : '';
-    full.innerHTML = !a.length ? empty + '<p style="margin-top:14px"><a class="door" href="' + SITEBASE + 'index.html">Browse the board ›</a> &nbsp; <a class="door" href="' + SITEBASE + 'lenders.html">Browse loan apps ›</a></p>'
+    full.innerHTML = !a.length ? empty + '<p style="margin-top:14px"><a class="door" href="' + SITEBASE + 'board.html">Browse the board ›</a> &nbsp; <a class="door" href="' + SITEBASE + 'lenders.html">Browse loan apps ›</a></p>'
       : '<div class="wl-rows">' + a.map(function(e){
           var l = wlLender(e.s), n = HOVER[e.s];
           var title, href, meta;
