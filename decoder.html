@@ -57,6 +57,14 @@ h1{font-size:30px;font-weight:800;margin:26px 0 8px;line-height:1.15}
 .meta{color:var(--dim);font-size:13.5px;margin-top:14px;line-height:1.55}
 label{display:block;font-weight:700;font-size:15px;margin-top:20px}
 label span{display:block;color:var(--dim);font-weight:400;font-size:13.5px;margin-top:3px;line-height:1.5}
+/* decoder info icons (Dec 31, 2026): plain help per question,
+   tap the (i) to open. Revert: backups/decoder-info-2026-12-31/ */
+.fieldhead{display:flex;align-items:flex-start;gap:8px}
+.fieldhead label{flex:1;min-width:0}
+.infobtn{flex:none;width:44px;height:44px;margin-top:12px;border:0;background:none;color:var(--accent);font-size:22px;line-height:1;cursor:pointer;border-radius:999px}
+.infobtn[aria-expanded=true]{background:var(--surface)}
+.fieldhelp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;color:var(--dim);font-size:14px;line-height:1.6}
+.fieldhelp b{color:var(--ink)}
 input[type=number]{width:100%;height:54px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 16px;font-size:16px;margin-top:8px}
 .err{color:var(--down);font-size:13.5px;margin-top:6px}
 .cta{width:100%;height:56px;border:0;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:800;font-size:17px;margin-top:24px;cursor:pointer}
@@ -131,19 +139,24 @@ function goSearch(){
 <p class="lede">Type the numbers from your free annual bureau report. This page explains what they mean, in plain words. Each bureau scores differently: CRC and FirstCentral publish a 300 to 850 scale, and CreditRegistry uses its own ranges, so read your number beside the band name printed on your own report.</p>
 <div class="promise">Nothing you type leaves this browser. Nothing is stored, nothing is sent, and no BVN is asked for.</div>
 <p class="meta">No report yet? By law you can get one free credit report once a year from a credit bureau (Credit Reporting Act 2017, section 9). Ask your bank for the bureau it reports to, or search for the CRC Credit Bureau free report.</p>
-</div><div><label>Your score <span>The headline number on the report, on that bureau's own scale.</span></label>
+</div><div><div class="fieldhead"><label for="score">Your score <span>The headline number on the report, on that bureau's own scale.</span></label><button type="button" class="infobtn" aria-expanded="false" aria-controls="help-score" aria-label="What is your score?">ⓘ</button></div>
+<div class="fieldhelp" id="help-score" hidden><b>In plain words:</b> this is the big number near the top of your credit report. Copy it exactly as printed, for example 742. Every bureau uses its own scale, so do not change the number or compare it with another bureau's number.</div>
 <input type="number" id="score" inputmode="numeric" placeholder="e.g. 742">
 <div class="err" id="scoreErr"></div>
-<label>Open accounts <span>Loans and cards the report shows as open.</span></label>
+<div class="fieldhead"><label for="accounts">Open accounts <span>Loans and cards the report shows as open.</span></label><button type="button" class="infobtn" aria-expanded="false" aria-controls="help-accounts" aria-label="What are open accounts?">ⓘ</button></div>
+<div class="fieldhelp" id="help-accounts" hidden><b>In plain words:</b> count every loan or card your report still shows as open, even if you owe nothing on it today. For example, one bank loan, one loan app and one card makes 3. Loans you have finished and closed do not count. If you are not sure, leave this blank.</div>
 <input type="number" id="accounts" inputmode="numeric" placeholder="e.g. 3">
 <div class="err" id="accountsErr"></div>
-<label>Defaults <span>Accounts marked defaulted or written off.</span></label>
+<div class="fieldhead"><label for="defaults">Defaults <span>Accounts marked defaulted or written off.</span></label><button type="button" class="infobtn" aria-expanded="false" aria-controls="help-defaults" aria-label="What are defaults?">ⓘ</button></div>
+<div class="fieldhelp" id="help-defaults" hidden><b>In plain words:</b> a default is a loan that was not paid as agreed, so the lender marked it defaulted or written off on your report. Count how many accounts carry that mark. If none do, enter 0. Even if you later paid it off, count it if the report still shows the mark. If you are not sure, leave this blank.</div>
 <input type="number" id="defaults" inputmode="numeric" placeholder="e.g. 0">
 <div class="err" id="defaultsErr"></div>
-<label>Enquiries, last 12 months <span>Times a lender checked your report.</span></label>
+<div class="fieldhead"><label for="enquiries">Enquiries, last 12 months <span>Times a lender checked your report.</span></label><button type="button" class="infobtn" aria-expanded="false" aria-controls="help-enquiries" aria-label="What are enquiries?">ⓘ</button></div>
+<div class="fieldhelp" id="help-enquiries" hidden><b>In plain words:</b> each time you apply for a loan or card, the lender may check your report first. That check is an enquiry. Count the checks listed on your report from the last 12 months. Applying to many loan apps in a short time adds many enquiries. If you are not sure, leave this blank.</div>
 <input type="number" id="enquiries" inputmode="numeric" placeholder="e.g. 2">
 <div class="err" id="enquiriesErr"></div>
-<label>Oldest account, years <span>How long your oldest account has existed.</span></label>
+<div class="fieldhead"><label for="oldest">Oldest account, years <span>How long your oldest account has existed.</span></label><button type="button" class="infobtn" aria-expanded="false" aria-controls="help-oldest" aria-label="What is oldest account, years?">ⓘ</button></div>
+<div class="fieldhelp" id="help-oldest" hidden><b>In plain words:</b> think of the first loan or card you ever opened, then count how many years ago that was. For example, if you opened it in 2020, that is about 6 years. If it is less than one year, enter 0. If you are not sure, leave this blank.</div>
 <input type="number" id="oldest" inputmode="numeric" placeholder="e.g. 6">
 <div class="err" id="oldestErr"></div>
 <button class="cta" id="go" type="button">Explain my numbers</button></div>
@@ -192,5 +205,9 @@ function decode(){
   $('reveal').style.display='none';};
 }
 $('go').onclick=decode;
+document.querySelectorAll('.infobtn').forEach(function(b){
+ b.onclick=function(){
+  var h=$(b.getAttribute('aria-controls')),open=h.hidden;
+  h.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false');};});
 </script>
 </body></html>
