@@ -1,0 +1,362 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sabi preview//Tax deadlines 2027//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sabi-tax-2027-0@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270110
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-1@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270114
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-2@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270121
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-3@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270130
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-4@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270131
+SUMMARY:Employer annual PAYE return (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-5@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270210
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-6@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270214
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-7@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270221
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-8@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270230
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-9@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270310
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-10@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270314
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-11@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270321
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-12@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270330
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-13@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270331
+SUMMARY:Individual tax return deadline, state tax office where required (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-14@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270410
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-15@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270414
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-16@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270421
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-17@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270430
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-18@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270510
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-19@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270514
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-20@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270521
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-21@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270530
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-22@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270610
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-23@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270614
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-24@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270621
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-25@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270630
+SUMMARY:Company tax return for a 31 December year-end, 6 months after year-end; small companies still file at 0% (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-26@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270630
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-27@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270710
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-28@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270714
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-29@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270721
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-30@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270730
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-31@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270810
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-32@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270814
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-33@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270821
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-34@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270830
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-35@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270910
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-36@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270914
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-37@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270921
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-38@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270930
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-39@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271010
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-40@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271014
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-41@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271021
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-42@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271030
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-43@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271110
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-44@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271114
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-45@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271121
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-46@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271130
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-47@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271210
+SUMMARY:Remit PAYE deducted from staff / employer remits PAYE by the 10th (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-48@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271214
+SUMMARY:Withheld VAT remitted by the 14th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-49@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271221
+SUMMARY:VAT where it applies; withholding tax to the Nigeria Revenue Service by the 21st (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+BEGIN:VEVENT
+UID:sabi-tax-2027-50@preview
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271230
+SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
+END:VEVENT
+END:VCALENDAR
