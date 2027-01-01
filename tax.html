@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://tolulop3.github.io/sabi/tax.html">
 <link rel="canonical" href="https://tolulop3.github.io/sabi/tax.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta property="og:image" content="https://tolulop3.github.io/sabi/og.png">
+<meta property="og:image" content="https://tolulop3.github.io/sabi/og/tax.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>Tax — Sabi</title>
 <script>try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -374,7 +374,33 @@ footer{border-top:1px solid var(--line);margin-top:40px}
  .whatstrip{flex-direction:column;gap:4px}
  .step{flex-wrap:wrap}.step .t{min-width:0}
 }
-</style></head><body data-view="tax" data-leg="tax"><div class="wrap">
+
+/* PREVIEW 1 Jan 2027: sticky swipeable legsub, anchor landing, 44px taps,
+   long-name wrap, search examples, share/quiz/register helpers */
+:root{--hdrh:71px}
+html{scroll-padding-top:calc(var(--hdrh) + 56px)}
+.legsub{position:sticky;top:var(--hdrh);z-index:39;background:var(--bg);
+flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 0;
+border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.legsub::-webkit-scrollbar{display:none}
+.legsub a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.doorlink,.door,.back,.wl-open,.footlinks a{display:inline-flex;align-items:center;min-height:44px}
+.footlinks a{padding:0 4px}
+.topnote summary,.faq summary{min-height:44px;display:flex;align-items:center}
+.sharerow .sharebtn{min-height:44px;display:inline-flex;align-items:center}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:13.5px;color:var(--faint)}
+.examples a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent);font-weight:600;text-decoration:none}
+.mstatus{color:var(--faint);font-size:13px;margin:8px 0 0}
+/* scroll-padding-top alone sets the landing offset; adding scroll-margin too doubles it */
+@media(max-width:640px){
+ header.top{position:static}
+ .legsub{top:0}
+ :root{--hdrh:0px}
+ html{scroll-padding-top:56px}
+ .row .nm .a,.nc-name,.mv-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35}
+ nav.main a{min-height:44px;display:inline-flex;align-items:center}
+}
+</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0e"></head><body data-view="tax" data-leg="tax"><div class="wrap">
 <header class="top">
 <a class="logo" href="index.html">Sabi<span>.</span></a>
 <nav class="main"><a href="index.html">Home</a><a href="board.html"><span class="legdot stocks"></span>Stocks</a><a href="credit.html"><span class="legdot credit"></span>Credit</a><a href="tax.html" class="on" aria-current="page"><span class="legdot tax"></span>Tax</a><a href="ledger.html">Record</a></nav>
@@ -530,6 +556,8 @@ select.tx-in{font-size:16px}
 <option value="company">Company</option>
 </select></label>
 <div class="tx-out" id="txDatesOut"></div>
+<p style="margin-top:14px"><a class="door" href="tax-deadlines-2027.ics" download>Download 2027 tax deadlines (.ics calendar) ›</a></p>
+<p class="cr-meta">Calendar file with the 2027 dates shown on this page: 31 January employer PAYE return, 31 March individual return, 30 June company return for a 31 December year-end, and the monthly 10th, 14th, 21st and 30th duties where they apply. Checked 31 Dec 2026; confirm before filing.</p>
 <p class="cr-src">Dates from Nigeria Revenue Service filing guidance, checked 31 Dec 2026. Personal tax is filed with the state tax office where you live; company tax and VAT with the Nigeria Revenue Service.</p>
 </div>
 
@@ -569,11 +597,15 @@ select.tx-in{font-size:16px}
 <p class="cr-meta"><b>Do I still file if I owe nothing?</b> Small companies still file at 0%. Individuals follow their state filing rule. A nil bill and no filing duty are different things; the deadline card above separates them.</p>
 </div>
 </details>
+<div class="sharerow"><span class="dim" style="font-size:16px">Share this tax check</span>
+<button type="button" class="sharebtn" onclick="taxShare(this)">Share</button>
+<button type="button" class="sharebtn" onclick="taxShare(this,true)">WhatsApp</button></div>
+<p class="cr-meta">Sharing sends the dated result summary and a link to the exact section. Your figures are included in the link only if you agree when asked, inside the part of the link after # that browsers do not send to servers. Nothing you type is stored or sent by this page.</p>
 <p class="cr-src" style="margin-top:18px">Estimate and education only, not tax advice. Sources checked 31 Dec 2026: Nigeria Revenue Service (nrs.gov.ng) tax reform and filing deadline pages; Nigeria Tax Act 2025 bands, rent relief and share-gain exemption; dividend withholding: Nigeria Tax Administration Act 2025 section 51(1) and 51(3), rate in the First Schedule to the Deduction of Tax at Source (Withholding) Regulations 2024. Disputed small-company threshold shown both ways. If guidance changes, this page is re-dated or taken down, not left stale.</p>
 <script>
 (function(){
  function openHash(){
-   var id=location.hash?location.hash.slice(1):'';
+   var id=location.hash?location.hash.slice(1).split('&')[0]:'';
    var el=id&&document.getElementById(id);
    if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView();}
  }
@@ -695,10 +727,41 @@ select.tx-in{font-size:16px}
  paye();investor();biz();showDates();
 })();
 </script>
+<script>
+function taxShare(btn, waOnly){
+  var out=document.getElementById('txPayeOut');
+  var summary=out?out.innerText.replace(/\s+/g,' ').trim():'';
+  var base=location.origin+location.pathname;
+  var url=base+'#paye';
+  var text='Nigeria PAYE check on Sabi, rules checked 31 Dec 2026. '+
+    (summary?('Estimate: '+summary.slice(0,220)+' '):'')+
+    'Estimate only, not tax advice. Exact answer:';
+  var gross=document.getElementById('txGross').value.replace(/[^0-9]/g,'');
+  if(summary&&gross&&confirm('Include your figures in the shared link? Anyone with the link can see them. They sit after # in the link, which browsers do not send to servers.')){
+    url=base+'#paye&g='+gross+
+      '&p='+document.getElementById('txPension').value.replace(/[^0-9]/g,'')+
+      '&r='+document.getElementById('txRent').value.replace(/[^0-9]/g,'');
+  }
+  if(waOnly){window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');return;}
+  if(window.sabiShare)sabiShare(btn,text,url);
+}
+(function(){
+  var m=/#paye&g=(\d+)&p=(\d*)&r=(\d*)/.exec(location.hash||'');
+  if(!m)return;
+  function set(id,v){if(v)document.getElementById(id).value=Number(v).toLocaleString('en-NG');}
+  set('txGross',m[1]);set('txPension',m[2]);set('txRent',m[3]);
+  ['txGross','txPension','txRent'].forEach(function(id){
+    document.getElementById(id).dispatchEvent(new Event('input'));});
+  var note=document.createElement('p');note.className='cr-meta';
+  note.textContent='Figures came from a shared link. Check them before you rely on the estimate; nothing was stored or sent.';
+  var out=document.getElementById('txPayeOut');
+  if(out&&out.parentNode)out.parentNode.insertBefore(note,out);
+})();
+</script>
 <div class="faq"><div class="lbl">QUESTIONS PEOPLE ASK</div><details open><summary>Is this tax advice?</summary><p>No. This page explains the published rules and estimates from the numbers you type. Confirm with the Nigeria Revenue Service, your state tax office, or an accredited tax agent before you file.</p></details><details><summary>Does anything I type leave this browser?</summary><p>Nothing you type leaves this browser. Nothing is stored, nothing is sent, and no BVN or Tax ID is asked for.</p></details><details><summary>What does the first ₦800,000 at 0% mean?</summary><p>The first ₦800,000 of chargeable income in a year is taxed at 0%. Chargeable income is not the same as gross salary: pension and rent relief come off first.</p></details><details><summary>Do I pay tax on share gains?</summary><p>Gains on Nigerian company shares can be exempt when sale proceeds are under ₦150 million and gains are ₦10 million or less in 12 months. Above that, the personal bands can apply. The decoder below tests both numbers in plain words.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this tax advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page explains the published rules and estimates from the numbers you type. Confirm with the Nigeria Revenue Service, your state tax office, or an accredited tax agent before you file."}}, {"@type": "Question", "name": "Does anything I type leave this browser?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing you type leaves this browser. Nothing is stored, nothing is sent, and no BVN or Tax ID is asked for."}}, {"@type": "Question", "name": "What does the first \u20a6800,000 at 0% mean?", "acceptedAnswer": {"@type": "Answer", "text": "The first \u20a6800,000 of chargeable income in a year is taxed at 0%. Chargeable income is not the same as gross salary: pension and rent relief come off first."}}, {"@type": "Question", "name": "Do I pay tax on share gains?", "acceptedAnswer": {"@type": "Answer", "text": "Gains on Nigerian company shares can be exempt when sale proceeds are under \u20a6150 million and gains are \u20a610 million or less in 12 months. Above that, the personal bands can apply. The decoder below tests both numbers in plain words."}}]}</script>
 </div>
 <footer><div class="footin">
-<span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock and credit scores, graded in public, plus tax maths shown · Scores and method only. Not advice.</span>
+<span class="footbrand">Sabi.</span> <span class="footline">Nigeria stock and credit scores, graded in public, plus tax maths shown</span>
 <p class="footlinks"><a href="index.html">Home</a><a href="board.html">Stocks</a><a href="credit.html">Credit</a><a href="tax.html">Tax</a><a href="ledger.html">Record</a><a href="watchlist.html">Watchlist</a><a href="rules.html">Grading rules</a></p>
 <p class="dim" style="font-size:13.5px;margin:8px 0 0">Scores and method only — never advice. Prices from the official NGX price list and public market feeds, dated on every page.</p>
 </div></footer>
@@ -1251,16 +1314,20 @@ function copyLink(btn, url){
    Fixed NGX holidays skipped; movable feasts are not guessed. */
 var NGX_FIXED_HOLIDAYS = ['01-01','05-01','06-12','10-01','12-25','12-26'];
 function sabiHolidaySet(year){
-  /* Fixed holidays falling on a weekend are observed the next
-     weekday (e.g. Boxing Day Sat 26 Dec 2026 -> Mon 28 Dec, NGX
-     closed); consecutive weekend holidays take consecutive days. */
+  /* Certain closures only: a fixed holiday ON a weekday. A fixed
+     holiday falling on a weekend is often observed the next
+     weekday, but government declares that, not always in advance,
+     so a shifted day is UNCERTAIN until declared: it is not in
+     this set, and the status line says "today's update not in
+     yet" rather than guessing "closed (holiday)". Same rule as
+     movable holidays. A declared observed day can be added here
+     as an explicit dated entry once declared. */
   var set = {};
   NGX_FIXED_HOLIDAYS.forEach(function(md){
     var p = md.split('-');
     var d = new Date(Date.UTC(year, +p[0]-1, +p[1]));
-    while(d.getUTCDay() === 0 || d.getUTCDay() === 6 || set[d.toISOString().slice(0,10)])
-      d.setUTCDate(d.getUTCDate() + 1);
-    set[d.toISOString().slice(0,10)] = 1;
+    if(d.getUTCDay() !== 0 && d.getUTCDay() !== 6)
+      set[d.toISOString().slice(0,10)] = 1;
   });
   return set;
 }
@@ -1291,6 +1358,37 @@ function sabiStaleInfo(feedIso, now){
               + 'Showing ' + fmt(feed) + ' until it does.'};
 }
 window.__sabiStaleInfo = sabiStaleInfo;
+function sabiMarketStatus(feedIso, now){
+  /* Certain closures only: weekends and fixed holidays on a
+     weekday. Observed shifts and movable holidays are never
+     guessed: if the
+     update is late for an unknown reason, say so with no reason. */
+  var ng = new Date(now.toLocaleString('en-US', {timeZone: 'Africa/Lag' + 'os'}));
+  var today = new Date(Date.UTC(ng.getFullYear(), ng.getMonth(), ng.getDate()));
+  var feed = new Date(feedIso + 'T00:00:00Z');
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmt(x){ return x.getUTCDate() + ' ' + months[x.getUTCMonth()] + ' ' + x.getUTCFullYear(); }
+  var base = 'Data as of ' + fmt(feed);
+  if(feed >= today) return base + '.';
+  var dow = today.getUTCDay();
+  var fixed = !!sabiHolidaySet(today.getUTCFullYear())[today.toISOString().slice(0,10)];
+  var closedCertain = (dow === 0 || dow === 6 || fixed);
+  var due = (ng.getHours() * 60 + ng.getMinutes()) >= (19 * 60 + 45);
+  var expected = new Date(today);
+  if(closedCertain || !due){
+    do { expected.setUTCDate(expected.getUTCDate() - 1); }
+    while(!sabiIsTradingDay(expected));
+  }
+  if(feed < expected) return base + " · today's update not in yet.";
+  if(closedCertain)
+    return base + ' · Market closed today (' + (fixed ? 'holiday' : 'weekend')
+      + ') · Next update after the next trading day.';
+  return base + " · today's update not in yet.";
+}
+window.__sabiMarketStatus = sabiMarketStatus;
+document.querySelectorAll('.mstatus[data-feed-date]').forEach(function(el){
+  el.textContent = sabiMarketStatus(el.getAttribute('data-feed-date'), new Date());
+});
 (function(){
   var el = document.getElementById('staleBanner'); if(!el) return;
   var info = sabiStaleInfo(el.getAttribute('data-feed-date'), new Date());
@@ -1454,5 +1552,124 @@ document.addEventListener('click', function(e){
 });
 window.addEventListener('resize', drawCharts);
 wlRender();
+
+/* PREVIEW 1 Jan 2027 helpers */
+function sabiShare(btn, text, url){
+  var full = text + ' ' + url;
+  function copied(){ if(btn) btn.textContent = 'Copied — paste it anywhere'; }
+  function copyFallback(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(full).then(copied, function(){ waFallback(); });
+    } else {
+      var ta=document.createElement('textarea'); ta.value=full;
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); copied(); }catch(e){ waFallback(); }
+      ta.remove();
+    }
+  }
+  function waFallback(){
+    window.open('https://wa.me/?text=' + encodeURIComponent(full), '_blank', 'noopener');
+  }
+  if(navigator.share){
+    navigator.share({text: text, url: url}).catch(function(e){
+      if(e && e.name === 'AbortError') return;
+      waFallback();
+    });
+  } else if(/Android|iPhone|iPad/i.test(navigator.userAgent || '')){
+    waFallback();
+  } else {
+    copyFallback();
+  }
+}
+window.sabiShare = sabiShare;
+(function(){
+  /* --hdrh: real header height so sticky legsub + scroll-padding land
+     headings below both bars; phone header is static, legsub top:0. */
+  function setHdr(){
+    var h = document.querySelector('header.top');
+    var phone = window.matchMedia('(max-width:640px)').matches;
+    document.documentElement.style.setProperty('--hdrh',
+      phone || !h ? '0px' : h.offsetHeight + 'px');
+  }
+  setHdr(); window.addEventListener('resize', setHdr);
+
+  /* Active legsub section follows scroll (tax anchors especially);
+     active item is scrolled fully into view inside the swipeable row. */
+  var links = Array.prototype.slice.call(
+    document.querySelectorAll('.legsub a[href*="#"]'));
+  function markActive(id){
+    links.forEach(function(a){
+      var on = a.getAttribute('href').split('#')[1] === id;
+      a.classList.toggle('on', on);
+      if(on){
+        a.setAttribute('aria-current', 'true');
+        var row=a.parentNode;
+        if(row)row.scrollLeft=a.offsetLeft-row.clientWidth/2+a.clientWidth/2;
+      } else a.removeAttribute('aria-current');
+    });
+  }
+  if(links.length){
+    var secs = links.map(function(a){
+      return document.getElementById(a.getAttribute('href').split('#')[1]);
+    }).filter(Boolean);
+    var ticking = false;
+    function onScroll(){
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        ticking = false;
+        var line = (parseInt(getComputedStyle(document.documentElement)
+          .getPropertyValue('--hdrh')) || 0) + 70;
+        var cur = secs[0];
+        secs.forEach(function(s){
+          if(s.getBoundingClientRect().top <= line) cur = s;
+        });
+        if(cur) markActive(cur.id);
+      });
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  }
+
+  /* Links land exactly: hash opens its details section and the heading
+     lands below the sticky bars (scroll-margin in CSS). */
+  function landHash(){
+    var id = location.hash ? location.hash.slice(1) : '';
+    if(!id || id.indexOf('/') >= 0) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var parent = el.closest ? el.closest('details') : null;
+    if(parent) parent.open = true;
+    requestAnimationFrame(function(){
+      el.scrollIntoView({block:'start'});
+      if(links.length) markActive(id);
+    });
+  }
+  window.addEventListener('hashchange', landHash);
+  landHash();
+
+  /* Search idle: tappable real examples on focus with an empty box;
+     Not covered shows only after an unmatched query (headGo). */
+  var inp = document.getElementById('lk-head');
+  var box = document.getElementById('sugg-head');
+  if(inp && box){
+    inp.addEventListener('focus', function(){
+      if(inp.value.trim()) return;
+      var base = (typeof SITEBASE !== 'undefined') ? SITEBASE : '';
+      var nb = (typeof NAMEBASE !== 'undefined' && NAMEBASE) ? NAMEBASE : 'board.html';
+      box.innerHTML =
+        '<div class="suggrow" data-ex="' + nb + '#/name/GTCO"><b>GTCO</b><span class="faint">example stock</span></div>' +
+        '<div class="suggrow" data-ex="' + nb + '#/name/DANGCEM"><b>Dangote Cement</b><span class="faint">example stock</span></div>' +
+        '<div class="suggrow" data-ex="' + base + 'tax.html#paye"><b>PAYE</b><span class="faint">example tax check</span></div>';
+      box.style.display = '';
+      box.querySelectorAll('[data-ex]').forEach(function(r){
+        r.addEventListener('pointerdown', function(e){
+          e.preventDefault(); location.href = r.getAttribute('data-ex');
+        });
+      });
+    });
+  }
+})();
+
 </script>
 </body></html>

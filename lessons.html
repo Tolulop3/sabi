@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="black">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lessons — Sabi</title>
@@ -8,7 +8,7 @@
 <meta property="og:description" content="Stock scores, loan-app checks and tax maths for Nigeria. Every number dated, every call checked in public.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tolulop3.github.io/sabi/lessons.html">
-<meta property="og:image" content="https://tolulop3.github.io/sabi/og.png">
+<meta property="og:image" content="https://tolulop3.github.io/sabi/og/lessons.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://tolulop3.github.io/sabi/lessons.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -21,16 +21,17 @@ try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')documen
 @font-face{font-family:'Inter';src:url('fonts/Inter-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'Fraunces';src:url('fonts/Fraunces-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
 
-/* ---- Theme: Sabi premium (ink navy + gold). Light by default; dark when the visitor picks it. ---- */
+/* ---- Theme: dark by default, same palette as Stocks/Credit/Tax
+   (black + amber); light when the visitor picks it. ---- */
 :root{--font:'Inter',-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--serif:'Fraunces',Georgia,'Times New Roman',serif}
 :root,[data-theme="light"]{--bg:#F7F4EE;--surface:#FFFFFF;--ink:#14171C;--dim:#5A606B;--faint:#767C87;--line:#E7E1D6;
 --up:#15803D;--down:#B42318;--gold:#C9A24B;--accent:#7A5B17;--navy:#0E1A2B;
 --btn:#0E1A2B;--btn-ink:#F5F1E8;--feature:#0E1A2B;--feature-ink:#F5F1E8;--feature-dim:rgba(245,241,232,.78);--feature-line:transparent;
 --chip:#F2EEE6;--leg-stocks:#12805c;--leg-credit:#b07414;--leg-tax:#2f6fed;--map:rgba(14,26,43,.035);--map-line:rgba(14,26,43,.18);--shadow:rgba(14,26,43,.08);--pop-up:#86EFAC;--pop-down:#FCA5A5}
-[data-theme="black"]{--bg:#0A111D;--surface:#111B2C;--ink:#F3EFE6;--dim:#A6ADBA;--faint:#8A93A3;--line:#22314A;
---up:#4ADE80;--down:#F87171;--gold:#C9A24B;--accent:#C9A24B;--navy:#16253D;
---btn:#C9A24B;--btn-ink:#14171C;--feature:#16253D;--feature-ink:#F5F1E8;--feature-dim:rgba(245,241,232,.78);--feature-line:rgba(255,255,255,.08);
---chip:rgba(255,255,255,.06);--leg-stocks:#57c785;--leg-credit:#fdbf68;--leg-tax:#7fb2ff;--map:rgba(201,162,75,.05);--map-line:rgba(201,162,75,.28);--shadow:rgba(0,0,0,.35);--pop-up:#86EFAC;--pop-down:#FCA5A5}
+[data-theme="black"]{--bg:#0b0b0e;--surface:#141419;--ink:#f4f2ea;--dim:#a3a3ad;--faint:#6e6e78;--line:#26262e;
+--up:#34c77b;--down:#f0645a;--gold:#fdbf68;--accent:#fdbf68;--navy:#141419;
+--btn:#fdbf68;--btn-ink:#14100a;--feature:#141419;--feature-ink:#f4f2ea;--feature-dim:rgba(244,242,234,.78);--feature-line:#26262e;
+--chip:rgba(255,255,255,.06);--leg-stocks:#57c785;--leg-credit:#fdbf68;--leg-tax:#7fb2ff;--map:rgba(253,191,104,.05);--map-line:rgba(253,191,104,.28);--shadow:rgba(0,0,0,.35);--pop-up:#86EFAC;--pop-down:#FCA5A5}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;transition:background .25s,color .25s}
@@ -159,7 +160,11 @@ nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .trust b{font-size:16px;font-weight:600}
 .trust p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--dim)}
 footer{margin:48px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
-footer a{color:var(--dim)}
+footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4px}
+.herolinks a{min-height:44px;display:inline-flex;align-items:center}
+.recordcard a{display:inline-flex;align-items:center;min-height:44px}
+.quizscore{margin:10px 0 0;font-size:13.5px;color:var(--dim)}
+.mstatus{margin:10px 0 0;font-size:13px;color:var(--faint)}
 
 /* ---- Motion: quiet, once, and off for Reduce Motion ---- */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
@@ -188,7 +193,7 @@ footer a{color:var(--dim)}
  .trust{grid-template-columns:1fr;gap:20px}
 }
 </style>
-</head>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0e"></head>
 <body>
 <div class="wrap">
 <header class="top">
@@ -199,62 +204,67 @@ footer a{color:var(--dim)}
 <section style="padding:44px 0 8px">
 <p class="eyebrow">Lessons</p>
 <h1 class="serif" style="margin:12px 0 0;font-size:44px;line-height:1.05;letter-spacing:-.02em">One lesson a day.</h1>
+<p class="quizscore" id="quizScoreLessons" style="font-size:14px;color:var(--dim)"></p>
 <p style="margin:14px 0 0;max-width:640px;font-size:17px;line-height:1.55;color:var(--dim)">Stocks, credit and tax in rotation. A lesson runs only when it is verified, carries a named source with a checked date, and is inside its valid window — expired lessons stay here in the archive, labelled with their dates, and never pose as today's.</p>
 </section>
-<article class="lesson" id="oando-rights-who-gets-new-shares" style="scroll-margin-top:90px">
+<article class="lesson" id="conditional-is-not-full-approval" style="scroll-margin-top:90px">
   <div class="lesson-top"><p class="eyebrow">Today’s lesson</p>
-  <span class="ltag"><span class="legdot stocks"></span>Stocks · 1 min · from today’s filings</span></div>
-  <h2 class="serif">Oando’s rights issue: who actually gets the new shares?</h2>
-  <p class="body">Oando is offering new shares at ₦50 each, one for every two you hold. Only holders on the register at the qualification date (13 Feb 2026) are entitled. Acceptance closes 15 Jan 2027, and the rights trade on their own as OAON until 12 Jan.</p>
-  <h3 class="serif" style="font-size:20px;margin:22px 0 0">What a rights issue is</h3><p class="body">The company offers new shares first to people who already hold its shares. Here the offer is one new share at ₦50 for every two shares held on the qualification date. It is an offer to existing holders, not a general sale to anyone who buys the share later.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">The date that decides it</h3><p class="body">Entitlement was fixed on 13 Feb 2026. If your name was on the register then, the rights are yours to accept, sell, or let lapse. If you buy Oando shares after that date, you get the shares only. The rights do not travel with them.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">Two deadlines, two different things</h3><p class="body">The rights themselves trade separately on the market as OAON until 12 Jan 2027. Acceptance of the offer closes on 15 Jan 2027. Trading the right and accepting the offer are different actions with different closing dates.</p>
-  <h3 class="serif" style="font-size:20px;margin:22px 0 0">Check it yourself</h3>
-  <ol style="margin:10px 0 0;padding-left:22px;font-size:15.5px;line-height:1.6;color:var(--dim)"><li style="margin:6px 0">Find the qualification date first. It decides who is entitled, before price is even discussed.</li><li style="margin:6px 0">Check whether the entitlement sits in your own account, in your name, before paying anyone for a rights story.</li><li style="margin:6px 0">Keep the two deadlines apart: last day to trade the rights, and last day to accept the offer.</li></ol>
-  <div class="quiz"><p>Quick check: if you buy Oando shares today, do you get the rights?</p>
-  <details><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show the answer</summary>
-  <p class="verdict">No. The entitlement was fixed by the 13 Feb 2026 qualification date. Buying the shares now does not add the rights.</p></details></div>
-  <div class="lesson-foot"><span>Source: Oando rights issue circular · checked 07 Dec 2026 · runs to 15 Jan 2027</span>
-  <span><a href="https://tolulop3.github.io/sabi/board.html#/name/OANDO">See Oando on the board ›</a></span></div>
-  <p class="body" style="font-size:13.5px">How this was checked: Terms read from the rights issue circular and cross-checked against Oando’s final-terms announcement: ₦50 a share, one new share for every two held, qualification date 13 Feb 2026, acceptance to 15 Jan 2027, rights trading as OAON to 12 Jan 2027.</p>
-</article>
-<h2 class="serif" id="stocks" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot stocks"></span>Stocks lessons</h2><article class="lesson" id="oando-rights-who-gets-new-shares-archive" style="scroll-margin-top:90px">
-  <div class="lesson-top"><p class="eyebrow">Lesson</p>
-  <span class="ltag"><span class="legdot stocks"></span>Stocks · 1 min · from today’s filings</span></div>
-  <h2 class="serif">Oando’s rights issue: who actually gets the new shares?</h2>
-  <p class="body">Oando is offering new shares at ₦50 each, one for every two you hold. Only holders on the register at the qualification date (13 Feb 2026) are entitled. Acceptance closes 15 Jan 2027, and the rights trade on their own as OAON until 12 Jan.</p>
-  <h3 class="serif" style="font-size:20px;margin:22px 0 0">What a rights issue is</h3><p class="body">The company offers new shares first to people who already hold its shares. Here the offer is one new share at ₦50 for every two shares held on the qualification date. It is an offer to existing holders, not a general sale to anyone who buys the share later.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">The date that decides it</h3><p class="body">Entitlement was fixed on 13 Feb 2026. If your name was on the register then, the rights are yours to accept, sell, or let lapse. If you buy Oando shares after that date, you get the shares only. The rights do not travel with them.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">Two deadlines, two different things</h3><p class="body">The rights themselves trade separately on the market as OAON until 12 Jan 2027. Acceptance of the offer closes on 15 Jan 2027. Trading the right and accepting the offer are different actions with different closing dates.</p>
-  <h3 class="serif" style="font-size:20px;margin:22px 0 0">Check it yourself</h3>
-  <ol style="margin:10px 0 0;padding-left:22px;font-size:15.5px;line-height:1.6;color:var(--dim)"><li style="margin:6px 0">Find the qualification date first. It decides who is entitled, before price is even discussed.</li><li style="margin:6px 0">Check whether the entitlement sits in your own account, in your name, before paying anyone for a rights story.</li><li style="margin:6px 0">Keep the two deadlines apart: last day to trade the rights, and last day to accept the offer.</li></ol>
-  <div class="quiz"><p>Quick check: if you buy Oando shares today, do you get the rights?</p>
-  <details><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show the answer</summary>
-  <p class="verdict">No. The entitlement was fixed by the 13 Feb 2026 qualification date. Buying the shares now does not add the rights.</p></details></div>
-  <div class="lesson-foot"><span>Source: Oando rights issue circular · checked 07 Dec 2026 · runs to 15 Jan 2027</span>
-  <span><a href="https://tolulop3.github.io/sabi/board.html#/name/OANDO">See Oando on the board ›</a></span></div>
-  <p class="body" style="font-size:13.5px">How this was checked: Terms read from the rights issue circular and cross-checked against Oando’s final-terms announcement: ₦50 a share, one new share for every two held, qualification date 13 Feb 2026, acceptance to 15 Jan 2027, rights trading as OAON to 12 Jan 2027.</p>
-</article><h2 class="serif" id="credit" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot credit"></span>Credit lessons</h2><article class="lesson" id="conditional-is-not-full-approval-archive" style="scroll-margin-top:90px">
-  <div class="lesson-top"><p class="eyebrow">Lesson</p>
   <span class="ltag"><span class="legdot credit"></span>Credit · 1 min · register checked 31 Dec 2026</span></div>
   <h2 class="serif">“Conditional” is not full approval</h2>
   <p class="body">On the FCCPC register, conditional means a loan app is registered on conditions. It is not the same as full approval, and it can be withdrawn. Two of the 26 apps Sabi tracks sat on the conditional list when the register was checked on 31 Dec 2026.</p>
+  
   <h3 class="serif" style="font-size:20px;margin:22px 0 0">Four labels, four different things</h3><p class="body">Approved means the lender met the FCCPC requirements. Conditional means it is registered on conditions, which is not full approval and can be withdrawn. Watchlist means it is being watched. Delisted means it was removed. An app can appear on more than one list at once, so one label alone never tells the whole story.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">Match the company, not just the app name</h3><p class="body">The register lists companies. The name on your phone screen may be a brand name, while the registered company behind it carries a different name. Checking only the app name can miss the listing, or match the wrong company entirely.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">Why the checked date matters</h3><p class="body">Registers change. A status read months ago may no longer hold. Every Sabi lender page shows the date its register read was checked, and calls are graded later against register changes, in public.</p>
   <h3 class="serif" style="font-size:20px;margin:22px 0 0">Check it yourself</h3>
   <ol style="margin:10px 0 0;padding-left:22px;font-size:15.5px;line-height:1.6;color:var(--dim)"><li style="margin:6px 0">Find the company name behind the app, then search that name on the register.</li><li style="margin:6px 0">Read every list the company appears on, not only the first one you find.</li><li style="margin:6px 0">Check the date the register was last read. An old check is a weaker check.</li></ol>
   <div class="quiz"><p>Quick check: if a loan app is on the conditional list, is it fully approved?</p>
   <details><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show the answer</summary>
-  <p class="verdict">No. Conditional registration comes with conditions attached. Full approval is a different list.</p></details></div>
+  <p class="verdict">Conditional registration comes with conditions attached. Full approval is a different list.</p></details></div>
   <div class="lesson-foot"><span>Source: FCCPC register, checked 31 Dec 2026 · checked 31 Dec 2026 · runs to 07 Jan 2027</span>
   <span><a href="https://tolulop3.github.io/sabi/lenders.html">See the lender scorecard ›</a></span></div>
-  <p class="body" style="font-size:13.5px">How this was checked: All 26 tracked lenders re-read name by name against the FCCPC register on 31 Dec 2026: 19 approved, 2 conditional, 9 on the watchlist, 9 delisted, 5 CBN-licensed waiver. The register is re-read weekly; this lesson expires seven days after its check so it cannot keep running on an old read.</p>
+  <p class="body" style="font-size:13.5px">How this was checked: Nigeria: all 26 tracked lenders re-read name by name against the FCCPC register on 31 Dec 2026: 19 approved, 2 conditional, 9 on the watchlist, 9 delisted, 5 CBN-licensed waiver. The register is re-read weekly; this lesson expires seven days after its check so it cannot keep running on an old read.</p>
+</article>
+<h2 class="serif" id="stocks" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot stocks"></span>Stocks lessons</h2><article class="lesson" id="oando-rights-who-gets-new-shares-archive" style="scroll-margin-top:90px">
+  <div class="lesson-top"><p class="eyebrow">Lesson</p>
+  <span class="ltag"><span class="legdot stocks"></span>Stocks · 1 min · from today’s filings</span></div>
+  <h2 class="serif">Oando’s rights issue: who actually gets the new shares?</h2>
+  <p class="body">Oando is offering new shares at ₦50 each, one for every two you hold. Only holders on the register at the qualification date (13 Feb 2026) are entitled. On the NGX, the rights can be traded until 15 Jan 2027, the same day acceptance closes. (In South Africa they trade as OAON until 12 Jan.)</p>
+  <p class="body" style="border:1px solid var(--line);border-radius:12px;padding:12px 14px"><b>Correction, checked 1 Jan 2027: an earlier version of this lesson said the rights trade as OAON until 12 Jan 2027 without naming the market. That date is South Africa. On the NGX, the rights can be traded until 15 Jan 2027, the same day acceptance closes. The earlier wording is kept here so the fix is visible, not silent.</b></p>
+  <h3 class="serif" style="font-size:20px;margin:22px 0 0">What a rights issue is</h3><p class="body">The company offers new shares first to people who already hold its shares. Here the offer is one new share at ₦50 for every two shares held on the qualification date. It is an offer to existing holders, not a general sale to anyone who buys the share later.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">The date that decides it</h3><p class="body">Entitlement was fixed on 13 Feb 2026. If your name was on the register then, the rights are yours to accept, sell, or let lapse. If you buy Oando shares after that date, you get the shares only. The rights do not travel with them.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">One closing day on the NGX</h3><p class="body">On the NGX, the rights can be traded until 15 Jan 2027, the same day acceptance closes. (In South Africa they trade as OAON until 12 Jan.) Trading the right and accepting the offer are different actions, but in Nigeria both close on 15 Jan 2027.</p>
+  <h3 class="serif" style="font-size:20px;margin:22px 0 0">Check it yourself</h3>
+  <ol style="margin:10px 0 0;padding-left:22px;font-size:15.5px;line-height:1.6;color:var(--dim)"><li style="margin:6px 0">Find the qualification date first. It decides who is entitled, before price is even discussed.</li><li style="margin:6px 0">Check whether the entitlement sits in your own account, in your name, before paying anyone for a rights story.</li><li style="margin:6px 0">Name the market for every date: on the NGX, rights trading and acceptance both close 15 Jan 2027; in South Africa, OAON trading closes 12 Jan 2027.</li></ol>
+  <div class="quiz"><p>Quick check: if you buy Oando shares today, do you get the rights?</p>
+  <details><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show the answer</summary>
+  <p class="verdict">The entitlement was fixed by the 13 Feb 2026 qualification date. Buying the shares now does not add the rights.</p></details></div>
+  <div class="lesson-foot"><span>Source: Oando rights issue circular · checked 01 Jan 2027 · runs to 15 Jan 2027</span>
+  <span><a href="https://tolulop3.github.io/sabi/board.html#/name/OANDO">See Oando on the board ›</a></span></div>
+  <p class="body" style="font-size:13.5px">How this was checked: Terms read from the rights issue circular and cross-checked against Oando&#x27;s final-terms announcement, market by market: NGX (Nigeria) — ₦50 a share, one new share for every two held, qualification date 13 Feb 2026, rights trading and acceptance both to 15 Jan 2027; South Africa — the rights trade as OAON to 12 Jan 2027. Correction re-checked 1 Jan 2027.</p>
+</article><h2 class="serif" id="credit" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot credit"></span>Credit lessons</h2><article class="lesson" id="conditional-is-not-full-approval-archive" style="scroll-margin-top:90px">
+  <div class="lesson-top"><p class="eyebrow">Lesson</p>
+  <span class="ltag"><span class="legdot credit"></span>Credit · 1 min · register checked 31 Dec 2026</span></div>
+  <h2 class="serif">“Conditional” is not full approval</h2>
+  <p class="body">On the FCCPC register, conditional means a loan app is registered on conditions. It is not the same as full approval, and it can be withdrawn. Two of the 26 apps Sabi tracks sat on the conditional list when the register was checked on 31 Dec 2026.</p>
+  
+  <h3 class="serif" style="font-size:20px;margin:22px 0 0">Four labels, four different things</h3><p class="body">Approved means the lender met the FCCPC requirements. Conditional means it is registered on conditions, which is not full approval and can be withdrawn. Watchlist means it is being watched. Delisted means it was removed. An app can appear on more than one list at once, so one label alone never tells the whole story.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">Match the company, not just the app name</h3><p class="body">The register lists companies. The name on your phone screen may be a brand name, while the registered company behind it carries a different name. Checking only the app name can miss the listing, or match the wrong company entirely.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">Why the checked date matters</h3><p class="body">Registers change. A status read months ago may no longer hold. Every Sabi lender page shows the date its register read was checked, and calls are graded later against register changes, in public.</p>
+  <h3 class="serif" style="font-size:20px;margin:22px 0 0">Check it yourself</h3>
+  <ol style="margin:10px 0 0;padding-left:22px;font-size:15.5px;line-height:1.6;color:var(--dim)"><li style="margin:6px 0">Find the company name behind the app, then search that name on the register.</li><li style="margin:6px 0">Read every list the company appears on, not only the first one you find.</li><li style="margin:6px 0">Check the date the register was last read. An old check is a weaker check.</li></ol>
+  <div class="quiz"><p>Quick check: if a loan app is on the conditional list, is it fully approved?</p>
+  <details><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show the answer</summary>
+  <p class="verdict">Conditional registration comes with conditions attached. Full approval is a different list.</p></details></div>
+  <div class="lesson-foot"><span>Source: FCCPC register, checked 31 Dec 2026 · checked 31 Dec 2026 · runs to 07 Jan 2027</span>
+  <span><a href="https://tolulop3.github.io/sabi/lenders.html">See the lender scorecard ›</a></span></div>
+  <p class="body" style="font-size:13.5px">How this was checked: Nigeria: all 26 tracked lenders re-read name by name against the FCCPC register on 31 Dec 2026: 19 approved, 2 conditional, 9 on the watchlist, 9 delisted, 5 CBN-licensed waiver. The register is re-read weekly; this lesson expires seven days after its check so it cannot keep running on an old read.</p>
 </article><h2 class="serif" id="tax" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot tax"></span>Tax lessons</h2><article class="lesson" id="jan-1-did-not-change-salary-tax-archive" style="scroll-margin-top:90px">
   <div class="lesson-top"><p class="eyebrow">Lesson</p>
   <span class="ltag"><span class="legdot tax"></span>Tax · 1 min · rules checked 31 Dec 2026</span></div>
   <h2 class="serif">Jan 1 did not change your salary tax</h2>
   <p class="body">The PAYE bands did not change on 1 Jan 2027. On ₦6m gross pay with ₦480k pension contributions and ₦1.5m rent, the estimate is ₦729,600 a year, on the same bands as before.</p>
+  
   <h3 class="serif" style="font-size:20px;margin:22px 0 0">What stayed the same</h3><p class="body">Salary tax runs on progressive PAYE bands, and those bands did not change on 1 Jan 2027. A new year on the calendar is not by itself a tax change. The change has to be written in the Act or in official guidance.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">The worked example</h3><p class="body">On ₦6,000,000 gross pay, less ₦480,000 pension contributions, with ₦1,500,000 rent relief claimed under its conditions, the estimate is ₦729,600 for the year. Same pay, same reliefs, same bands: the same answer either side of Jan 1.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">What can still change your tax</h3><p class="body">Your own numbers. A pay rise, different pension contributions, rent relief you can or cannot claim, and other eligible deductions all move the estimate. Pension contributions come off pay before tax; pension income itself is not salary and does not belong in the employment estimator.</p>
   <h3 class="serif" style="font-size:20px;margin:22px 0 0">Check it yourself</h3>
   <ol style="margin:10px 0 0;padding-left:22px;font-size:15.5px;line-height:1.6;color:var(--dim)"><li style="margin:6px 0">Ask which tax changed, and where it is written. Salary tax, withholding tax and company tax move separately.</li><li style="margin:6px 0">Recompute with your own gross pay, pension contributions and rent, with the maths shown.</li><li style="margin:6px 0">Keep the documents behind every relief you claim. The estimate is only as good as the papers under it.</li></ol>
   <div class="quiz"><p>Quick check: are the PAYE bands the same on 1 Jan 2027 as they were on 31 Dec 2026?</p>
   <details><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show the answer</summary>
-  <p class="verdict">Yes. Jan 1 was not a salary-tax change. The PAYE bands stayed where they were.</p></details></div>
+  <p class="verdict">Jan 1 was not a salary-tax change. The PAYE bands stayed where they were.</p></details></div>
   <div class="lesson-foot"><span>Source: Nigeria Tax Act 2025, maths shown on the Tax page · checked 31 Dec 2026 · runs to 31 Jan 2027</span>
   <span><a href="https://tolulop3.github.io/sabi/tax.html#paye">Work out your own PAYE ›</a></span></div>
   <p class="body" style="font-size:13.5px">How this was checked: PAYE bands and reliefs checked against the Nigeria Tax Act 2025 on 31 Dec 2026, with the worked example recomputed independently: ₦6m gross, ₦480k pension contributions, ₦1.5m rent gives ₦729,600. Other tax rules did move around Jan 1, so this lesson is about salary tax only.</p>
@@ -266,6 +276,12 @@ document.getElementById('themeBtn').addEventListener('click',function(){
   var t=document.documentElement.dataset.theme==='black'?'light':'black';
   document.documentElement.dataset.theme=t; try{localStorage.setItem('sabi_theme',t);}catch(e){}
 });
+try{
+  var s=JSON.parse(localStorage.getItem('sabi_quiz_score')||'{"right":{},"seen":{}}');
+  var y=Object.keys(s.seen||{}).length,x=Object.keys(s.right||{}).length;
+  if(y)document.getElementById('quizScoreLessons').textContent=
+    'Your quick checks: '+x+' of '+y+' on market rules. Stored on this device only.';
+}catch(e){}
 </script>
 
 <script>
