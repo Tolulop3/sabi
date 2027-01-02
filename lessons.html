@@ -34,6 +34,9 @@ try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')documen
 --chip:rgba(255,255,255,.06);--leg-stocks:#57c785;--leg-credit:#fdbf68;--leg-tax:#7fb2ff;--map:rgba(253,191,104,.05);--map-line:rgba(253,191,104,.28);--shadow:rgba(0,0,0,.35);--pop-up:#86EFAC;--pop-down:#FCA5A5}
 
 *{box-sizing:border-box}
+html{scroll-padding-top:96px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+summary{min-height:44px;display:flex;align-items:center}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;transition:background .25s,color .25s}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
@@ -46,12 +49,12 @@ a{color:inherit}
 header.top{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;padding:18px 0;border-bottom:1px solid var(--line);background:var(--bg)}
 .hright{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-width:0}
 .hright{justify-self:end}
-.logo{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:var(--ink);justify-self:start}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;flex:none;text-decoration:none;color:var(--ink);justify-self:start}
 .logo .mark{width:32px;height:32px;border-radius:10px;background:var(--navy);box-shadow:inset 0 0 0 1px var(--feature-line);display:flex;align-items:center;justify-content:center}
 .logo .mark i{width:11px;height:11px;border-radius:50%;background:var(--gold)}
 .logo b{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.02em}
 nav.main{margin:0;display:flex;gap:6px;flex-wrap:nowrap;white-space:nowrap;flex:none}
-nav.main a{color:var(--dim);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px}
+nav.main a{color:var(--dim);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
 nav.main a:hover{color:var(--ink)}
 nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .legdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--gold)}
@@ -85,9 +88,10 @@ nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .mapbox{flex:0 1 600px;max-width:100%;overflow:hidden}
 .mapstage{position:relative;width:600px;height:550px}
 .mapstage svg{position:absolute;inset:0}
-.doorcard{position:absolute;left:352px;width:248px;padding:18px 18px 16px;border-radius:18px;text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:0 10px 30px var(--shadow);transition:transform .2s ease,border-color .2s ease}
-.doorcard:hover{transform:translateY(-2px);border-color:var(--gold)}
+.doorcard{position:absolute;left:352px;width:248px;min-height:154px;padding:18px 18px 16px;border-radius:18px;text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:0 10px 30px var(--shadow);transition:transform .2s ease,border-color .2s ease}
+.doorcard:hover,.doorcard:active,.doorcard:focus{transform:translateY(-2px);border-color:var(--gold)}
 .doorcard.feature{background:var(--feature);color:var(--feature-ink);border-color:var(--feature-line)}
+.doorcard.feature:hover,.doorcard.feature:active,.doorcard.feature:focus{border-color:var(--gold)}
 .doorcard.feature .k{color:var(--gold)}
 .doorcard .k{color:var(--accent)}
 .doorcard.feature .up{color:var(--pop-up)}.doorcard.feature .down{color:var(--pop-down)}
@@ -97,9 +101,7 @@ nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .doorcard.feature .s{color:var(--feature-dim)}
 .up{color:var(--up)}.down{color:var(--down)}
 
-/* ---- Phone door cards (replace the map under 900px) ---- */
-.doors{display:none;flex-direction:column;gap:12px;padding-bottom:8px}
-.doors .doorcard{position:static;width:auto}
+/* ---- Phone: same single card set, stacked (no duplicate DOM) ---- */
 
 /* ---- Lesson ---- */
 .lesson{margin:8px 0 48px;padding:24px 26px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
@@ -112,7 +114,7 @@ nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .quiz button[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
 .verdict{margin:12px 0 0;font-size:14.5px;line-height:1.55}
 .lesson-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
-.lesson-foot a{color:var(--accent);font-weight:600;text-decoration:none;padding:10px 2px;display:inline-block}
+.lesson-foot a{color:var(--accent);font-weight:600;text-decoration:none;padding:10px 2px;display:inline-flex;align-items:center;min-height:44px}
 .ltag{font-size:12px;color:var(--faint);display:inline-flex;align-items:center}
 .ltopics{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .ltopics a .legdot{margin-right:5px}
@@ -131,7 +133,7 @@ nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 .news .hl{margin:0;font-size:17.5px;line-height:1.45;font-weight:500}
 .news .hl a{text-decoration:none}.news .hl a:hover{text-decoration:underline}
 .news .who{margin:8px 0 0;font-size:14px;color:var(--dim)}
-.mk{font:inherit;color:var(--accent);background:none;border:0;padding:0 0 1px;cursor:pointer;border-bottom:2px dotted currentColor;font-weight:600}
+.mk{font:inherit;color:var(--accent);background:none;border:0;padding:10px 2px;min-height:44px;cursor:pointer;border-bottom:2px dotted currentColor;font-weight:600}
 .pop{margin-top:12px;max-width:380px;padding:16px 18px;border-radius:16px;background:var(--feature);color:var(--feature-ink);border:1px solid var(--feature-line);box-shadow:0 16px 40px var(--shadow)}
 .pop .row1{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
 .pop .x{width:32px;height:32px;border:0;background:transparent;color:var(--feature-dim);cursor:pointer;font-size:18px}
@@ -179,7 +181,7 @@ footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4p
 
 /* ---- Responsive ---- */
 @media(max-width:1023px) and (min-width:641px){header.top{gap:12px}nav.main a{padding:12px 7px;font-size:14px}}
-@media(max-width:900px){.mapbox{display:none}.minimap{display:block}.hero{overflow-x:clip}.doors{display:flex}.hero{padding:32px 0 20px;gap:24px}}
+@media(max-width:900px){.minimap{display:block}.hero{overflow-x:clip;padding:32px 0 20px;gap:24px}.mapbox{flex:1 1 100%;width:100%;overflow:visible}.mapstage{width:auto;height:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:8px}.mapstage svg{display:none}.mapstage .doorcard{position:static;width:auto;min-height:112px}}
 @media(max-width:640px){
  .wrap{padding:0 20px}
  header.top{grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px 0 14px}
@@ -207,7 +209,7 @@ footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4p
 <p class="quizscore" id="quizScoreLessons" style="font-size:14px;color:var(--dim)"></p>
 <p style="margin:14px 0 0;max-width:640px;font-size:17px;line-height:1.55;color:var(--dim)">Stocks, credit and tax in rotation. A lesson runs only when it is verified, carries a named source with a checked date, and is inside its valid window — expired lessons stay here in the archive, labelled with their dates, and never pose as today's.</p>
 </section>
-<article class="lesson" id="conditional-is-not-full-approval" style="scroll-margin-top:90px">
+<article class="lesson" id="today" style="scroll-margin-top:90px">
   <div class="lesson-top"><p class="eyebrow">Today’s lesson</p>
   <span class="ltag"><span class="legdot credit"></span>Credit · 1 min · register checked 31 Dec 2026</span></div>
   <h2 class="serif">“Conditional” is not full approval</h2>
@@ -223,7 +225,7 @@ footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4p
   <span><a href="https://tolulop3.github.io/sabi/lenders.html">See the lender scorecard ›</a></span></div>
   <p class="body" style="font-size:13.5px">How this was checked: Nigeria: all 26 tracked lenders re-read name by name against the FCCPC register on 31 Dec 2026: 19 approved, 2 conditional, 9 on the watchlist, 9 delisted, 5 CBN-licensed waiver. The register is re-read weekly; this lesson expires seven days after its check so it cannot keep running on an old read.</p>
 </article>
-<h2 class="serif" id="stocks" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot stocks"></span>Stocks lessons</h2><article class="lesson" id="oando-rights-who-gets-new-shares-archive" style="scroll-margin-top:90px">
+<h2 class="serif" id="stocks" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot stocks"></span>Stocks lessons</h2><article class="lesson" id="oando-rights-who-gets-new-shares" style="scroll-margin-top:90px">
   <div class="lesson-top"><p class="eyebrow">Lesson</p>
   <span class="ltag"><span class="legdot stocks"></span>Stocks · 1 min · from today’s filings</span></div>
   <h2 class="serif">Oando’s rights issue: who actually gets the new shares?</h2>
@@ -238,7 +240,7 @@ footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4p
   <div class="lesson-foot"><span>Source: Oando rights issue circular · checked 01 Jan 2027 · runs to 15 Jan 2027</span>
   <span><a href="https://tolulop3.github.io/sabi/board.html#/name/OANDO">See Oando on the board ›</a></span></div>
   <p class="body" style="font-size:13.5px">How this was checked: Terms read from the rights issue circular and cross-checked against Oando&#x27;s final-terms announcement, market by market: NGX (Nigeria) — ₦50 a share, one new share for every two held, qualification date 13 Feb 2026, rights trading and acceptance both to 15 Jan 2027; South Africa — the rights trade as OAON to 12 Jan 2027. Correction re-checked 1 Jan 2027.</p>
-</article><h2 class="serif" id="credit" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot credit"></span>Credit lessons</h2><article class="lesson" id="conditional-is-not-full-approval-archive" style="scroll-margin-top:90px">
+</article><h2 class="serif" id="credit" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot credit"></span>Credit lessons</h2><article class="lesson" id="conditional-is-not-full-approval" style="scroll-margin-top:90px">
   <div class="lesson-top"><p class="eyebrow">Lesson</p>
   <span class="ltag"><span class="legdot credit"></span>Credit · 1 min · register checked 31 Dec 2026</span></div>
   <h2 class="serif">“Conditional” is not full approval</h2>
@@ -253,7 +255,7 @@ footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4p
   <div class="lesson-foot"><span>Source: FCCPC register, checked 31 Dec 2026 · checked 31 Dec 2026 · runs to 07 Jan 2027</span>
   <span><a href="https://tolulop3.github.io/sabi/lenders.html">See the lender scorecard ›</a></span></div>
   <p class="body" style="font-size:13.5px">How this was checked: Nigeria: all 26 tracked lenders re-read name by name against the FCCPC register on 31 Dec 2026: 19 approved, 2 conditional, 9 on the watchlist, 9 delisted, 5 CBN-licensed waiver. The register is re-read weekly; this lesson expires seven days after its check so it cannot keep running on an old read.</p>
-</article><h2 class="serif" id="tax" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot tax"></span>Tax lessons</h2><article class="lesson" id="jan-1-did-not-change-salary-tax-archive" style="scroll-margin-top:90px">
+</article><h2 class="serif" id="tax" style="font-size:26px;margin:40px 0 16px;scroll-margin-top:90px"><span class="legdot tax"></span>Tax lessons</h2><article class="lesson" id="jan-1-did-not-change-salary-tax" style="scroll-margin-top:90px">
   <div class="lesson-top"><p class="eyebrow">Lesson</p>
   <span class="ltag"><span class="legdot tax"></span>Tax · 1 min · rules checked 31 Dec 2026</span></div>
   <h2 class="serif">Jan 1 did not change your salary tax</h2>
@@ -269,7 +271,7 @@ footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4p
   <span><a href="https://tolulop3.github.io/sabi/tax.html#paye">Work out your own PAYE ›</a></span></div>
   <p class="body" style="font-size:13.5px">How this was checked: PAYE bands and reliefs checked against the Nigeria Tax Act 2025 on 31 Dec 2026, with the worked example recomputed independently: ₦6m gross, ₦480k pension contributions, ₦1.5m rent gives ₦729,600. Other tax rules did move around Jan 1, so this lesson is about salary tax only.</p>
 </article>
-<footer>Free, no ads, no account. Scores and method only, not advice. · <a href="index.html">Home</a> · <a href="board.html">Stocks</a> · <a href="credit.html">Credit</a> · <a href="tax.html">Tax</a> · <a href="ledger.html">Record</a> · <a href="rules.html">Rules</a></footer>
+<footer>Free, no ads, no account. Scores and method only, not advice. · <span class="footlinks"><a href="index.html">Home</a> · <a href="board.html">Stocks</a> · <a href="credit.html">Credit</a> · <a href="tax.html">Tax</a> · <a href="ledger.html">Record</a> · <a href="rules.html">Rules</a></span></footer>
 </div>
 <script>
 document.getElementById('themeBtn').addEventListener('click',function(){
@@ -280,7 +282,7 @@ try{
   var s=JSON.parse(localStorage.getItem('sabi_quiz_score')||'{"right":{},"seen":{}}');
   var y=Object.keys(s.seen||{}).length,x=Object.keys(s.right||{}).length;
   if(y)document.getElementById('quizScoreLessons').textContent=
-    'Your quick checks: '+x+' of '+y+' on market rules. Stored on this device only.';
+    'Your quick checks: '+x+' of '+y+' right. Stored on this device only.';
 }catch(e){}
 </script>
 
