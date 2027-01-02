@@ -357,15 +357,50 @@ $('#themeBtn').addEventListener('click',function(){
     el.textContent=status(el.getAttribute('data-feed-date'),new Date());});
 })();
 
-/* ---- Live numbers ---- */
-var _conn=navigator.connection||{};if(!(_conn.saveData||/2g/.test(_conn.effectiveType||'')))fetch('extension-data.json').then(function(r){return r.json();}).then(function(d){
+/* ---- Live numbers + search data ----
+   Normal connection: load now. Data Saver / 2G: the static build
+   values already on the page stand, and the 44KB data file is NOT
+   fetched until the visitor first taps or types in search (checker
+   Jan 2: skipping it outright left stock search empty and produced
+   a false "Not covered yet" for covered names like Zenith). */
+var DATA_STATE='idle',DATA_PROMISE=null,SEARCH_REFRESH=null;
+function applyData(d){
   DATA=d; var c=d.companies,up=0,dn=0,fl=0,sc=0;
   c.forEach(function(x){if(x.score!=null)sc++; if(x.changePct>0)up++; else if(x.changePct<0)dn++; else fl++;});
   setF('scored',sc);setF('tracked',c.length);setF('up',up);setF('down',dn);setF('flat',fl);
   if(d.record){setF('given',d.record.givenOut);setF('rup',d.record.up);setF('rnot',d.record.notUp);
     var p=d.record.givenOut?d.record.up/d.record.givenOut*100:50; $('#rUp').style.width=p+'%'; $('#rDown').style.width=(100-p)+'%';}
   setF('asof','Data as of '+fmtDate(d.pricesAsOf||d.feedDate)+'.');
-}).catch(function(){});
+}
+function loadData(){
+  if(DATA_STATE==='ready')return Promise.resolve(true);
+  if(DATA_PROMISE)return DATA_PROMISE;
+  DATA_STATE='loading';
+  var opts={};
+  try{
+    if(window.AbortController){
+      var ctl=new AbortController(); opts.signal=ctl.signal;
+      setTimeout(function(){try{ctl.abort();}catch(e){}},20000);
+    }
+  }catch(e){}
+  DATA_PROMISE=fetch('extension-data.json',opts)
+    .then(function(r){if(!r.ok)throw new Error('data '+r.status);return r.json();})
+    .then(function(d){
+      if(!d||!d.companies||!d.companies.length)throw new Error('data empty');
+      applyData(d); DATA_STATE='ready';
+      if(SEARCH_REFRESH)SEARCH_REFRESH();
+      return true;
+    })
+    .catch(function(){
+      DATA_STATE='failed'; DATA_PROMISE=null;
+      if(SEARCH_REFRESH)SEARCH_REFRESH();
+      return false;
+    });
+  return DATA_PROMISE;
+}
+var _conn=navigator.connection||{};
+var LITE=!!(_conn.saveData||/2g/.test(_conn.effectiveType||''));
+if(!LITE)loadData();
 
 /* ---- Score popup on news names ---- */
 var popCloseTimer=null;
@@ -457,23 +492,67 @@ function matches(q){
   LENDERS.forEach(function(l){var nn=norm(l[0]);if(nn.indexOf(q)>=0)out.push({label:l[0],sub:'Loan app',href:'lender/'+l[1]+'.html',rank:nn.indexOf(q)===0?1:2});});
   return out.sort(function(a,b){return a.rank-b.rank;}).slice(0,7);
 }
+function boardFallback(q){
+  var ref='';
+  try{ref=new URLSearchParams(location.search).get('ref')||'';}catch(e){}
+  return BOARD+'?q='+encodeURIComponent(q)+(ref?'&ref='+encodeURIComponent(ref):'');
+}
 function render(){
-  if(!items.length){box.style.display='none';box.innerHTML='';return;}
-  box.innerHTML=''; items.forEach(function(it,i){
+  var q=inp.value.trim();
+  box.innerHTML='';
+  items.forEach(function(it,i){
     var a=document.createElement('a'); a.className='suggrow'+(i===hl?' hl':''); a.href=it.href; a.setAttribute('role','option');
     var b=document.createElement('b'); b.textContent=it.label; var s=document.createElement('span'); s.textContent=it.sub;
     a.appendChild(b); a.appendChild(s); box.appendChild(a);
-  }); box.style.display='';
+  });
+  /* While the data file is still on its way, say so — never let an
+     empty suggestion list read as "not covered". If it cannot load,
+     hand the search to the board instead of judging it here. */
+  if(q.length>=2&&DATA_STATE==='loading'){
+    var wait=document.createElement('div'); wait.className='suggrow'; wait.setAttribute('role','status');
+    var wb=document.createElement('b'); wb.textContent='Loading search…';
+    var ws=document.createElement('span'); ws.textContent='slow connection';
+    wait.appendChild(wb); wait.appendChild(ws); box.appendChild(wait);
+  }else if(q.length>=2&&DATA_STATE==='failed'){
+    var a2=document.createElement('a'); a2.className='suggrow'; a2.href=boardFallback(q); a2.setAttribute('role','option');
+    var b2=document.createElement('b'); b2.textContent='Search the board for “'+q+'”';
+    var s2=document.createElement('span'); s2.textContent='data did not load here';
+    a2.appendChild(b2); a2.appendChild(s2); box.appendChild(a2);
+  }
+  box.style.display=box.children.length?'':'none';
 }
+function refreshSearch(){items=matches(inp.value);render();}
+SEARCH_REFRESH=refreshSearch;
 function go(){
   var q=inp.value.trim(); if(!q)return;
+  if(DATA_STATE!=='ready'){
+    /* Do not judge the name until the data has had its chance. */
+    if(miss)miss.style.display='none';
+    loadData().then(function(ok){
+      if(inp.value.trim()!==q)return;
+      if(!ok){location.href=boardFallback(q);return;}
+      go();
+    });
+    refreshSearch();
+    return;
+  }
   var m=matches(q); if(m.length){location.href=m[0].href;return;}
-  /* Same privacy guard as the live site: only text that looks like a company name is counted. */
-  try{ if(/^[A-Za-z][A-Za-z .&'-]{1,29}$/.test(q)&&q.split(/\s+/).length<=4){
-    var slug=q.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-+|-+$/g,''); if(slug)new Image().src='https://abacus.jasoncameron.dev/hit/sabi-search-miss/'+slug; } }catch(e){}
+  /* Same privacy guard as the live site: only text that looks like a
+     company name is counted, and house checks never count. */
+  try{
+    var ref=''; try{ref=new URLSearchParams(location.search).get('ref')||'';}catch(e2){}
+    if(ref!=='house-check'&&/^[A-Za-z][A-Za-z .&'-]{1,29}$/.test(q)&&q.split(/\s+/).length<=4){
+      var slug=q.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-+|-+$/g,'');
+      if(slug)new Image().src='https://abacus.jasoncameron.dev/hit/sabi-search-miss/'+slug;
+    }
+  }catch(e){}
   box.style.display='none'; ensureMiss().style.display='';
 }
-inp.addEventListener('input',function(){if(miss)miss.style.display='none';hl=-1;items=matches(inp.value);render();});
+/* First tap or keystroke in search is the visitor asking for the
+   data — fetch it then, once, even on Data Saver / 2G. */
+inp.addEventListener('pointerdown',function(){loadData();});
+inp.addEventListener('focus',function(){loadData();refreshSearch();});
+inp.addEventListener('input',function(){if(miss)miss.style.display='none';hl=-1;loadData();refreshSearch();});
 inp.addEventListener('keydown',function(e){
   if(e.key==='ArrowDown'&&items.length){hl=(hl+1)%items.length;render();e.preventDefault();}
   else if(e.key==='ArrowUp'&&items.length){hl=(hl-1+items.length)%items.length;render();e.preventDefault();}

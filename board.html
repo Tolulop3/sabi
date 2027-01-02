@@ -112,8 +112,8 @@ function loadName(sym, cb){ if(READ[sym] || READ_TRIED[sym]) return cb();
   .catch(function(){ var rv=document.getElementById('readview');
     rv.innerHTML='<p class="dim" style="padding:24px 0">This page could not load on this connection yet. <a href="javascript:location.reload()" style="color:var(--accent)">Tap to try again</a></p>';}); }
 function showBoard(){document.body.dataset.view='board';document.getElementById('boardview').style.display='';document.getElementById('readview').style.display='none';document.getElementById('fullboardview').style.display='none';window.scrollTo(0,0);wlRender();}
-function showFullBoard(){ if(!window.FULLCARDS){ fetch('fullcards.json').then(function(r){return r.json()}).then(function(d){window.FULLCARDS=d;document.getElementById('fullcards').innerHTML=d;highlightTickers(document.getElementById('fullboardview'));}).catch(function(){document.getElementById('fullcards').innerHTML='<p class="dim">The full board could not load on this connection yet. <a href="javascript:location.reload()" style="color:var(--accent)">Tap to try again</a></p>';}); }
-document.body.dataset.view='full';document.getElementById('boardview').style.display='none';document.getElementById('readview').style.display='none';document.getElementById('fullboardview').style.display='';window.scrollTo(0,0);wlRender();}
+function showFullBoard(){ if(!window.FULLCARDS){ fetch('fullcards.json').then(function(r){return r.json()}).then(function(d){window.FULLCARDS=d;document.getElementById('fullcards').innerHTML=d;highlightTickers(document.getElementById('fullboardview'));if(document.getElementById('lookup2').value)filterBoard();}).catch(function(){document.getElementById('fullcards').innerHTML='<p class="dim">The full board could not load on this connection yet. <a href="javascript:location.reload()" style="color:var(--accent)">Tap to try again</a></p>';}); }
+document.body.dataset.view='full';document.getElementById('boardview').style.display='none';document.getElementById('readview').style.display='none';document.getElementById('fullboardview').style.display='';window.scrollTo(0,0);wlRender();if(window.FULLCARDS&&document.getElementById('lookup2').value)filterBoard();}
 function route(){
   var h = location.hash || '';
   var m = h.match(/^#\/name\/([A-Za-z0-9]+)$/);
@@ -264,8 +264,40 @@ document.getElementById('reqform').addEventListener('submit', function(e){
   msg.textContent = 'Request counted. The names people ask for most are first in line when the board grows.';
   document.getElementById('reqform').reset();
 });
-if(document.readyState === 'complete'){ wlRender(); route(); }
-else { window.addEventListener('load', function(){ wlRender(); route(); }); }
+/* board.html?q=... — the Home search fallback when its data file
+   cannot load on a slow connection (checker Jan 2). Resolve here,
+   where the full board data already lives: stock opens its page,
+   tax/lender go to theirs, anything else lands on the filtered
+   full board with the ask-for-it route — never a silent landing. */
+function handleBoardQuery(){
+  var params;
+  try{ params = new URLSearchParams(location.search); }catch(e){ return false; }
+  var q = (params.get('q') || '').trim();
+  if(!q || /^#\/name\//.test(location.hash || '')) return false;
+  var ref = params.get('ref') || '';
+  var refQs = ref ? ('?ref=' + encodeURIComponent(ref)) : '';
+  var tx = (typeof taxResolve === 'function') ? taxResolve(q) : null;
+  if(tx){ location.href = tx[2].indexOf('#') >= 0 ? tx[2].replace('#', refQs + '#') : tx[2] + refQs; return true; }
+  var t = (typeof crossResolve === 'function') ? crossResolve(q) : null;
+  if(t){ location.hash = '#/name/' + t; route(); return true; }
+  if(typeof LENDERS_JS !== 'undefined' && typeof normQ === 'function'){
+    var ql = normQ(q);
+    for(var i=0;i<LENDERS_JS.length;i++){
+      if(normQ(LENDERS_JS[i].name).indexOf(ql) >= 0 ||
+         normQ(LENDERS_JS[i].company || '').indexOf(ql) >= 0){
+        location.href = 'lender/' + LENDERS_JS[i].slug + '.html' + refQs; return true;
+      }
+    }
+  }
+  document.getElementById('lookup2').value = q;
+  var head = document.getElementById('lk-head'); if(head) head.value = q;
+  showFullBoard();
+  goLookup2();
+  return true;
+}
+function boardInit(){ wlRender(); if(!handleBoardQuery()) route(); }
+if(document.readyState === 'complete'){ boardInit(); }
+else { window.addEventListener('load', boardInit); }
 </script><div class="faq"><div class="lbl">QUESTIONS PEOPLE ASK</div><details open><summary>What does this score mean?</summary><p>It reads the conditions around the share today, from 0 to 100. It is not a grade of the company and it does not promise where the price will go.</p></details><details><summary>How will I know if the score was right?</summary><p>Every score is checked fourteen days later, in public. The ones that did not rise stay on the record, same as the ones that did.</p></details><details><summary>Why does this stock have no score?</summary><p>It did not pass the minimum-trading rule, so a score would not be honest. Its price is still shown daily, with the reason beside it.</p></details><details><summary>Is this advice?</summary><p>No. Scores and method only. Nothing here tells you what to do with your money; the score, the method and the graded record are shown so you can judge for yourself.</p></details></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does this score mean?", "acceptedAnswer": {"@type": "Answer", "text": "It reads the conditions around the share today, from 0 to 100. It is not a grade of the company and it does not promise where the price will go."}}, {"@type": "Question", "name": "How will I know if the score was right?", "acceptedAnswer": {"@type": "Answer", "text": "Every score is checked fourteen days later, in public. The ones that did not rise stay on the record, same as the ones that did."}}, {"@type": "Question", "name": "Why does this stock have no score?", "acceptedAnswer": {"@type": "Answer", "text": "It did not pass the minimum-trading rule, so a score would not be honest. Its price is still shown daily, with the reason beside it."}}, {"@type": "Question", "name": "Is this advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Scores and method only. Nothing here tells you what to do with your money; the score, the method and the graded record are shown so you can judge for yourself."}}]}</script>
 </div>
 <footer><div class="footin">
