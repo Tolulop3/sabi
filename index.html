@@ -15,7 +15,7 @@
 <script>
 /* Old board links (index.html#/name/GTCO) keep working: the board now lives at board.html. */
 function toBoard(){if(/^#\/name\//.test(location.hash)){location.replace('board.html'+location.hash);}}toBoard();window.addEventListener('hashchange',toBoard);
-try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')document.documentElement.dataset.theme=t;}catch(e){}
+try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')document.documentElement.dataset.theme=t;var c=navigator.connection||{};if(c.saveData||/2g/.test(c.effectiveType||''))document.documentElement.classList.add('lite');}catch(e){}
 </script>
 <style>
 @font-face{font-family:'Inter';src:url('fonts/Inter-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
@@ -23,6 +23,7 @@ try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')documen
 
 /* ---- Theme: dark by default, same palette as Stocks/Credit/Tax
    (black + amber); light when the visitor picks it. ---- */
+html.lite{--font:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--serif:Georgia,'Times New Roman',serif}
 :root{--font:'Inter',-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--serif:'Fraunces',Georgia,'Times New Roman',serif}
 :root,[data-theme="light"]{--bg:#F7F4EE;--surface:#FFFFFF;--ink:#14171C;--dim:#5A606B;--faint:#767C87;--line:#E7E1D6;
 --up:#15803D;--down:#B42318;--gold:#C9A24B;--accent:#7A5B17;--navy:#0E1A2B;
@@ -164,7 +165,7 @@ nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
 footer{margin:48px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
 footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4px}
 .herolinks a{min-height:44px;display:inline-flex;align-items:center}
-.recordcard a{display:inline-flex;align-items:center;min-height:44px}
+.recordcard a{position:relative}.recordcard a::after{content:"";position:absolute;inset:-14px -2px}
 .quizscore{margin:10px 0 0;font-size:13.5px;color:var(--dim)}
 .mstatus{margin:10px 0 0;font-size:13px;color:var(--faint)}
 
@@ -357,7 +358,7 @@ $('#themeBtn').addEventListener('click',function(){
 })();
 
 /* ---- Live numbers ---- */
-fetch('extension-data.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+var _conn=navigator.connection||{};if(!(_conn.saveData||/2g/.test(_conn.effectiveType||'')))fetch('extension-data.json').then(function(r){return r.json();}).then(function(d){
   DATA=d; var c=d.companies,up=0,dn=0,fl=0,sc=0;
   c.forEach(function(x){if(x.score!=null)sc++; if(x.changePct>0)up++; else if(x.changePct<0)dn++; else fl++;});
   setF('scored',sc);setF('tracked',c.length);setF('up',up);setF('down',dn);setF('flat',fl);
@@ -497,9 +498,11 @@ document.addEventListener('click',function(e){if(!e.target.closest('.searchwrap'
     /* once per browser session per page+ref:
        reloads must not inflate the count */
     var guard = 'sabi_counted_' + key;
-    if(!sessionStorage.getItem(guard)){
+    var conn=navigator.connection||{};
+    if(!sessionStorage.getItem(guard) && !conn.saveData){
       sessionStorage.setItem(guard, '1');
-      fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key).catch(function(){});
+      var hit=function(){fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key,{keepalive:true}).catch(function(){});};
+      if(window.requestIdleCallback) requestIdleCallback(hit,{timeout:4000}); else setTimeout(hit,2000);
     }
     /* request counting lives in the form handler itself (Dec 10): it
        counts only names not already on the board */

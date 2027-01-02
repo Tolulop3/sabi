@@ -40,9 +40,11 @@ a.cta{display:inline-block;margin-top:30px;background:#fdbf68;color:#0b0b0e;font
     /* once per browser session per page+ref:
        reloads must not inflate the count */
     var guard = 'sabi_counted_' + key;
-    if(!sessionStorage.getItem(guard)){
+    var conn=navigator.connection||{};
+    if(!sessionStorage.getItem(guard) && !conn.saveData){
       sessionStorage.setItem(guard, '1');
-      fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key).catch(function(){});
+      var hit=function(){fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key,{keepalive:true}).catch(function(){});};
+      if(window.requestIdleCallback) requestIdleCallback(hit,{timeout:4000}); else setTimeout(hit,2000);
     }
     /* request counting lives in the form handler itself (Dec 10): it
        counts only names not already on the board */
