@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-theme="black">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does an NGX share stop rising at 10% in one day? — Sabi</title>
+<meta name="description" content="Most NGX shares have a daily price limit of 10%, so the price cannot move beyond that in one session.">
+<meta property="og:title" content="Sabi — check before you put money down">
+<meta property="og:description" content="Stock scores, loan-app checks and tax maths for Nigeria. Every number dated, every call checked in public.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tolulop3.github.io/sabi/lessons/ngx-daily-price-limit.html">
+<meta property="og:image" content="https://tolulop3.github.io/sabi/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tolulop3.github.io/sabi/lessons/ngx-daily-price-limit.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+/* Old board links (index.html#/name/GTCO) keep working: the board now lives at board.html. */
+function toBoard(){if(/^#\/name\//.test(location.hash)){location.replace('board.html'+location.hash);}}toBoard();window.addEventListener('hashchange',toBoard);
+try{var t=localStorage.getItem('sabi_theme');if(t==='light'||t==='black')document.documentElement.dataset.theme=t;var c=navigator.connection||{};if(c.saveData||/2g/.test(c.effectiveType||''))document.documentElement.classList.add('lite');}catch(e){}
+</script>
+<style>
+@font-face{font-family:'Inter';src:url('../fonts/Inter-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('../fonts/Fraunces-var.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+/* ---- Theme: dark by default, same palette as Stocks/Credit/Tax
+   (black + amber); light when the visitor picks it. ---- */
+html.lite{--font:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--serif:Georgia,'Times New Roman',serif}
+:root{--font:'Inter',-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--serif:'Fraunces',Georgia,'Times New Roman',serif}
+:root,[data-theme="light"]{--bg:#F7F4EE;--surface:#FFFFFF;--ink:#14171C;--dim:#5A606B;--faint:#767C87;--line:#E7E1D6;
+--up:#15803D;--down:#B42318;--gold:#C9A24B;--accent:#7A5B17;--navy:#0E1A2B;
+--btn:#0E1A2B;--btn-ink:#F5F1E8;--feature:#0E1A2B;--feature-ink:#F5F1E8;--feature-dim:rgba(245,241,232,.78);--feature-line:transparent;
+--chip:#F2EEE6;--leg-stocks:#12805c;--leg-credit:#b07414;--leg-tax:#2f6fed;--map:rgba(14,26,43,.035);--map-line:rgba(14,26,43,.18);--shadow:rgba(14,26,43,.08);--pop-up:#86EFAC;--pop-down:#FCA5A5}
+[data-theme="black"]{--bg:#0b0b0e;--surface:#141419;--ink:#f4f2ea;--dim:#a3a3ad;--faint:#6e6e78;--line:#26262e;
+--up:#34c77b;--down:#f0645a;--gold:#fdbf68;--accent:#fdbf68;--navy:#141419;
+--btn:#fdbf68;--btn-ink:#14100a;--feature:#141419;--feature-ink:#f4f2ea;--feature-dim:rgba(244,242,234,.78);--feature-line:#26262e;
+--chip:rgba(255,255,255,.06);--leg-stocks:#57c785;--leg-credit:#fdbf68;--leg-tax:#7fb2ff;--map:rgba(253,191,104,.05);--map-line:rgba(253,191,104,.28);--shadow:rgba(0,0,0,.35);--pop-up:#86EFAC;--pop-down:#FCA5A5}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:96px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+summary{min-height:44px;display:flex;align-items:center}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;transition:background .25s,color .25s}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.faint{color:var(--faint)}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.vh{position:absolute;left:-9999px}
+
+/* ---- Header: mockup look, live-site search behaviour ---- */
+header.top{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;padding:18px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+.hright{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-width:0}
+.hright{justify-self:end}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;flex:none;text-decoration:none;color:var(--ink);justify-self:start}
+.logo .mark{width:32px;height:32px;border-radius:10px;background:var(--navy);box-shadow:inset 0 0 0 1px var(--feature-line);display:flex;align-items:center;justify-content:center}
+.logo .mark i{width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.logo b{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.02em}
+nav.main{margin:0;display:flex;gap:6px;flex-wrap:nowrap;white-space:nowrap;flex:none}
+nav.main a{color:var(--dim);text-decoration:none;font-size:15px;font-weight:600;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--ink)}
+nav.main a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
+.legdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--gold)}
+.legdot.stocks{background:var(--leg-stocks)}.legdot.credit{background:var(--leg-credit)}.legdot.tax{background:var(--leg-tax)}
+.searchwrap{position:relative;max-width:480px;margin-top:28px;z-index:5}
+.searchrow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 7px 0 18px;height:58px;box-shadow:0 6px 20px var(--shadow)}
+.searchrow:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.searchrow input[type=text]{flex:1;background:none;border:0;outline:0;color:var(--ink);font:400 16px/1.5 var(--font);height:48px;min-width:0;padding:8px 0}
+.searchrow input::placeholder{color:var(--faint)}
+.searchbtn{background:var(--btn);border:0;color:var(--btn-ink);font:600 14px var(--font);cursor:pointer;padding:0 20px;height:44px;border-radius:10px}
+.herolinks{margin:16px 0 0;font-size:14.5px;color:var(--faint)}
+.herolinks a{color:var(--accent);font-weight:600;text-decoration:none;display:inline-block;padding:10px 0}
+.sugg{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:50;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:0 16px 34px var(--shadow)}
+.suggrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;min-height:50px;cursor:pointer;border-top:1px solid var(--line);font-size:15px;color:var(--ink);text-decoration:none}
+.suggrow:first-child{border-top:0}.suggrow:hover,.suggrow.hl{background:var(--chip)}
+.suggrow b{font-weight:600}.suggrow span{color:var(--faint);font-size:13px}
+.nomatch{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:50;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--accent);margin:0}
+.themebtn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:44px;height:44px;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.themebtn .ico-sun{display:none}[data-theme="black"] .themebtn .ico-moon{display:none}[data-theme="black"] .themebtn .ico-sun{display:block;color:var(--gold)}
+
+/* ---- Hero with map ---- */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding:56px 0 40px}
+.hero-copy{position:relative;z-index:6;flex:1 1 440px;min-width:0}
+.hero-copy>*:not(.minimap){position:relative}
+.minimap{display:none;position:absolute;right:-130px;top:-120px;width:300px;height:245px;opacity:.55;pointer-events:none}
+.hero h1{margin:14px 0 0;font-size:60px;line-height:1.02;letter-spacing:-.03em;font-weight:500}
+.hero .lede{margin:18px 0 0;max-width:500px;font-size:18px;line-height:1.55;color:var(--dim)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;font:600 15px var(--font);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.mapbox{flex:0 1 600px;max-width:100%;overflow:hidden}
+.mapstage{position:relative;width:600px;height:550px}
+.mapstage svg{position:absolute;inset:0}
+.doorcard{position:absolute;left:352px;width:248px;min-height:154px;padding:18px 18px 16px;border-radius:18px;text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:0 10px 30px var(--shadow);transition:transform .2s ease,border-color .2s ease}
+.doorcard:hover,.doorcard:active,.doorcard:focus{transform:translateY(-2px);border-color:var(--gold)}
+.doorcard.feature{background:var(--feature);color:var(--feature-ink);border-color:var(--feature-line)}
+.doorcard.feature:hover,.doorcard.feature:active,.doorcard.feature:focus{border-color:var(--gold)}
+.doorcard.feature .k{color:var(--gold)}
+.doorcard .k{color:var(--accent)}
+.doorcard.feature .up{color:var(--pop-up)}.doorcard.feature .down{color:var(--pop-down)}
+.doorcard .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:7px}
+.doorcard .t{margin:6px 0 0;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.2}
+.doorcard .s{margin:10px 0 0;font-size:13px;color:var(--dim)}
+.doorcard.feature .s{color:var(--feature-dim)}
+.up{color:var(--up)}.down{color:var(--down)}
+
+/* ---- Phone: same single card set, stacked (no duplicate DOM) ---- */
+
+/* ---- Lesson ---- */
+.lesson{margin:8px 0 48px;padding:24px 26px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.lesson-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lesson h2{margin:12px 0 0;font-size:28px;line-height:1.2}
+.lesson p.body{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--dim);max-width:860px}
+.quiz{margin:16px 0 0}
+.quiz p{margin:0 0 10px;font-size:14.5px;font-weight:600}
+.quiz button{min-width:88px;height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px var(--font);cursor:pointer;margin-right:8px}
+.quiz button[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.verdict{margin:12px 0 0;font-size:14.5px;line-height:1.55}
+.lesson-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+.lesson-foot a{color:var(--accent);font-weight:600;text-decoration:none;padding:10px 2px;display:inline-flex;align-items:center;min-height:44px}
+.ltag{font-size:12px;color:var(--faint);display:inline-flex;align-items:center}
+.ltopics{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.ltopics a .legdot{margin-right:5px}
+
+/* ---- News + extension ---- */
+.split{display:flex;flex-wrap:wrap;gap:32px;padding-top:40px;border-top:1px solid var(--line)}
+.split main{flex:999 1 560px;min-width:0}
+.split aside{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sechead h2{margin:0;font-size:30px}
+.sechead span{font-size:13px;color:var(--faint)}
+.news{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.news article{padding:18px 22px;border-top:1px solid var(--line)}
+.news article:first-child{border-top:0}
+.news .src{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.news .hl{margin:0;font-size:17.5px;line-height:1.45;font-weight:500}
+.news .hl a{text-decoration:none}.news .hl a:hover{text-decoration:underline}
+.news .who{margin:8px 0 0;font-size:14px;color:var(--dim)}
+.mk{font:inherit;color:var(--accent);background:none;border:0;padding:10px 2px;min-height:44px;cursor:pointer;border-bottom:2px dotted currentColor;font-weight:600}
+.pop{margin-top:12px;max-width:380px;padding:16px 18px;border-radius:16px;background:var(--feature);color:var(--feature-ink);border:1px solid var(--feature-line);box-shadow:0 16px 40px var(--shadow)}
+.pop .row1{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.pop .x{width:32px;height:32px;border:0;background:transparent;color:var(--feature-dim);cursor:pointer;font-size:18px}
+.pop .sc{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.pop .big{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1}
+.pop .band{margin-left:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.pop .up{color:var(--pop-up)}.pop .down{color:var(--pop-down)}
+.pop p{margin:10px 0 0;font-size:13px;color:var(--feature-dim);line-height:1.5}
+.pop a{color:var(--gold)}
+.ext{padding:24px;border-radius:20px;background:var(--feature);color:var(--feature-ink);border:1px solid var(--feature-line)}
+.ext h3{margin:8px 0 0;font-size:24px;line-height:1.2}
+.ext p{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--feature-dim)}
+.ext .btn{width:100%;margin-top:18px;background:var(--gold);border-color:var(--gold);color:#14171C}
+.ext .eyebrow{color:var(--gold)}
+.ext small{display:block;margin-top:10px;font-size:12px;color:var(--feature-dim)}
+.recordcard{padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.rbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:12px 0 10px}
+.rbar span:first-child{background:var(--up)}.rbar span:last-child{background:var(--down)}
+.recordcard .lbls{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.recordcard p{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--dim)}
+.recordcard a{color:var(--accent);font-weight:600;text-decoration:none}
+
+/* ---- Trust + footer ---- */
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.trust .bar{width:28px;height:2px;background:var(--gold);margin-bottom:14px}
+.trust b{font-size:16px;font-weight:600}
+.trust p{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--dim)}
+footer{margin:48px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+footer a{color:var(--dim);display:inline-block;padding:10px 4px;margin:-10px -4px}
+.herolinks a{min-height:44px;display:inline-flex;align-items:center}
+.recordcard a{position:relative}.recordcard a::after{content:"";position:absolute;inset:-14px -2px}
+.quizscore{margin:10px 0 0;font-size:13.5px;color:var(--dim)}
+.mstatus{margin:10px 0 0;font-size:13px;color:var(--faint)}
+
+/* ---- Motion: quiet, once, and off for Reduce Motion ---- */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes draw{from{stroke-dashoffset:520}}
+@keyframes pulse{0%{r:5;opacity:.55}100%{r:18;opacity:0}}
+@keyframes popin{from{opacity:0;transform:translateY(-4px)}}
+.rise{animation:rise .4s ease-out both}
+.line{stroke-dasharray:520;animation:draw 1.4s cubic-bezier(.3,.6,.2,1) both}
+.ring{animation:pulse 2.4s ease-out infinite}
+.pop,.verdict{animation:popin .18s ease-out both}
+@media (prefers-reduced-motion:reduce){.rise,.line,.ring,.pop,.verdict{animation:none}.ring{opacity:0}.doorcard{transition:none}}
+
+/* ---- Responsive ---- */
+@media(max-width:1023px) and (min-width:641px){header.top{gap:12px}nav.main a{padding:12px 7px;font-size:14px}}
+@media(max-width:900px){.minimap{display:block}.hero{overflow-x:clip;padding:32px 0 20px;gap:24px}.mapbox{flex:1 1 100%;width:100%;overflow:visible}.mapstage{width:auto;height:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:8px}.mapstage svg{display:none}.mapstage .doorcard{position:static;width:auto;min-height:112px}}
+@media(max-width:640px){
+ .wrap{padding:0 20px}
+ header.top{grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px 0 14px}
+ .logo{grid-row:1;grid-column:1}.hright{display:contents}.themebtn{grid-row:1;grid-column:2;justify-self:end}
+ nav.main{grid-row:2;grid-column:1/3;margin:0 -14px;gap:0;overflow-x:auto;scrollbar-width:none}
+ nav.main::-webkit-scrollbar{display:none}nav.main a{padding:10px 14px;font-size:14.5px}
+ .searchrow{height:54px}.searchbtn{padding:0 14px}
+ .hero h1{font-size:38px}.hero .lede{font-size:16px}
+ .lesson{padding:20px}.lesson h2{font-size:22px}.lesson-foot{flex-direction:column;gap:4px}
+ .sechead h2{font-size:24px}.news article{padding:16px 18px}.news .hl{font-size:16px}
+ .trust{grid-template-columns:1fr;gap:20px}
+}
+</style>
+<link rel="manifest" href="../manifest.json"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="theme-color" content="#0b0b0e"></head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="logo" href="../index.html" aria-label="Sabi home"><span class="mark" aria-hidden="true"><i></i></span><b>Sabi</b></a>
+<nav class="main" aria-label="Sections"><a href="../index.html">Home</a><a href="../board.html"><span class="legdot stocks"></span>Stocks</a><a href="../credit.html"><span class="legdot credit"></span>Credit</a><a href="../tax.html"><span class="legdot tax"></span>Tax</a><a href="../ledger.html">Record</a></nav>
+<div class="hright"><button type="button" class="themebtn" id="themeBtn" aria-label="Switch light or dark"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+</header>
+<section style="padding:44px 0 8px">
+<p class="eyebrow">Stocks lesson · evergreen · source checked 02 Jan 2027 · review by 02 Jan 2028</p>
+<h1 class="serif" style="margin:12px 0 0;font-size:40px;line-height:1.08;letter-spacing:-.02em">Why does an NGX share stop rising at 10% in one day?</h1>
+<p class="body" style="font-size:19px;line-height:1.55;margin-top:16px"><b>Most NGX shares have a daily price limit of 10%, so the price cannot move beyond that in one session.</b></p>
+<p class="body">On the NGX, a share&#x27;s price normally cannot move more than 10% in one trading day from the previous close. A share locked at +10% has hit the daily limit, not run out of buyers forever.</p>
+<h3 class="serif" style="font-size:20px;margin:22px 0 0">The limit, in plain words</h3><p class="body">NGX equities carry a daily price limit of plus or minus 10% of the previous day&#x27;s closing price. At ₦100 yesterday, today&#x27;s normal range is ₦90 to ₦110.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">What locked at the limit means</h3><p class="body">If buyers queue at ₦110 and no seller offers, the price stays there. That is the rule binding, not proof the share is worth more. Tomorrow the limit is worked out again from today&#x27;s close.</p><h3 class="serif" style="font-size:20px;margin:22px 0 0">How Sabi reads it</h3><p class="body">A limit-locked day tells you demand exceeded what the rule allowed to print. Sabi scores conditions from closes; a locked close is still a close, and the record grades it like any other.</p>
+<h3 class="serif" style="font-size:20px;margin:22px 0 0">Check it yourself</h3>
+<ol style="margin:10px 0 0;padding-left:22px;font-size:15.5px;line-height:1.6;color:var(--dim)"><li style="margin:6px 0">Find yesterday&#x27;s close first. The limit is 10% from that number.</li><li style="margin:6px 0">If the price sits exactly at +10% or -10%, read it as limit-locked, not as a free market price.</li><li style="margin:6px 0">Wait for the next session before treating the move as complete.</li></ol>
+<div class="quiz"><p>Quick check: if a share closed at ₦100 yesterday, can it normally trade at ₦115 today?</p>
+<details><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show the answer</summary>
+<p class="verdict">The normal daily limit is 10% from the previous close, so ₦110 is the ceiling for that day.</p></details></div>
+<p class="body" style="font-size:13.5px">Source: NGX trading rules, daily price limit · checked 02 Jan 2027. How this was checked: Nigeria NGX: daily price limit of plus or minus 10% of previous close re-checked 2 Jan 2027 against NGX market-structure reporting; worked example ₦100 to ₦110 recomputed. Evergreen rule lesson, no counts, expires 28 Feb 2027 or earlier if NGX notices change.</p>
+<p><a href="https://tolulop3.github.io/sabi/board.html">See the board ›</a> · <a href="../lessons.html">All lessons</a> · <a href="../index.html">Home</a></p>
+</section>
+<footer>Free, no ads, no account. Scores and method only, not advice.</footer>
+</div>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Why does an NGX share stop rising at 10% in one day?", "description": "Most NGX shares have a daily price limit of 10%, so the price cannot move beyond that in one session.", "url": "https://tolulop3.github.io/sabi/lessons/ngx-daily-price-limit.html", "dateModified": "2027-01-02", "isPartOf": {"@type": "WebSite", "name": "Sabi", "url": "https://tolulop3.github.io/sabi/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does an NGX share stop rising at 10% in one day?", "acceptedAnswer": {"@type": "Answer", "text": "Most NGX shares have a daily price limit of 10%, so the price cannot move beyond that in one session."}}]}]}</script>
+<script>
+document.getElementById('themeBtn').addEventListener('click',function(){
+  var t=document.documentElement.dataset.theme==='black'?'light':'black';
+  document.documentElement.dataset.theme=t; try{localStorage.setItem('sabi_theme',t);}catch(e){}
+});
+</script>
+
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var ref = q.get('ref') || localStorage.getItem('sabi_ref') || 'direct';
+    if(!/^[a-z0-9][a-z0-9-]{0,39}$/.test(ref)) ref = 'direct'; /* ref is sent to the counter: slug shape only */
+    if(q.get('ref')) localStorage.setItem('sabi_ref', ref);
+    window.SABI_REF = ref;
+    var page = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace('.html','');
+    var key = encodeURIComponent(page + '--' + ref);
+    /* once per browser session per page+ref:
+       reloads must not inflate the count */
+    var guard = 'sabi_counted_' + key;
+    var conn=navigator.connection||{};
+    if(!sessionStorage.getItem(guard) && !conn.saveData){
+      sessionStorage.setItem(guard, '1');
+      var hit=function(){fetch('https://abacus.jasoncameron.dev/hit/sabi-pages/' + key,{keepalive:true}).catch(function(){});};
+      if(window.requestIdleCallback) requestIdleCallback(hit,{timeout:4000}); else setTimeout(hit,2000);
+    }
+    /* request counting lives in the form handler itself (Dec 10): it
+       counts only names not already on the board */
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
