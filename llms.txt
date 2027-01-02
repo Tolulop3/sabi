@@ -39,6 +39,10 @@ Sabi scores Nigerian Exchange (NGX) companies 0-100 daily on conditions around t
 - https://tolulop3.github.io/sabi/lender/vidus-loan.html
 - https://tolulop3.github.io/sabi/lender/mint-bag-mintbag.html
 - https://tolulop3.github.io/sabi/lender/getloan.html
+- https://tolulop3.github.io/sabi/lender/zedvance.html
+- https://tolulop3.github.io/sabi/lender/o2-finance.html
+- https://tolulop3.github.io/sabi/lender/monee.html
+- https://tolulop3.github.io/sabi/lender/credit-direct.html
 - https://tolulop3.github.io/sabi/stock/ABBEYBANK.html
 - https://tolulop3.github.io/sabi/stock/ABCTRANS.html
 - https://tolulop3.github.io/sabi/stock/ACADEMY.html
