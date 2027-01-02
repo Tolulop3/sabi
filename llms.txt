@@ -13,6 +13,12 @@ Sabi scores Nigerian Exchange (NGX) companies 0-100 daily on conditions around t
 - Credit: https://tolulop3.github.io/sabi/credit.html
 - Lender scorecard: https://tolulop3.github.io/sabi/lenders.html
 - Report decoder (browser-only): https://tolulop3.github.io/sabi/decoder.html
+- Lesson: https://tolulop3.github.io/sabi/lessons/oando-rights-who-gets-new-shares.html
+- Lesson: https://tolulop3.github.io/sabi/lessons/conditional-is-not-full-approval.html
+- Lesson: https://tolulop3.github.io/sabi/lessons/jan-1-did-not-change-salary-tax.html
+- Lesson: https://tolulop3.github.io/sabi/lessons/ngx-daily-price-limit.html
+- Lesson: https://tolulop3.github.io/sabi/lessons/approved-is-not-cheap.html
+- Lesson: https://tolulop3.github.io/sabi/lessons/paye-bands-are-slices.html
 - https://tolulop3.github.io/sabi/lender/fairmoney.html
 - https://tolulop3.github.io/sabi/lender/carbon.html
 - https://tolulop3.github.io/sabi/lender/branch.html

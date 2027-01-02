@@ -26,15 +26,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-3@preview
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270130
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DTSTART;VALUE=DATE:20270131
+SUMMARY:Employer annual PAYE return (Sabi tax deadlines, checked 31 Dec 2026)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-4@preview
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270131
-SUMMARY:Employer annual PAYE return (Sabi tax deadlines, checked 31 Dec 2026)
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -61,8 +61,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-8@preview
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270230
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DTSTART;VALUE=DATE:20270228
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -89,15 +89,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-12@preview
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270330
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DTSTART;VALUE=DATE:20270331
+SUMMARY:Individual tax return deadline, state tax office where required (Sabi tax deadlines, checked 31 Dec 2026)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-13@preview
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270331
-SUMMARY:Individual tax return deadline, state tax office where required (Sabi tax deadlines, checked 31 Dec 2026)
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -125,7 +125,7 @@ BEGIN:VEVENT
 UID:sabi-tax-2027-17@preview
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270430
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -152,8 +152,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-21@preview
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270530
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DTSTART;VALUE=DATE:20270531
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -188,7 +188,7 @@ BEGIN:VEVENT
 UID:sabi-tax-2027-26@preview
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270630
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -215,8 +215,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-30@preview
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270730
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DTSTART;VALUE=DATE:20270731
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -243,8 +243,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-34@preview
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20270830
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DTSTART;VALUE=DATE:20270831
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -272,7 +272,7 @@ BEGIN:VEVENT
 UID:sabi-tax-2027-38@preview
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270930
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -299,8 +299,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-42@preview
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20271030
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DTSTART;VALUE=DATE:20271031
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -328,7 +328,7 @@ BEGIN:VEVENT
 UID:sabi-tax-2027-46@preview
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271130
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 BEGIN:VEVENT
@@ -355,8 +355,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sabi-tax-2027-50@preview
 DTSTAMP:20270101T000000Z
-DTSTART;VALUE=DATE:20271230
-SUMMARY:Withholding tax other deductions to state tax office by the 30th, where it applies (Sabi tax deadlines, checked 31 Dec 2026)
+DTSTART;VALUE=DATE:20271231
+SUMMARY:Withholding tax on individuals/unincorporated businesses to state tax office by the last day of the month, where it applies (Sabi tax deadlines, checked 31 Dec 2026; Feb corrected to 28th, no 30 Feb)
 DESCRIPTION:Estimate and education only, not tax advice. Source dates as shown on the Sabi tax page deadlines section, checked 31 Dec 2026. Confirm with your tax office or an accredited agent. If this falls on a weekend or public holiday, check the NRS's confirmed date.
 END:VEVENT
 END:VCALENDAR
