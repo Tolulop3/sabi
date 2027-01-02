@@ -264,7 +264,12 @@ function wlRender(){
           if(l){ title = l.name; href = 'lender/' + l.slug + '.html';
             meta = l.status + '<br>Our call: ' + l.call + ' · ' + l.cost + '<br>' + l.grade; }
           else if(n){ title = n.name + ' (' + n.sym + ')'; href = 'stock/' + e.s + '.html';
-            meta = n.price + ' · ' + wlLine(e) + '<br>' + (n.grade || ''); }
+            /* Unscored: wlLine already carries "No score today — <reason>",
+               and n.grade repeats that same sentence (grade_line), so
+               appending it printed the reason twice (caught 2027-01-02,
+               DANGREF). Grade line only adds news when scored. */
+            meta = n.price + ' · ' + wlLine(e)
+              + (n.scorev != null && n.grade ? '<br>' + n.grade : ''); }
           else return '';
           return '<div class="wl-row" data-wlrow="' + wlEsc(e.s) + '"><div><a href="' + href + '">' + wlEsc(title) + '</a>'
             + '<div class="wl-meta">' + meta + '</div></div>'
